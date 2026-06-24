@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "GovTech SF 2026"
+version = "1.0.0"
+id = "artifacts/govtech-sf-2026"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25483
+
+[services.development]
+run = "pnpm --filter @workspace/govtech-sf-2026 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/govtech-sf-2026", "run", "build" ]
+publicDir = "artifacts/govtech-sf-2026/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25483"
+BASE_PATH = "/"

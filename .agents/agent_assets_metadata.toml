@@ -1,0 +1,85 @@
+uploads = []
+
+[[generated]]
+id = "MkuRXC_cW_JswI4ijA0w8"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-1.png"
+type = "image"
+title = "headshot of professional government official"
+
+[[generated]]
+id = "7MopgfgUqcEk96SeKVQxA"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-2.png"
+type = "image"
+title = "headshot of tech executive"
+
+[[generated]]
+id = "50f7oHhV-l3ymlqpY7KBD"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-3.png"
+type = "image"
+title = "headshot of academic researcher"
+
+[[generated]]
+id = "gvv6kbgroA8XbsQ_wnu4F"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-4.png"
+type = "image"
+title = "headshot of female tech leader"
+
+[[generated]]
+id = "PT71BSQBfGiOj_jmP0slc"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-5.png"
+type = "image"
+title = "headshot of young innovator"
+
+[[generated]]
+id = "GrtRKRrwuHpVV2MeOYfDi"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-6.png"
+type = "image"
+title = "headshot of senior policymaker"
+
+[[generated]]
+id = "WKvzFIg04cGTxYegAk_DO"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-7.png"
+type = "image"
+title = "headshot of data scientist"
+
+[[generated]]
+id = "wia8twbF0nNIc_EVNxtL9"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/speaker-8.png"
+type = "image"
+title = "headshot of smart city expert"
+
+[[outputs]]
+id = "QHyaiwrhj0Q2oV8lMCA03"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/sf-war-memorial.jpg"
+type = "image"
+title = "san francisco war memorial performing arts center building architecture"
+
+[[outputs]]
+id = "SIN0H5ynxXtF07UZOpzel"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_1.jpg"
+type = "image"
+title = "luxury hotel exterior san francisco"
+
+[[outputs]]
+id = "WZOt3utxja2fLWgZYtocP"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_2.jpg"
+type = "image"
+title = "luxury hotel exterior san francisco"
+
+[[outputs]]
+id = "w7EIJttfGbfHyk2BHkufC"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_3.jpg"
+type = "image"
+title = "luxury hotel exterior san francisco"
+
+[[outputs]]
+id = "_sI8ixL72Lm7niTM9cL03"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_4.jpg"
+type = "image"
+title = "luxury hotel exterior san francisco"
+
+[[outputs]]
+id = "EHEJy02RTbxAtXKvqRpja"
+uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_5.jpg"
+type = "image"
+title = "luxury hotel exterior san francisco"
