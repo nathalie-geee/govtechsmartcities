@@ -20,6 +20,7 @@ export default function Navbar() {
     { href: "/keynotes", label: "Speakers" },
     { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
+    { href: "/sponsorship", label: "Sponsorship" },
   ];
 
   return (
