@@ -234,6 +234,7 @@ const formSchema = z.object({
   authorizedRepCompany: z.string().min(2, "Company name is required"),
   agreementDate: z.string().min(1, "Date is required"),
   digitalInitial: z.string().min(1, "Digital initial is required"),
+  strategicPartnerDetails: z.string().optional(),
   certificationCheck: z.boolean().refine((v) => v === true, "You must certify authorization"),
 });
 
@@ -264,6 +265,7 @@ export default function Sponsorship() {
       mailingAddress: "",
       sponsorshipTier: "",
       customAmount: "",
+      strategicPartnerDetails: "",
       hackathonSponsor: false,
       vipReceptionSponsor: false,
       pitchSponsor: false,
@@ -643,7 +645,7 @@ export default function Sponsorship() {
                 )} />
               </div>
 
-              {/* Section 3: Sponsorship Selection */}
+              {/* Section 3: Sponsorship Selection + Additional Opportunities */}
               <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
                 <div className="flex items-center gap-3 border-b border-border pb-4">
                   <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">3</div>
@@ -667,8 +669,6 @@ export default function Sponsorship() {
                             { value: "intelligence-cultivator", label: "Intelligence Cultivator", price: "$25,000+" },
                             { value: "innovation-pioneer", label: "Innovation Pioneer", price: "$10,000+" },
                             { value: "civic-connector", label: "Civic Connector", price: "$5,000+" },
-                            { value: "strategic-partner", label: "Strategic Partner", price: "Custom" },
-                            { value: "custom", label: "Custom Sponsorship", price: "Custom Amount" },
                           ].map((option) => (
                             <label
                               key={option.value}
@@ -682,52 +682,99 @@ export default function Sponsorship() {
                               <div className="font-bold text-[#005A9E] text-sm">{option.price}</div>
                             </label>
                           ))}
+
+                          {/* Strategic Partner — inside RadioGroup so RadioGroupItem has context */}
+                          <div>
+                            <label
+                              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "strategic-partner" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`}
+                              data-testid="radio-tier-strategic-partner"
+                            >
+                              <RadioGroupItem value="strategic-partner" className="shrink-0" />
+                              <div className="flex-1">
+                                <div className="font-semibold text-[#0A1F44]">Strategic Partner</div>
+                              </div>
+                              <div className="font-bold text-[#005A9E] text-sm">Custom</div>
+                            </label>
+                            {field.value === "strategic-partner" && (
+                              <div className="mt-3 ml-2">
+                                <FormField control={form.control} name="strategicPartnerDetails" render={({ field: detailField }) => (
+                                  <FormItem>
+                                    <FormLabel className="text-sm text-[#0A1F44]">Describe your proposed partnership <span className="text-muted-foreground font-normal">(goals, scope, areas of alignment)</span></FormLabel>
+                                    <FormControl>
+                                      <Textarea
+                                        rows={4}
+                                        placeholder="Please describe your organization's strategic objectives, how you envision this partnership, and any specific areas of GovTech SF 2026 you'd like to be associated with..."
+                                        {...detailField}
+                                        data-testid="textarea-strategic-partner-details"
+                                      />
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )} />
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Custom Sponsorship — inside RadioGroup */}
+                          <div>
+                            <label
+                              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "custom" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`}
+                              data-testid="radio-tier-custom"
+                            >
+                              <RadioGroupItem value="custom" className="shrink-0" />
+                              <div className="flex-1">
+                                <div className="font-semibold text-[#0A1F44]">Custom Sponsorship</div>
+                              </div>
+                              <div className="font-bold text-[#005A9E] text-sm">Custom Amount</div>
+                            </label>
+                            {field.value === "custom" && (
+                              <div className="mt-3 ml-2">
+                                <FormField control={form.control} name="customAmount" render={({ field: amtField }) => (
+                                  <FormItem>
+                                    <FormLabel>Custom Sponsorship Amount</FormLabel>
+                                    <FormControl><Input placeholder="$" {...amtField} data-testid="input-custom-amount" /></FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )} />
+                              </div>
+                            )}
+                          </div>
                         </RadioGroup>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                {selectedTier === "custom" && (
-                  <FormField control={form.control} name="customAmount" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Custom Sponsorship Amount</FormLabel>
-                      <FormControl><Input placeholder="$" {...field} data-testid="input-custom-amount" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                )}
-              </div>
 
-              {/* Section 4: Additional Opportunities */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">4</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Additional Opportunities</h3>
-                  <span className="text-sm text-muted-foreground">(Check all that apply)</span>
-                </div>
-                <div className="space-y-4">
-                  {([
-                    { name: "hackathonSponsor", label: "Hackathon Sponsor", desc: "Title sponsor of the GovTech Hackathon" },
-                    { name: "vipReceptionSponsor", label: "VIP Reception Sponsor", desc: "Exclusive sponsor of the pre-conference VIP reception" },
-                    { name: "pitchSponsor", label: "Pitch Sponsor", desc: "Sponsor the GovTech Startup Pitch Competition" },
-                  ] as const).map((item) => (
-                    <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
-                      <FormItem className="flex items-start gap-3 p-4 rounded-xl border border-border hover:bg-slate-50 transition-colors">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                            data-testid={`checkbox-${item.name}`}
-                          />
-                        </FormControl>
-                        <div>
-                          <FormLabel className="font-semibold text-[#0A1F44] cursor-pointer">{item.label}</FormLabel>
-                          <p className="text-sm text-muted-foreground">{item.desc}</p>
-                        </div>
-                      </FormItem>
-                    )} />
-                  ))}
+                {/* Additional Opportunities — checkboxes sit below the radio group */}
+                <div className="border-t border-border pt-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <h4 className="font-bold text-[#0A1F44]">Additional Opportunities</h4>
+                    <span className="text-sm text-muted-foreground">(Check all that apply)</span>
+                  </div>
+                  <div className="space-y-3">
+                    {([
+                      { name: "hackathonSponsor", label: "Hackathon Sponsor", desc: "Title sponsor of the GovTech Hackathon" },
+                      { name: "vipReceptionSponsor", label: "VIP Reception Sponsor", desc: "Exclusive sponsor of the VIP reception" },
+                      { name: "pitchSponsor", label: "Pitch Sponsor", desc: "Sponsor the GovTech Startup Pitch Competition" },
+                    ] as const).map((item) => (
+                      <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
+                        <FormItem className="flex items-start gap-3 p-4 rounded-xl border border-border hover:bg-slate-50 transition-colors">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid={`checkbox-${item.name}`}
+                            />
+                          </FormControl>
+                          <div>
+                            <FormLabel className="font-semibold text-[#0A1F44] cursor-pointer">{item.label}</FormLabel>
+                            <p className="text-sm text-muted-foreground">{item.desc}</p>
+                          </div>
+                        </FormItem>
+                      )} />
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -824,6 +871,16 @@ export default function Sponsorship() {
                 <div className="bg-slate-50 rounded-xl px-5 py-4 border border-border text-sm text-muted-foreground">
                   Payments made payable to: <strong className="text-foreground">Silicon Valley PropTech Association 501(c)3</strong> — EIN# 93-1824057.{" "}
                   <a href="#" className="text-[#005A9E] underline hover:text-[#0A1F44]">Read payment instructions</a>.
+                </div>
+                <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-amber-700 font-bold text-sm uppercase tracking-wide">Payment Deadline</span>
+                    <span className="bg-amber-200 text-amber-800 font-black text-sm px-3 py-0.5 rounded-full">September 15, 2026</span>
+                  </div>
+                  <ul className="text-sm text-amber-800 space-y-1 list-disc list-inside">
+                    <li>Sponsorship payment is due within 15 days of submitting this form.</li>
+                    <li>All payments must be received by September 15, 2026 to be included in promotional material.</li>
+                  </ul>
                 </div>
                 <FormField
                   control={form.control}
