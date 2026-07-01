@@ -207,12 +207,23 @@ export default function Register() {
     setStep((s) => s - 1);
   }
 
-  function onSubmit(_values: FormData) {
-    toast({
-      title: "Pre-Registration Received!",
-      description: "We'll send a confirmation to your email shortly.",
-    });
-    setStep(4);
+  async function onSubmit(values: FormData) {
+    const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+    try {
+      const res = await fetch(`${BASE}/api/registrations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        toast({ title: "Submission failed", description: err.error ?? "Please try again.", variant: "destructive" });
+        return;
+      }
+      setStep(4);
+    } catch {
+      toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });
+    }
   }
 
   return (

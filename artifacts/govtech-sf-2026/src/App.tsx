@@ -17,28 +17,38 @@ import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
 import Location from "@/pages/location";
 import NotFound from "@/pages/not-found";
+import AdminPortal from "@/pages/admin/index";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <PageLayout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/about" component={About} />
-        <Route path="/programme" component={Programme} />
-        <Route path="/keynotes" component={Keynotes} />
-        <Route path="/conference-elements" component={ConferenceElements} />
-        <Route path="/tickets" component={Tickets} />
-        <Route path="/register" component={Register} />
-        <Route path="/sponsorship" component={Sponsorship} />
-        <Route path="/exhibition" component={Exhibition} />
-        <Route path="/volunteer" component={Volunteer} />
-        <Route path="/accommodation" component={Accommodation} />
-        <Route path="/location" component={Location} />
-        <Route component={NotFound} />
-      </Switch>
-    </PageLayout>
+    <Switch>
+      {/* Admin portal — no public PageLayout */}
+      <Route path="/admin" component={AdminPortal} />
+      <Route path="/admin/:rest*" component={AdminPortal} />
+
+      {/* Public site */}
+      <Route>
+        <PageLayout>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/about" component={About} />
+            <Route path="/programme" component={Programme} />
+            <Route path="/keynotes" component={Keynotes} />
+            <Route path="/conference-elements" component={ConferenceElements} />
+            <Route path="/tickets" component={Tickets} />
+            <Route path="/register" component={Register} />
+            <Route path="/sponsorship" component={Sponsorship} />
+            <Route path="/exhibition" component={Exhibition} />
+            <Route path="/volunteer" component={Volunteer} />
+            <Route path="/accommodation" component={Accommodation} />
+            <Route path="/location" component={Location} />
+            <Route component={NotFound} />
+          </Switch>
+        </PageLayout>
+      </Route>
+    </Switch>
   );
 }
 

@@ -293,12 +293,47 @@ export default function Sponsorship() {
 
   const selectedTier = form.watch("sponsorshipTier");
 
-  function onSubmit(_values: FormData) {
-    toast({
-      title: "Registration Submitted!",
-      description: "Our sponsorship team will contact you within 2 business days.",
-    });
-    form.reset();
+  async function onSubmit(values: FormData) {
+    const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const additionalOpps: string[] = [];
+    if (values.hackathonSponsor) additionalOpps.push("Hackathon Sponsor");
+    if (values.vipReceptionSponsor) additionalOpps.push("VIP Reception Sponsor");
+    if (values.pitchSponsor) additionalOpps.push("Pitch Competition Sponsor");
+
+    const payload = {
+      organizationName: values.companyName,
+      contactName: values.primaryContactName,
+      contactTitle: values.primaryContactTitle,
+      contactEmail: values.primaryContactEmail,
+      contactPhone: values.primaryContactPhone,
+      website: values.website || undefined,
+      selectedTier: values.sponsorshipTier,
+      additionalOpportunities: additionalOpps.length ? additionalOpps : undefined,
+      strategicPartnerDetails: values.strategicPartnerDetails || undefined,
+      customPackageDetails: values.customAmount || undefined,
+      billingAddress: values.mailingAddress || undefined,
+      paymentMethod: values.paymentMethod || undefined,
+    };
+
+    try {
+      const res = await fetch(`${BASE}/api/sponsorships`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        toast({ title: "Submission failed", description: err.error ?? "Please try again.", variant: "destructive" });
+        return;
+      }
+      toast({
+        title: "Application Submitted!",
+        description: "Our sponsorship team will contact you within 2 business days.",
+      });
+      form.reset();
+    } catch {
+      toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });
+    }
   }
 
   return (
