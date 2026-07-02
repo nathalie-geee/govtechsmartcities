@@ -40,35 +40,33 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 pt-8">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 pt-8">
 
-            {/* Left: text content */}
+            {/* Left: large white logo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="flex-shrink-0 flex items-center justify-center"
+            >
+              <img
+                src={logoNoBgPath}
+                alt="GovTech Smart Cities"
+                className="w-56 h-56 md:w-72 md:h-72 lg:w-[400px] lg:h-[400px] object-contain"
+                style={{
+                  filter: "brightness(0) invert(1) drop-shadow(0 0 40px rgba(63,174,73,0.4))",
+                }}
+              />
+            </motion.div>
+
+            {/* Right: text content */}
             <div className="flex-1 min-w-0">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-sm mb-6"
-              >
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span className="text-sm font-semibold tracking-wide uppercase">Shaping what's next</span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-4 font-serif"
-              >
-                GovTech Smart Cities{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">2026</span>
-              </motion.h1>
-
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
-                className="text-xl md:text-2xl font-semibold text-accent mb-5 leading-snug"
+                className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6"
+                style={{ color: "#C8FF5A" }}
               >
                 Rapidly deploying civic innovation in an AI-powered world
               </motion.p>
@@ -120,23 +118,6 @@ export default function Home() {
                 </Link>
               </motion.div>
             </div>
-
-            {/* Right: large white logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="flex-shrink-0 flex items-center justify-center"
-            >
-              <img
-                src={logoNoBgPath}
-                alt="GovTech Smart Cities"
-                className="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain"
-                style={{
-                  filter: "brightness(0) invert(1) drop-shadow(0 0 40px rgba(63,174,73,0.4))",
-                }}
-              />
-            </motion.div>
 
           </div>
         </div>
