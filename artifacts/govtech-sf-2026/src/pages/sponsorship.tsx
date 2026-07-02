@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -282,6 +282,10 @@ export default function Sponsorship() {
   const [currentStep, setCurrentStep] = useState(0);
   const [direction, setDirection] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [guidelinesFile, setGuidelinesFile] = useState<File | null>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const guidelinesInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -857,19 +861,61 @@ export default function Sponsorship() {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                               <label className="text-sm font-medium text-foreground block mb-2">Upload Logo</label>
-                              <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
-                                <div className="font-medium mb-1">Click to upload logo</div>
-                                <div className="text-xs">PNG, SVG, or EPS recommended</div>
+                              <input
+                                ref={logoInputRef}
+                                type="file"
+                                accept=".png,.svg,.eps,.jpg,.jpeg,.ai,.pdf"
+                                className="hidden"
+                                onChange={e => setLogoFile(e.target.files?.[0] ?? null)}
+                              />
+                              <div
+                                onClick={() => logoInputRef.current?.click()}
+                                className={`border-2 border-dashed rounded-xl p-6 text-center text-sm cursor-pointer transition-colors ${logoFile ? "border-[#3FAE49] bg-[#3FAE49]/5 text-foreground" : "border-border text-muted-foreground hover:border-[#005A9E]"}`}
+                              >
+                                {logoFile ? (
+                                  <>
+                                    <div className="font-semibold text-[#3FAE49] mb-1">✓ {logoFile.name}</div>
+                                    <div className="text-xs text-muted-foreground">Click to change</div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="font-medium mb-1">Click to upload logo</div>
+                                    <div className="text-xs">PNG, SVG, EPS, or AI recommended</div>
+                                  </>
+                                )}
                               </div>
                             </div>
                             <div>
                               <label className="text-sm font-medium text-foreground block mb-2">Upload Brand Guidelines</label>
-                              <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
-                                <div className="font-medium mb-1">Click to upload guidelines</div>
-                                <div className="text-xs">PDF preferred</div>
+                              <input
+                                ref={guidelinesInputRef}
+                                type="file"
+                                accept=".pdf,.doc,.docx,.zip"
+                                className="hidden"
+                                onChange={e => setGuidelinesFile(e.target.files?.[0] ?? null)}
+                              />
+                              <div
+                                onClick={() => guidelinesInputRef.current?.click()}
+                                className={`border-2 border-dashed rounded-xl p-6 text-center text-sm cursor-pointer transition-colors ${guidelinesFile ? "border-[#3FAE49] bg-[#3FAE49]/5 text-foreground" : "border-border text-muted-foreground hover:border-[#005A9E]"}`}
+                              >
+                                {guidelinesFile ? (
+                                  <>
+                                    <div className="font-semibold text-[#3FAE49] mb-1">✓ {guidelinesFile.name}</div>
+                                    <div className="text-xs text-muted-foreground">Click to change</div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="font-medium mb-1">Click to upload guidelines</div>
+                                    <div className="text-xs">PDF, DOC, or ZIP preferred</div>
+                                  </>
+                                )}
                               </div>
                             </div>
                           </div>
+                          <p className="text-xs text-muted-foreground">
+                            Files selected above will be referenced in your submission. You can also email assets directly to{" "}
+                            <a href="mailto:govtechsmartcities@gmail.com" className="underline">govtechsmartcities@gmail.com</a>.
+                          </p>
                           <FormField control={form.control} name="preferredCompanyDescription" render={({ field }) => (
                             <FormItem>
                               <FormLabel>Preferred Company Description <span className="text-muted-foreground font-normal">(for event programme)</span></FormLabel>
