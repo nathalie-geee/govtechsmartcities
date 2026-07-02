@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -9,7 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
-import { Check, X, Star, Zap, Sprout, Lightbulb, Link2, Users, Building2, Award, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Check, X, Star, Zap, Sprout, Lightbulb, Link2, Users, Building2,
+  Award, ChevronDown, ChevronUp, ArrowRight, ArrowLeft,
+} from "lucide-react";
 
 const tiers = [
   {
@@ -193,42 +197,34 @@ const matrixRows = [
 ];
 
 const formSchema = z.object({
-  // Section 1
   companyName: z.string().min(2, "Company/Organization name is required"),
   website: z.string().url("Please enter a valid URL").or(z.literal("")),
   industry: z.string().min(1, "Industry is required"),
   hqLocation: z.string().min(2, "Headquarters location is required"),
   companyDescription: z.string().max(700, "Please keep to approximately 100 words").optional(),
-  // Section 2
   primaryContactName: z.string().min(2, "Full name is required"),
   primaryContactTitle: z.string().min(1, "Title is required"),
   primaryContactEmail: z.string().email("Valid email is required"),
   primaryContactPhone: z.string().min(7, "Phone number is required"),
   mailingAddress: z.string().min(5, "Mailing address is required"),
-  // Section 3
   sponsorshipTier: z.string().min(1, "Please select a sponsorship tier"),
   customAmount: z.string().optional(),
-  // Section 4
   hackathonSponsor: z.boolean().default(false),
   vipReceptionSponsor: z.boolean().default(false),
   pitchSponsor: z.boolean().default(false),
-  // Section 5
   linkedinUrl: z.string().optional(),
   socialMediaHandles: z.string().optional(),
   preferredCompanyDescription: z.string().optional(),
-  // Section 6
   primaryAttendeeNames: z.string().optional(),
   vipReceptionAttendees: z.string().optional(),
   boothContact: z.string().optional(),
   marketingContact: z.string().optional(),
   financeContact: z.string().optional(),
-  // Section 8
   paymentMethod: z.enum(["ach", "wire", "credit_card"], { required_error: "Please select a payment method" }),
   apContactName: z.string().optional(),
   apContactEmail: z.string().optional(),
   apContactPhone: z.string().optional(),
   poNumber: z.string().optional(),
-  // Section 9
   authorizedRepName: z.string().min(2, "Authorized representative name is required"),
   authorizedRepTitle: z.string().min(1, "Title is required"),
   authorizedRepCompany: z.string().min(2, "Company name is required"),
@@ -240,15 +236,48 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+const STEPS = [
+  { label: "Organization", fields: ["companyName", "website", "industry", "hqLocation", "companyDescription"] },
+  { label: "Contact",      fields: ["primaryContactName", "primaryContactTitle", "primaryContactEmail", "primaryContactPhone", "mailingAddress"] },
+  { label: "Sponsorship",  fields: ["sponsorshipTier", "customAmount", "strategicPartnerDetails", "hackathonSponsor", "vipReceptionSponsor", "pitchSponsor"] },
+  { label: "Branding",     fields: ["linkedinUrl", "socialMediaHandles", "preferredCompanyDescription"] },
+  { label: "Attendees",    fields: ["primaryAttendeeNames", "vipReceptionAttendees", "boothContact", "marketingContact", "financeContact"] },
+  { label: "Payment",      fields: ["paymentMethod", "apContactName", "apContactEmail", "apContactPhone", "poNumber"] },
+  { label: "Agreement",    fields: ["authorizedRepName", "authorizedRepTitle", "authorizedRepCompany", "agreementDate", "digitalInitial", "certificationCheck"] },
+];
+
 function MatrixCell({ value }: { value: boolean | string }) {
   if (value === true) return <Check className="mx-auto text-[#3FAE49]" size={18} />;
   if (value === false) return <X className="mx-auto text-gray-300" size={16} />;
   return <span className="text-xs font-semibold text-[#005A9E] text-center block">{value}</span>;
 }
 
+const slideVariants = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 80 : -80,
+    opacity: 0,
+    rotateY: dir > 0 ? 8 : -8,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    rotateY: 0,
+    transition: { duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] },
+  },
+  exit: (dir: number) => ({
+    x: dir > 0 ? -80 : 80,
+    opacity: 0,
+    rotateY: dir > 0 ? -8 : 8,
+    transition: { duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] },
+  }),
+};
+
 export default function Sponsorship() {
   const { toast } = useToast();
   const [showMatrix, setShowMatrix] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [submitted, setSubmitted] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -293,6 +322,19 @@ export default function Sponsorship() {
 
   const selectedTier = form.watch("sponsorshipTier");
 
+  async function goNext() {
+    const fieldsToValidate = STEPS[currentStep].fields as (keyof FormData)[];
+    const valid = await form.trigger(fieldsToValidate);
+    if (!valid) return;
+    setDirection(1);
+    setCurrentStep((s) => s + 1);
+  }
+
+  function goBack() {
+    setDirection(-1);
+    setCurrentStep((s) => s - 1);
+  }
+
   async function onSubmit(values: FormData) {
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
     const additionalOpps: string[] = [];
@@ -326,11 +368,7 @@ export default function Sponsorship() {
         toast({ title: "Submission failed", description: err.error ?? "Please try again.", variant: "destructive" });
         return;
       }
-      toast({
-        title: "Application Submitted!",
-        description: "Our sponsorship team will contact you within 2 business days.",
-      });
-      form.reset();
+      setSubmitted(true);
     } catch {
       toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });
     }
@@ -375,36 +413,12 @@ export default function Sponsorship() {
           <h2 className="text-3xl font-black font-serif text-[#0A1F44] text-center mb-12">Why Sponsor GovTech SF 2026?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              {
-                icon: Building2,
-                title: "Unmatched Government Access",
-                desc: "Direct engagement with elected officials, agency directors, and policy-makers from federal, state, and municipal governments across six continents.",
-              },
-              {
-                icon: Zap,
-                title: "Innovation Credibility",
-                desc: "Align your brand with the most forward-thinking conference on AI, smart cities, and digital public infrastructure — at the birthplace of the United Nations Charter.",
-              },
-              {
-                icon: Users,
-                title: "Qualified Decision-Makers",
-                desc: "75% of attendees hold C-suite, Director, or VP titles. Every connection you make has direct procurement or policy authority.",
-              },
-              {
-                icon: Star,
-                title: "Global Media Exposure",
-                desc: "Extensive press coverage, social media reach of 2M+, and inclusion in all pre- and post-event publications and digital campaigns.",
-              },
-              {
-                icon: Lightbulb,
-                title: "Thought Leadership Platform",
-                desc: "Premium speaking opportunities, moderated panels, and workshop facilitation to showcase your expertise and solutions.",
-              },
-              {
-                icon: Link2,
-                title: "Partnership Ecosystem",
-                desc: "The GovTech SF network extends beyond the event — sponsored organizations gain year-round visibility in our digital community and publications.",
-              },
+              { icon: Building2, title: "Unmatched Government Access", desc: "Direct engagement with elected officials, agency directors, and policy-makers from federal, state, and municipal governments across six continents." },
+              { icon: Zap, title: "Innovation Credibility", desc: "Align your brand with the most forward-thinking conference on AI, smart cities, and digital public infrastructure — at the birthplace of the United Nations Charter." },
+              { icon: Users, title: "Qualified Decision-Makers", desc: "75% of attendees hold C-suite, Director, or VP titles. Every connection you make has direct procurement or policy authority." },
+              { icon: Star, title: "Global Media Exposure", desc: "Extensive press coverage, social media reach of 2M+, and inclusion in all pre- and post-event publications and digital campaigns." },
+              { icon: Lightbulb, title: "Thought Leadership Platform", desc: "Premium speaking opportunities, moderated panels, and workshop facilitation to showcase your expertise and solutions." },
+              { icon: Link2, title: "Partnership Ecosystem", desc: "The GovTech SF network extends beyond the event — sponsored organizations gain year-round visibility in our digital community and publications." },
             ].map((item) => (
               <div key={item.title} className="bg-white rounded-2xl p-6 border border-border shadow-sm">
                 <div className="w-12 h-12 rounded-xl bg-[#0A1F44] flex items-center justify-center mb-4">
@@ -529,21 +543,18 @@ export default function Sponsorship() {
                 <thead>
                   <tr className="bg-[#0A1F44] text-white">
                     <th className="text-left px-4 py-3 font-semibold w-48 rounded-tl-xl">Benefit</th>
-                    {tiers.map((tier) => (
-                      <th key={tier.id} className="text-center px-3 py-3 font-semibold text-xs last:rounded-tr-xl">
-                        <div>{tier.name}</div>
-                        <div className="text-[#8CC63F] font-normal mt-0.5">{tier.price}</div>
-                      </th>
+                    {tiers.map((t) => (
+                      <th key={t.id} className="px-3 py-3 font-semibold text-center text-xs last:rounded-tr-xl">{t.name}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {matrixRows.map((row, idx) => (
-                    <tr key={row} className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"}>
-                      <td className="px-4 py-2.5 font-medium text-[#0A1F44] text-xs">{row}</td>
-                      {tiers.map((tier) => (
-                        <td key={tier.id} className="px-3 py-2.5 text-center">
-                          <MatrixCell value={tier.benefits[row as keyof typeof tier.benefits]} />
+                  {matrixRows.map((row, i) => (
+                    <tr key={row} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
+                      <td className="px-4 py-2.5 text-foreground font-medium">{row}</td>
+                      {tiers.map((t) => (
+                        <td key={t.id} className="px-3 py-2.5 text-center">
+                          <MatrixCell value={t.benefits[row as keyof typeof t.benefits]} />
                         </td>
                       ))}
                     </tr>
@@ -579,486 +590,519 @@ export default function Sponsorship() {
         </div>
       </section>
 
-      {/* Registration Form */}
+      {/* Multi-step Registration Form */}
       <section id="register" className="py-16 bg-[#0A1F44]">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div className="container mx-auto px-4 md:px-8 max-w-3xl">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-black font-serif text-white mb-4">Sponsor Registration Form</h2>
-            <p className="text-white/70 max-w-xl mx-auto">Complete this form to register as a sponsor of GovTech Smart Cities 2026. Our team will follow up within 2 business days.</p>
+            <p className="text-white/70 max-w-xl mx-auto">Complete this form to register as a sponsor. Our team will follow up within 2 business days.</p>
           </div>
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-
-              {/* Section 1: Organization Information */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">1</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Organization Information</h3>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField control={form.control} name="companyName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Company / Organization Name <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="Acme Corporation" {...field} data-testid="input-company-name" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="website" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Website</FormLabel>
-                      <FormControl><Input placeholder="https://www.example.com" {...field} data-testid="input-website" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="industry" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Industry <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="e.g. GovTech, FinTech, AI, Civic Innovation" {...field} data-testid="input-industry" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="hqLocation" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Headquarters Location <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="City, State/Province, Country" {...field} data-testid="input-hq-location" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-                <FormField control={form.control} name="companyDescription" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Company Description <span className="text-muted-foreground font-normal">(~100 words — for use in media and event materials)</span></FormLabel>
-                    <FormControl><Textarea rows={4} placeholder="Brief description of your organization's mission, products, and impact..." {...field} data-testid="textarea-company-description" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+          {submitted ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-white rounded-2xl p-12 text-center"
+            >
+              <div className="w-20 h-20 rounded-full bg-[#3FAE49]/10 flex items-center justify-center mx-auto mb-6">
+                <Check size={40} className="text-[#3FAE49]" />
               </div>
+              <h3 className="text-2xl font-black font-serif text-[#0A1F44] mb-3">Application Submitted!</h3>
+              <p className="text-muted-foreground max-w-sm mx-auto">Our sponsorship team will review your application and contact you within 2 business days.</p>
+            </motion.div>
+          ) : (
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)}>
 
-              {/* Section 2: Primary Contact */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">2</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Primary Contact</h3>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField control={form.control} name="primaryContactName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Full Name <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="Jane Smith" {...field} data-testid="input-primary-name" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="primaryContactTitle" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Title <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="Chief Partnerships Officer" {...field} data-testid="input-primary-title" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="primaryContactEmail" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input type="email" placeholder="jane@example.com" {...field} data-testid="input-primary-email" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="primaryContactPhone" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="+1 (415) 000-0000" {...field} data-testid="input-primary-phone" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-                <FormField control={form.control} name="mailingAddress" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Mailing Address <span className="text-red-500">*</span></FormLabel>
-                    <FormControl><Textarea rows={2} placeholder="Street, City, State, ZIP, Country" {...field} data-testid="textarea-mailing-address" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-              </div>
-
-              {/* Section 3: Sponsorship Selection + Additional Opportunities */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">3</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Sponsorship Selection</h3>
-                </div>
-                <FormField
-                  control={form.control}
-                  name="sponsorshipTier"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          value={field.value}
-                          className="space-y-3"
-                          data-testid="radiogroup-sponsorship-tier"
+                {/* Progress bar */}
+                <div className="mb-8">
+                  <div className="flex justify-between mb-2">
+                    {STEPS.map((step, i) => (
+                      <div key={step.label} className="flex flex-col items-center gap-1">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                            i < currentStep
+                              ? "bg-[#3FAE49] text-white"
+                              : i === currentStep
+                              ? "bg-white text-[#0A1F44] ring-2 ring-white/50"
+                              : "bg-white/20 text-white/50"
+                          }`}
                         >
-                          {[
-                            { value: "cognitive-visionary", label: "Cognitive Visionary", price: "$100,000+" },
-                            { value: "catalyst-accelerator", label: "Catalyst Accelerator", price: "$50,000+" },
-                            { value: "intelligence-cultivator", label: "Intelligence Cultivator", price: "$25,000+" },
-                            { value: "innovation-pioneer", label: "Innovation Pioneer", price: "$10,000+" },
-                            { value: "civic-connector", label: "Civic Connector", price: "$5,000+" },
-                          ].map((option) => (
-                            <label
-                              key={option.value}
-                              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === option.value ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`}
-                              data-testid={`radio-tier-${option.value}`}
-                            >
-                              <RadioGroupItem value={option.value} className="shrink-0" />
-                              <div className="flex-1">
-                                <div className="font-semibold text-[#0A1F44]">{option.label}</div>
-                              </div>
-                              <div className="font-bold text-[#005A9E] text-sm">{option.price}</div>
-                            </label>
-                          ))}
-
-                          {/* Strategic Partner — inside RadioGroup so RadioGroupItem has context */}
-                          <div>
-                            <label
-                              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "strategic-partner" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`}
-                              data-testid="radio-tier-strategic-partner"
-                            >
-                              <RadioGroupItem value="strategic-partner" className="shrink-0" />
-                              <div className="flex-1">
-                                <div className="font-semibold text-[#0A1F44]">Strategic Partner</div>
-                              </div>
-                              <div className="font-bold text-[#005A9E] text-sm">Custom</div>
-                            </label>
-                            {field.value === "strategic-partner" && (
-                              <div className="mt-3 ml-2">
-                                <FormField control={form.control} name="strategicPartnerDetails" render={({ field: detailField }) => (
-                                  <FormItem>
-                                    <FormLabel className="text-sm text-[#0A1F44]">Describe your proposed partnership <span className="text-muted-foreground font-normal">(goals, scope, areas of alignment)</span></FormLabel>
-                                    <FormControl>
-                                      <Textarea
-                                        rows={4}
-                                        placeholder="Please describe your organization's strategic objectives, how you envision this partnership, and any specific areas of GovTech SF 2026 you'd like to be associated with..."
-                                        {...detailField}
-                                        data-testid="textarea-strategic-partner-details"
-                                      />
-                                    </FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )} />
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Custom Sponsorship — inside RadioGroup */}
-                          <div>
-                            <label
-                              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "custom" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`}
-                              data-testid="radio-tier-custom"
-                            >
-                              <RadioGroupItem value="custom" className="shrink-0" />
-                              <div className="flex-1">
-                                <div className="font-semibold text-[#0A1F44]">Custom Sponsorship</div>
-                              </div>
-                              <div className="font-bold text-[#005A9E] text-sm">Custom Amount</div>
-                            </label>
-                            {field.value === "custom" && (
-                              <div className="mt-3 ml-2">
-                                <FormField control={form.control} name="customAmount" render={({ field: amtField }) => (
-                                  <FormItem>
-                                    <FormLabel>Custom Sponsorship Amount</FormLabel>
-                                    <FormControl><Input placeholder="$" {...amtField} data-testid="input-custom-amount" /></FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )} />
-                              </div>
-                            )}
-                          </div>
-                        </RadioGroup>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {/* Additional Opportunities — checkboxes sit below the radio group */}
-                <div className="border-t border-border pt-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <h4 className="font-bold text-[#0A1F44]">Additional Opportunities</h4>
-                    <span className="text-sm text-muted-foreground">(Check all that apply)</span>
-                  </div>
-                  <div className="space-y-3">
-                    {([
-                      { name: "hackathonSponsor", label: "Hackathon Sponsor", desc: "Title sponsor of the GovTech Hackathon" },
-                      { name: "vipReceptionSponsor", label: "VIP Reception Sponsor", desc: "Exclusive sponsor of the VIP reception" },
-                      { name: "pitchSponsor", label: "Pitch Sponsor", desc: "Sponsor the GovTech Startup Pitch Competition" },
-                    ] as const).map((item) => (
-                      <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
-                        <FormItem className="flex items-start gap-3 p-4 rounded-xl border border-border hover:bg-slate-50 transition-colors">
-                          <FormControl>
-                            <Checkbox
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                              data-testid={`checkbox-${item.name}`}
-                            />
-                          </FormControl>
-                          <div>
-                            <FormLabel className="font-semibold text-[#0A1F44] cursor-pointer">{item.label}</FormLabel>
-                            <p className="text-sm text-muted-foreground">{item.desc}</p>
-                          </div>
-                        </FormItem>
-                      )} />
+                          {i < currentStep ? <Check size={14} /> : i + 1}
+                        </div>
+                        <span className={`text-xs font-medium hidden sm:block transition-colors ${i === currentStep ? "text-white" : "text-white/40"}`}>
+                          {step.label}
+                        </span>
+                      </div>
                     ))}
                   </div>
-                </div>
-              </div>
-
-              {/* Section 5: Branding Information */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">5</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Branding Information</h3>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="text-sm font-medium text-foreground block mb-2">Upload Logo</label>
-                    <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
-                      <div className="font-medium mb-1">Click to upload logo</div>
-                      <div className="text-xs">PNG, SVG, or EPS recommended</div>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground block mb-2">Upload Brand Guidelines</label>
-                    <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
-                      <div className="font-medium mb-1">Click to upload guidelines</div>
-                      <div className="text-xs">PDF preferred</div>
-                    </div>
+                  <div className="relative h-1.5 bg-white/20 rounded-full mt-1">
+                    <motion.div
+                      className="absolute left-0 top-0 h-full bg-[#3FAE49] rounded-full"
+                      animate={{ width: `${(currentStep / (STEPS.length - 1)) * 100}%` }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                    />
                   </div>
                 </div>
-                <FormField control={form.control} name="preferredCompanyDescription" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Preferred Company Description <span className="text-muted-foreground font-normal">(for event programme)</span></FormLabel>
-                    <FormControl><Textarea rows={3} placeholder="Short description as you'd like it to appear in official event materials..." {...field} data-testid="textarea-preferred-description" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField control={form.control} name="linkedinUrl" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>LinkedIn URL</FormLabel>
-                      <FormControl><Input placeholder="https://linkedin.com/company/..." {...field} data-testid="input-linkedin" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="socialMediaHandles" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Social Media Handles</FormLabel>
-                      <FormControl><Input placeholder="@handle (X, Instagram, Facebook...)" {...field} data-testid="input-social-handles" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-              </div>
 
-              {/* Section 6: Attendee Information */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">6</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Attendee Information</h3>
-                </div>
-                <FormField control={form.control} name="primaryAttendeeNames" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Primary Attendee Names</FormLabel>
-                    <FormControl><Textarea rows={2} placeholder="Full names of primary attendees (one per line)" {...field} data-testid="textarea-primary-attendees" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-                <FormField control={form.control} name="vipReceptionAttendees" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>VIP Reception Attendees</FormLabel>
-                    <FormControl><Textarea rows={2} placeholder="Names of attendees for the VIP Reception (if applicable)" {...field} data-testid="textarea-vip-attendees" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-                <div className="grid grid-cols-1 gap-6">
-                  {([
-                    { name: "boothContact", label: "Booth Contact", placeholder: "Name, email, telephone" },
-                    { name: "marketingContact", label: "Marketing Contact", placeholder: "Name, email, telephone" },
-                    { name: "financeContact", label: "Finance Contact", placeholder: "Name, email, telephone" },
-                  ] as const).map((item) => (
-                    <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{item.label}</FormLabel>
-                        <FormControl><Input placeholder={item.placeholder} {...field} data-testid={`input-${item.name}`} /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )} />
-                  ))}
-                </div>
-              </div>
+                {/* Sliding step panels */}
+                <div className="overflow-hidden" style={{ perspective: "1000px" }}>
+                  <AnimatePresence mode="wait" custom={direction}>
+                    <motion.div
+                      key={currentStep}
+                      custom={direction}
+                      variants={slideVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      className="bg-white rounded-2xl p-6 md:p-8 space-y-6"
+                    >
+                      {/* Step header */}
+                      <div className="flex items-center gap-3 border-b border-border pb-4">
+                        <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">
+                          {currentStep + 1}
+                        </div>
+                        <h3 className="text-xl font-bold text-[#0A1F44]">
+                          {["Organization Information", "Primary Contact", "Sponsorship Selection", "Branding Information", "Attendee Information", "Payment Information", "Agreement & Authorization"][currentStep]}
+                        </h3>
+                      </div>
 
-              {/* Section 8: Payment Information */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">7</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Payment Information</h3>
-                </div>
-                <div className="bg-slate-50 rounded-xl px-5 py-4 border border-border text-sm text-muted-foreground">
-                  Payments made payable to: <strong className="text-foreground">Silicon Valley PropTech Association 501(c)3</strong> — EIN# 93-1824057.{" "}
-                  <a href="#" className="text-[#005A9E] underline hover:text-[#0A1F44]">Read payment instructions</a>.
-                </div>
-                <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-amber-700 font-bold text-sm uppercase tracking-wide">Payment Deadline</span>
-                    <span className="bg-amber-200 text-amber-800 font-black text-sm px-3 py-0.5 rounded-full">September 15, 2026</span>
-                  </div>
-                  <ul className="text-sm text-amber-800 space-y-1 list-disc list-inside">
-                    <li>Sponsorship payment is due within 15 days of submitting this form.</li>
-                    <li>All payments must be received by September 15, 2026 to be included in promotional material.</li>
-                  </ul>
-                </div>
-                <FormField
-                  control={form.control}
-                  name="paymentMethod"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Preferred Payment Method <span className="text-red-500">*</span></FormLabel>
-                      <FormControl>
-                        <RadioGroup onValueChange={field.onChange} value={field.value} className="flex flex-wrap gap-4" data-testid="radiogroup-payment-method">
-                          {[
-                            { value: "ach", label: "ACH" },
-                            { value: "wire", label: "Wire Transfer" },
-                            { value: "credit_card", label: "Credit Card (+3.5% processing fee)" },
-                          ].map((opt) => (
-                            <label key={opt.value} className={`flex items-center gap-3 px-5 py-3 rounded-xl border cursor-pointer transition-all ${field.value === opt.value ? "border-[#005A9E] bg-[#005A9E]/5" : "border-border hover:border-[#005A9E]/40"}`} data-testid={`radio-payment-${opt.value}`}>
-                              <RadioGroupItem value={opt.value} />
-                              <span className="font-medium text-sm">{opt.label}</span>
-                            </label>
-                          ))}
-                        </RadioGroup>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <FormField control={form.control} name="apContactName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Accounts Payable Contact</FormLabel>
-                      <FormControl><Input placeholder="Full name" {...field} data-testid="input-ap-name" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="apContactEmail" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>AP Email</FormLabel>
-                      <FormControl><Input type="email" placeholder="ap@example.com" {...field} data-testid="input-ap-email" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="apContactPhone" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>AP Phone</FormLabel>
-                      <FormControl><Input placeholder="+1 (415) 000-0000" {...field} data-testid="input-ap-phone" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-                <FormField control={form.control} name="poNumber" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>PO Number <span className="text-muted-foreground font-normal">(if applicable)</span></FormLabel>
-                    <FormControl><Input placeholder="PO-000000" {...field} data-testid="input-po-number" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-              </div>
+                      {/* Step 0: Organization */}
+                      {currentStep === 0 && (
+                        <>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="companyName" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Company / Organization Name <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="Acme Corporation" {...field} data-testid="input-company-name" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="website" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Website</FormLabel>
+                                <FormControl><Input placeholder="https://www.example.com" {...field} data-testid="input-website" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="industry" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Industry <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="e.g. GovTech, FinTech, AI, Civic Innovation" {...field} data-testid="input-industry" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="hqLocation" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Headquarters Location <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="City, State/Province, Country" {...field} data-testid="input-hq-location" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                          </div>
+                          <FormField control={form.control} name="companyDescription" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Company Description <span className="text-muted-foreground font-normal">(~100 words — for use in media and event materials)</span></FormLabel>
+                              <FormControl><Textarea rows={4} placeholder="Brief description of your organization's mission, products, and impact..." {...field} data-testid="textarea-company-description" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </>
+                      )}
 
-              {/* Section 9: Agreement & Authorization */}
-              <div className="bg-white rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <div className="w-8 h-8 rounded-full bg-[#0A1F44] text-white flex items-center justify-center font-bold text-sm">8</div>
-                  <h3 className="text-xl font-bold text-[#0A1F44]">Agreement &amp; Authorization</h3>
-                </div>
-                <div className="bg-slate-50 rounded-xl p-5 border border-border text-sm space-y-3">
-                  <p className="font-semibold text-[#0A1F44] mb-2">By submitting this form, the Sponsor agrees to the following terms:</p>
-                  <ol className="space-y-2 list-decimal list-inside text-muted-foreground">
-                    <li>Sponsor agrees to provide the sponsorship amount selected above.</li>
-                    <li>Sponsor acknowledges that sponsorship benefits are outlined in the GovTech Smart Cities 2026 Sponsorship Prospectus and Sponsor Benefit Matrix.</li>
-                    <li>Sponsor grants GovTech Smart Cities 2026 permission to use approved logos and trademarks for event promotion and sponsor recognition.</li>
-                    <li>Organizer reserves the right to make reasonable modifications to the event schedule, venue layout, sponsorship benefits, or program due to operational, safety, venue, or force majeure circumstances.</li>
-                    <li>Sponsorship payment is due within 15 days of submitting this form.</li>
-                    <li>All payments must be received by September 15 to be included in promotional material.</li>
-                    <li>Participation as a sponsor does not imply endorsement of Sponsor products or services by GovTech Smart Cities 2026 or participating government agencies.</li>
-                    <li>This agreement shall be governed by the laws of the State of California.</li>
-                  </ol>
-                  <p className="pt-2">
-                    <a href="#" className="text-[#005A9E] underline hover:text-[#0A1F44] font-medium">Read Full Sponsorship Agreement</a>
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField control={form.control} name="authorizedRepName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Authorized Representative Name <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="Full legal name" {...field} data-testid="input-auth-name" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="authorizedRepTitle" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Title <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="e.g. Chief Executive Officer" {...field} data-testid="input-auth-title" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="authorizedRepCompany" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Company <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input placeholder="Legal company name" {...field} data-testid="input-auth-company" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="agreementDate" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Date <span className="text-red-500">*</span></FormLabel>
-                      <FormControl><Input type="date" {...field} data-testid="input-agreement-date" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-                <FormField control={form.control} name="digitalInitial" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Digital Initial <span className="text-red-500">*</span> <span className="text-muted-foreground font-normal">(type your initials to acknowledge you have read the agreements)</span></FormLabel>
-                    <FormControl><Input placeholder="e.g. J.S." className="max-w-xs font-mono text-lg" {...field} data-testid="input-digital-initial" /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-                <FormField control={form.control} name="certificationCheck" render={({ field }) => (
-                  <FormItem className="flex items-start gap-3 p-4 bg-[#0A1F44]/5 rounded-xl border border-[#0A1F44]/20">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        data-testid="checkbox-certification"
-                      />
-                    </FormControl>
-                    <FormLabel className="font-medium text-[#0A1F44] cursor-pointer leading-snug">
-                      I certify that I am authorized to enter into this agreement on behalf of my organization and that all information provided is accurate and complete.
-                    </FormLabel>
-                    <FormMessage />
-                  </FormItem>
-                )} />
-              </div>
+                      {/* Step 1: Primary Contact */}
+                      {currentStep === 1 && (
+                        <>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="primaryContactName" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Full Name <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="Jane Smith" {...field} data-testid="input-primary-name" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="primaryContactTitle" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Title <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="Chief Partnerships Officer" {...field} data-testid="input-primary-title" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="primaryContactEmail" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Email <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input type="email" placeholder="jane@example.com" {...field} data-testid="input-primary-email" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="primaryContactPhone" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Phone <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="+1 (415) 000-0000" {...field} data-testid="input-primary-phone" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                          </div>
+                          <FormField control={form.control} name="mailingAddress" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Mailing Address <span className="text-red-500">*</span></FormLabel>
+                              <FormControl><Textarea rows={2} placeholder="Street, City, State, ZIP, Country" {...field} data-testid="textarea-mailing-address" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </>
+                      )}
 
-              <Button
-                type="submit"
-                className="w-full bg-[#3FAE49] hover:bg-[#3FAE49]/90 text-white h-14 text-lg font-bold rounded-xl shadow-lg"
-                data-testid="button-submit-sponsorship"
-              >
-                Submit Sponsorship Registration
-              </Button>
-              <p className="text-center text-white/60 text-sm">Questions? Contact <a href="mailto:sponsorship@govtechsf.org" className="underline text-white/80 hover:text-white">sponsorship@govtechsf.org</a></p>
-            </form>
-          </Form>
+                      {/* Step 2: Sponsorship Selection */}
+                      {currentStep === 2 && (
+                        <>
+                          <FormField control={form.control} name="sponsorshipTier" render={({ field }) => (
+                            <FormItem>
+                              <FormControl>
+                                <RadioGroup onValueChange={field.onChange} value={field.value} className="space-y-3" data-testid="radiogroup-sponsorship-tier">
+                                  {[
+                                    { value: "cognitive-visionary", label: "Cognitive Visionary", price: "$100,000+" },
+                                    { value: "catalyst-accelerator", label: "Catalyst Accelerator", price: "$50,000+" },
+                                    { value: "intelligence-cultivator", label: "Intelligence Cultivator", price: "$25,000+" },
+                                    { value: "innovation-pioneer", label: "Innovation Pioneer", price: "$10,000+" },
+                                    { value: "civic-connector", label: "Civic Connector", price: "$5,000+" },
+                                  ].map((option) => (
+                                    <label key={option.value} className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === option.value ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`} data-testid={`radio-tier-${option.value}`}>
+                                      <RadioGroupItem value={option.value} className="shrink-0" />
+                                      <div className="flex-1 font-semibold text-[#0A1F44]">{option.label}</div>
+                                      <div className="font-bold text-[#005A9E] text-sm">{option.price}</div>
+                                    </label>
+                                  ))}
+
+                                  <div>
+                                    <label className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "strategic-partner" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`} data-testid="radio-tier-strategic-partner">
+                                      <RadioGroupItem value="strategic-partner" className="shrink-0" />
+                                      <div className="flex-1 font-semibold text-[#0A1F44]">Strategic Partner</div>
+                                      <div className="font-bold text-[#005A9E] text-sm">Custom</div>
+                                    </label>
+                                    {field.value === "strategic-partner" && (
+                                      <div className="mt-3 ml-2">
+                                        <FormField control={form.control} name="strategicPartnerDetails" render={({ field: detailField }) => (
+                                          <FormItem>
+                                            <FormLabel className="text-sm text-[#0A1F44]">Describe your proposed partnership</FormLabel>
+                                            <FormControl>
+                                              <Textarea rows={4} placeholder="Please describe your organization's strategic objectives..." {...detailField} data-testid="textarea-strategic-partner-details" />
+                                            </FormControl>
+                                            <FormMessage />
+                                          </FormItem>
+                                        )} />
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  <div>
+                                    <label className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${field.value === "custom" ? "border-[#005A9E] bg-[#005A9E]/5 shadow-sm" : "border-border hover:border-[#005A9E]/40"}`} data-testid="radio-tier-custom">
+                                      <RadioGroupItem value="custom" className="shrink-0" />
+                                      <div className="flex-1 font-semibold text-[#0A1F44]">Custom Sponsorship</div>
+                                      <div className="font-bold text-[#005A9E] text-sm">Custom Amount</div>
+                                    </label>
+                                    {field.value === "custom" && (
+                                      <div className="mt-3 ml-2">
+                                        <FormField control={form.control} name="customAmount" render={({ field: amtField }) => (
+                                          <FormItem>
+                                            <FormLabel>Custom Sponsorship Amount</FormLabel>
+                                            <FormControl><Input placeholder="$" {...amtField} data-testid="input-custom-amount" /></FormControl>
+                                            <FormMessage />
+                                          </FormItem>
+                                        )} />
+                                      </div>
+                                    )}
+                                  </div>
+                                </RadioGroup>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+
+                          <div className="border-t border-border pt-6">
+                            <div className="flex items-center gap-2 mb-4">
+                              <h4 className="font-bold text-[#0A1F44]">Additional Opportunities</h4>
+                              <span className="text-sm text-muted-foreground">(Check all that apply)</span>
+                            </div>
+                            <div className="space-y-3">
+                              {([
+                                { name: "hackathonSponsor", label: "Hackathon Sponsor", desc: "Title sponsor of the GovTech Hackathon" },
+                                { name: "vipReceptionSponsor", label: "VIP Reception Sponsor", desc: "Exclusive sponsor of the VIP reception" },
+                                { name: "pitchSponsor", label: "Pitch Sponsor", desc: "Sponsor the GovTech Startup Pitch Competition" },
+                              ] as const).map((item) => (
+                                <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
+                                  <FormItem className="flex items-start gap-3 p-4 rounded-xl border border-border hover:bg-slate-50 transition-colors">
+                                    <FormControl>
+                                      <Checkbox checked={field.value} onCheckedChange={field.onChange} data-testid={`checkbox-${item.name}`} />
+                                    </FormControl>
+                                    <div>
+                                      <FormLabel className="font-semibold text-[#0A1F44] cursor-pointer">{item.label}</FormLabel>
+                                      <p className="text-sm text-muted-foreground">{item.desc}</p>
+                                    </div>
+                                  </FormItem>
+                                )} />
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      )}
+
+                      {/* Step 3: Branding */}
+                      {currentStep === 3 && (
+                        <>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                              <label className="text-sm font-medium text-foreground block mb-2">Upload Logo</label>
+                              <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
+                                <div className="font-medium mb-1">Click to upload logo</div>
+                                <div className="text-xs">PNG, SVG, or EPS recommended</div>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-foreground block mb-2">Upload Brand Guidelines</label>
+                              <div className="border-2 border-dashed border-border rounded-xl p-6 text-center text-muted-foreground text-sm hover:border-[#005A9E] transition-colors cursor-pointer">
+                                <div className="font-medium mb-1">Click to upload guidelines</div>
+                                <div className="text-xs">PDF preferred</div>
+                              </div>
+                            </div>
+                          </div>
+                          <FormField control={form.control} name="preferredCompanyDescription" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Preferred Company Description <span className="text-muted-foreground font-normal">(for event programme)</span></FormLabel>
+                              <FormControl><Textarea rows={3} placeholder="Short description as you'd like it to appear in official event materials..." {...field} data-testid="textarea-preferred-description" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="linkedinUrl" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>LinkedIn URL</FormLabel>
+                                <FormControl><Input placeholder="https://linkedin.com/company/..." {...field} data-testid="input-linkedin" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="socialMediaHandles" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Social Media Handles</FormLabel>
+                                <FormControl><Input placeholder="@handle (X, Instagram, Facebook...)" {...field} data-testid="input-social-handles" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Step 4: Attendees */}
+                      {currentStep === 4 && (
+                        <>
+                          <FormField control={form.control} name="primaryAttendeeNames" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Primary Attendee Names</FormLabel>
+                              <FormControl><Textarea rows={2} placeholder="Full names of primary attendees (one per line)" {...field} data-testid="textarea-primary-attendees" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="vipReceptionAttendees" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>VIP Reception Attendees</FormLabel>
+                              <FormControl><Textarea rows={2} placeholder="Names of attendees for the VIP Reception (if applicable)" {...field} data-testid="textarea-vip-attendees" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <div className="grid grid-cols-1 gap-6">
+                            {([
+                              { name: "boothContact", label: "Booth Contact", placeholder: "Name, email, telephone" },
+                              { name: "marketingContact", label: "Marketing Contact", placeholder: "Name, email, telephone" },
+                              { name: "financeContact", label: "Finance Contact", placeholder: "Name, email, telephone" },
+                            ] as const).map((item) => (
+                              <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>{item.label}</FormLabel>
+                                  <FormControl><Input placeholder={item.placeholder} {...field} data-testid={`input-${item.name}`} /></FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )} />
+                            ))}
+                          </div>
+                        </>
+                      )}
+
+                      {/* Step 5: Payment */}
+                      {currentStep === 5 && (
+                        <>
+                          <div className="bg-slate-50 rounded-xl px-5 py-4 border border-border text-sm text-muted-foreground">
+                            Payments made payable to: <strong className="text-foreground">Silicon Valley PropTech Association 501(c)3</strong> — EIN# 93-1824057.
+                          </div>
+                          <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 space-y-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-amber-700 font-bold text-sm uppercase tracking-wide">Payment Deadline</span>
+                              <span className="bg-amber-200 text-amber-800 font-black text-sm px-3 py-0.5 rounded-full">September 15, 2026</span>
+                            </div>
+                            <ul className="text-sm text-amber-800 space-y-1 list-disc list-inside">
+                              <li>Sponsorship payment is due within 15 days of submitting this form.</li>
+                              <li>All payments must be received by September 15, 2026 to be included in promotional material.</li>
+                            </ul>
+                          </div>
+                          <FormField control={form.control} name="paymentMethod" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Preferred Payment Method <span className="text-red-500">*</span></FormLabel>
+                              <FormControl>
+                                <RadioGroup onValueChange={field.onChange} value={field.value} className="flex flex-wrap gap-4" data-testid="radiogroup-payment-method">
+                                  {[
+                                    { value: "ach", label: "ACH" },
+                                    { value: "wire", label: "Wire Transfer" },
+                                    { value: "credit_card", label: "Credit Card (+3.5% processing fee)" },
+                                  ].map((opt) => (
+                                    <label key={opt.value} className={`flex items-center gap-3 px-5 py-3 rounded-xl border cursor-pointer transition-all ${field.value === opt.value ? "border-[#005A9E] bg-[#005A9E]/5" : "border-border hover:border-[#005A9E]/40"}`} data-testid={`radio-payment-${opt.value}`}>
+                                      <RadioGroupItem value={opt.value} />
+                                      <span className="font-medium text-sm">{opt.label}</span>
+                                    </label>
+                                  ))}
+                                </RadioGroup>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <FormField control={form.control} name="apContactName" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Accounts Payable Contact</FormLabel>
+                                <FormControl><Input placeholder="Full name" {...field} data-testid="input-ap-name" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="apContactEmail" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>AP Email</FormLabel>
+                                <FormControl><Input type="email" placeholder="ap@example.com" {...field} data-testid="input-ap-email" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="apContactPhone" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>AP Phone</FormLabel>
+                                <FormControl><Input placeholder="+1 (415) 000-0000" {...field} data-testid="input-ap-phone" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                          </div>
+                          <FormField control={form.control} name="poNumber" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>PO Number <span className="text-muted-foreground font-normal">(if applicable)</span></FormLabel>
+                              <FormControl><Input placeholder="PO-000000" {...field} data-testid="input-po-number" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </>
+                      )}
+
+                      {/* Step 6: Agreement */}
+                      {currentStep === 6 && (
+                        <>
+                          <div className="bg-slate-50 rounded-xl p-5 border border-border text-sm space-y-3">
+                            <p className="font-semibold text-[#0A1F44] mb-2">By submitting this form, the Sponsor agrees to the following terms:</p>
+                            <ol className="space-y-2 list-decimal list-inside text-muted-foreground">
+                              <li>Sponsor agrees to provide the sponsorship amount selected above.</li>
+                              <li>Sponsor acknowledges that sponsorship benefits are outlined in the GovTech Smart Cities 2026 Sponsorship Prospectus and Sponsor Benefit Matrix.</li>
+                              <li>Sponsor grants GovTech Smart Cities 2026 permission to use approved logos and trademarks for event promotion and sponsor recognition.</li>
+                              <li>Organizer reserves the right to make reasonable modifications to the event schedule, venue layout, sponsorship benefits, or program due to operational, safety, venue, or force majeure circumstances.</li>
+                              <li>Sponsorship payment is due within 15 days of submitting this form.</li>
+                              <li>All payments must be received by September 15 to be included in promotional material.</li>
+                              <li>Participation as a sponsor does not imply endorsement of Sponsor products or services by GovTech Smart Cities 2026 or participating government agencies.</li>
+                              <li>This agreement shall be governed by the laws of the State of California.</li>
+                            </ol>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="authorizedRepName" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Authorized Representative Name <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="Full legal name" {...field} data-testid="input-auth-name" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="authorizedRepTitle" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Title <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="e.g. Chief Executive Officer" {...field} data-testid="input-auth-title" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="authorizedRepCompany" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Company <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input placeholder="Legal company name" {...field} data-testid="input-auth-company" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="agreementDate" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Date <span className="text-red-500">*</span></FormLabel>
+                                <FormControl><Input type="date" {...field} data-testid="input-agreement-date" /></FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )} />
+                          </div>
+                          <FormField control={form.control} name="digitalInitial" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Digital Initial <span className="text-red-500">*</span> <span className="text-muted-foreground font-normal">(type your initials to acknowledge you have read the agreements)</span></FormLabel>
+                              <FormControl><Input placeholder="e.g. J.S." className="max-w-xs font-mono text-lg" {...field} data-testid="input-digital-initial" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="certificationCheck" render={({ field }) => (
+                            <FormItem className="flex items-start gap-3 p-4 bg-[#0A1F44]/5 rounded-xl border border-[#0A1F44]/20">
+                              <FormControl>
+                                <Checkbox checked={field.value} onCheckedChange={field.onChange} data-testid="checkbox-certification" />
+                              </FormControl>
+                              <FormLabel className="font-medium text-[#0A1F44] cursor-pointer leading-snug">
+                                I certify that I am authorized to enter into this agreement on behalf of my organization and that all information provided is accurate and complete.
+                              </FormLabel>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </>
+                      )}
+
+                      {/* Navigation buttons */}
+                      <div className="flex justify-between items-center pt-4 border-t border-border">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          onClick={goBack}
+                          disabled={currentStep === 0}
+                          className="gap-2 text-[#0A1F44] disabled:opacity-0"
+                        >
+                          <ArrowLeft size={16} /> Back
+                        </Button>
+
+                        {currentStep < STEPS.length - 1 ? (
+                          <Button
+                            type="button"
+                            onClick={goNext}
+                            className="bg-[#0A1F44] hover:bg-[#0A1F44]/90 text-white px-8 rounded-xl gap-2"
+                          >
+                            Next <ArrowRight size={16} />
+                          </Button>
+                        ) : (
+                          <Button
+                            type="submit"
+                            className="bg-[#3FAE49] hover:bg-[#3FAE49]/90 text-white px-8 rounded-xl gap-2"
+                            data-testid="button-submit-sponsorship"
+                          >
+                            Submit Application <Check size={16} />
+                          </Button>
+                        )}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <p className="text-center text-white/60 text-sm mt-6">
+                  Questions? Contact <a href="mailto:govtechsmartcities@gmail.com" className="underline text-white/80 hover:text-white">govtechsmartcities@gmail.com</a>
+                </p>
+              </form>
+            </Form>
+          )}
         </div>
       </section>
     </div>
