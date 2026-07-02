@@ -471,7 +471,7 @@ export default function Sponsorship() {
             <span className="text-[#3FAE49]">Government Technology</span>
           </h1>
           <p className="text-xl text-white/75 max-w-3xl mx-auto mb-10">
-            GovTech SF 2026 brings together 1,500+ leaders from 60+ countries at the San Francisco War Memorial.
+            GovTech SF 2026 brings together 1,500+ leaders from 60+ countries in San Francisco.
             Position your organization at the center of global civic innovation.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
@@ -497,8 +497,8 @@ export default function Sponsorship() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { icon: Building2, title: "Unmatched Government Access", desc: "Direct engagement with elected officials, agency directors, and policy-makers from federal, state, and municipal governments across six continents." },
-              { icon: Zap, title: "Innovation Credibility", desc: "Align your brand with the most forward-thinking conference on AI, smart cities, and digital public infrastructure — at the birthplace of the United Nations Charter." },
-              { icon: Users, title: "Qualified Decision-Makers", desc: "75% of attendees hold C-suite, Director, or VP titles. Every connection you make has direct procurement or policy authority." },
+              { icon: Zap, title: "Innovation Credibility", desc: "Align your brand with the most forward-thinking conference on AI, smart cities, and digital public infrastructure." },
+              { icon: Users, title: "Access to Investors", desc: "Connect with VCs and angel investors through the GovTech Pitch Competition and Hackathon, and gain exposure to innovative solutions, startups, and global builders." },
               { icon: Star, title: "Global Media Exposure", desc: "Extensive press coverage, social media reach of 2M+, and inclusion in all pre- and post-event publications and digital campaigns." },
               { icon: Lightbulb, title: "Thought Leadership Platform", desc: "Premium speaking opportunities, moderated panels, and workshop facilitation to showcase your expertise and solutions." },
               { icon: Link2, title: "Partnership Ecosystem", desc: "The GovTech SF network extends beyond the event — sponsored organizations gain year-round visibility in our digital community and publications." },
