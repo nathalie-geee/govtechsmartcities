@@ -38,7 +38,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- **The Postgres DB is external and shared by dev AND prod** (single global `DATABASE_URL` secret). `drizzle-kit push` in dev writes directly to production schema, and Replit's publish flow does NOT migrate it — new tables (e.g. the `user_sessions` session store) must be pushed manually. Query `$DATABASE_URL` from the dev shell to inspect live prod data. Scope any cleanup `DELETE`s tightly.
+- **Admin sessions are stored in Postgres** (`connect-pg-simple` → `user_sessions` table), not in memory — required so admin login survives production restarts/redeploys. Do not switch back to the default MemoryStore.
 
 ## Pointers
 
