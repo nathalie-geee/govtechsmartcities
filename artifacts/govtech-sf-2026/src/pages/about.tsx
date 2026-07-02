@@ -1,6 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
 
 export default function About() {
   return (
@@ -10,7 +8,7 @@ export default function About() {
         
         <div className="prose prose-lg max-w-none text-muted-foreground mb-12">
           <p className="text-xl font-medium text-foreground">
-            GovTech SF 2026 is a world-class government technology conference held at the historic San Francisco War Memorial — the birthplace of the United Nations Charter.
+            GovTech SF 2026 is a world-class government technology conference bringing together leaders at the forefront of civic innovation in San Francisco.
           </p>
           <p>
             We convene leaders from government, industry, academia, philanthropy, civil society, and the international community to explore how emerging technologies advance the public good. The event serves as a premier summit where history is made — bringing serious gravity combined with optimistic momentum to the challenges of our time.
@@ -37,16 +35,6 @@ export default function About() {
           ))}
         </div>
 
-        <div className="bg-slate-50 p-8 rounded-2xl mb-12">
-          <h2 className="text-3xl font-bold font-serif text-sidebar mb-4">The Historic Venue</h2>
-          <h3 className="text-xl font-semibold text-primary mb-4">San Francisco War Memorial</h3>
-          <p className="text-muted-foreground mb-6">
-            The San Francisco War Memorial and Performing Arts Center is one of the most significant architectural and historical landmarks in the United States. In 1945, the venue hosted the United Nations Conference on International Organization, resulting in the drafting and signing of the UN Charter. Today, we return to this sacred space to draft a new charter for our digital future.
-          </p>
-          <Link href="/location">
-            <Button variant="outline">View Location & Travel Info</Button>
-          </Link>
-        </div>
       </div>
     </div>
   );
