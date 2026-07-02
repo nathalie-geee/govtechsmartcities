@@ -4,6 +4,7 @@ import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } fr
 import { Link } from "wouter";
 
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
+import logoNoBgPath from "@assets/GovTechSmartCities_LOGO_NOBG.png";
 
 export default function Home() {
   return (
@@ -38,93 +39,105 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-sidebar/60" />
         </div>
 
-        <div className="container mx-auto px-4 md:px-8 relative z-20">
-          {/* Logo top-left inside hero */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="absolute top-6 left-4 md:left-8"
-          >
-            <img src={logoPath} alt="GovTech Smart Cities Logo" className="h-14 object-contain drop-shadow-lg" />
-          </motion.div>
+        <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 pt-8">
 
-          <div className="max-w-4xl pt-16">
+            {/* Left: text content */}
+            <div className="flex-1 min-w-0">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-sm mb-6"
+              >
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span className="text-sm font-semibold tracking-wide uppercase">Shaping what's next</span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-4 font-serif"
+              >
+                GovTech Smart Cities{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">2026</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15 }}
+                className="text-xl md:text-2xl font-semibold text-accent mb-5 leading-snug"
+              >
+                Rapidly deploying civic innovation in an AI-powered world
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-lg text-white/75 mb-10 leading-relaxed"
+              >
+                Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="flex flex-wrap gap-6 mb-10"
+              >
+                <div className="flex items-center gap-3 text-white">
+                  <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
+                    <Calendar className="text-accent" size={22} />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Date</p>
+                    <p className="font-semibold">October 6, 2026</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 text-white">
+                  <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
+                    <MapPin className="text-accent" size={22} />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Location</p>
+                    <p className="font-semibold">San Francisco</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                <Link href="/register">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
+                    Pre-Registration <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Right: large white logo */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-sm mb-6"
+              initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="flex-shrink-0 flex items-center justify-center"
             >
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span className="text-sm font-semibold tracking-wide uppercase">Shaping what's next</span>
+              <img
+                src={logoNoBgPath}
+                alt="GovTech Smart Cities"
+                className="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain"
+                style={{
+                  filter: "brightness(0) invert(1) drop-shadow(0 0 40px rgba(63,174,73,0.4))",
+                }}
+              />
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-4 font-serif"
-            >
-              GovTech Smart Cities <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">2026</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="text-2xl md:text-3xl font-semibold text-accent mb-6 leading-snug"
-            >
-              Rapidly deploying civic innovation in an AI-powered world
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl text-white/80 mb-10 max-w-2xl leading-relaxed"
-            >
-              Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-6 mb-12"
-            >
-              <div className="flex items-center gap-3 text-white">
-                <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                  <Calendar className="text-accent" size={24} />
-                </div>
-                <div>
-                  <p className="text-sm text-white/70 uppercase tracking-wider font-semibold">Date</p>
-                  <p className="font-semibold text-lg">October 6, 2026</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-white">
-                <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                  <MapPin className="text-accent" size={24} />
-                </div>
-                <div>
-                  <p className="text-sm text-white/70 uppercase tracking-wider font-semibold">Location</p>
-                  <p className="font-semibold text-lg">San Francisco</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-wrap gap-4"
-            >
-              <Link href="/register">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                  Pre-Registration <ArrowRight className="ml-2" />
-                </Button>
-              </Link>
-            </motion.div>
           </div>
         </div>
       </section>
