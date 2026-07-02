@@ -1,0 +1,1 @@
+- [Session store with esbuild](session-store-esbuild.md) — connect-pg-simple `createTableIfMissing` breaks under esbuild bundling; define the session table in Drizzle instead.
