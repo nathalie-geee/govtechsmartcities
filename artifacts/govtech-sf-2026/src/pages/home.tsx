@@ -131,7 +131,7 @@ export default function Home() {
               { icon: Users, stat: "5,000+", label: "Global Attendees" },
               { icon: Mic, stat: "150+", label: "Expert Speakers" },
               { icon: Globe, stat: "80+", label: "Countries Represented" },
-              { icon: Building2, stat: "120+", label: "GovTech Exhibitors" }
+              { icon: Building2, stat: "Select", label: "Industry-Defining Vendors" }
             ].map((item, i) => (
               <motion.div
                 key={i}

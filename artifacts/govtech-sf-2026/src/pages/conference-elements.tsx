@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, Mic, Laptop, LayoutGrid, Coffee, GlassWater, BookOpen, Map } from "lucide-react";
+import { Users, Mic, Laptop, LayoutGrid, Coffee, BookOpen, Map, MessagesSquare, Code2, Presentation, Sunrise, Network, GraduationCap, Landmark } from "lucide-react";
 
 export default function ConferenceElements() {
   const elements = [
@@ -11,7 +11,12 @@ export default function ConferenceElements() {
     {
       icon: Mic,
       title: "Panel Discussions",
-      description: "Interactive debates featuring diverse perspectives from government, industry, and academia on specific policy and technology challenges."
+      description: "Interactive discussions featuring diverse perspectives from government, industry, and academia on specific policy and technology challenges."
+    },
+    {
+      icon: MessagesSquare,
+      title: "Debate",
+      description: "Structured, moderated debates where opposing viewpoints on the most pressing GovTech policy questions are argued and stress-tested in front of a live audience."
     },
     {
       icon: Laptop,
@@ -19,9 +24,34 @@ export default function ConferenceElements() {
       description: "Live demonstrations of cutting-edge civic tech, smart city platforms, and digital public goods currently being deployed."
     },
     {
+      icon: Code2,
+      title: "Global Hackathon",
+      description: "An intensive build sprint bringing together developers, designers, and public servants to prototype solutions to real civic challenges."
+    },
+    {
+      icon: Presentation,
+      title: "Pitch Event",
+      description: "Startups and innovators pitch their GovTech solutions to a panel of investors, agency leaders, and potential government buyers."
+    },
+    {
+      icon: Sunrise,
+      title: "Innovation Breakfast",
+      description: "An early-morning gathering over breakfast for candid, high-level conversations between government leaders and innovators before the day begins."
+    },
+    {
+      icon: Network,
+      title: "Civic Innovation Exchange",
+      description: "A collaborative marketplace of ideas where cities, agencies, and solution-providers exchange proven approaches, lessons learned, and partnership opportunities."
+    },
+    {
+      icon: GraduationCap,
+      title: "Youth Participation, Ideation & Insight",
+      description: "Dedicated sessions that bring young voices into the conversation—capturing fresh ideas and gathering insights to shape the future of public services."
+    },
+    {
       icon: LayoutGrid,
       title: "Exhibition Floor",
-      description: "A bustling marketplace where over 120 GovTech vendors, startups, and international delegations showcase their solutions."
+      description: "A curated marketplace where a select group of industry-defining vendors, startups, and international delegations showcase their solutions."
     },
     {
       icon: Coffee,
@@ -29,9 +59,9 @@ export default function ConferenceElements() {
       description: "Structured and unstructured opportunities to connect with peers, find potential partners, and exchange ideas in relaxed settings."
     },
     {
-      icon: GlassWater,
-      title: "Gala Dinner",
-      description: "Our premier evening event celebrating the GovTech Innovator Awards, held in the spectacular San Francisco City Hall."
+      icon: Landmark,
+      title: "Government Roundtable",
+      description: "Exclusive, closed-door discussions between senior government officials and our top-tier sponsors, driving high-level dialogue on policy and partnership."
     },
     {
       icon: BookOpen,

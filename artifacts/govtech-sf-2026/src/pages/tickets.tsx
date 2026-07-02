@@ -51,7 +51,7 @@ export default function Tickets() {
       features: [
         "All Standard features",
         "Access to VIP Lounge & Meeting Rooms",
-        "Invitation to GovTech Gala Dinner",
+        "Invitation to the Welcome Reception",
         "Exclusive Site Visits (Silicon Valley)"
       ],
       buttonText: "Register Premium",
