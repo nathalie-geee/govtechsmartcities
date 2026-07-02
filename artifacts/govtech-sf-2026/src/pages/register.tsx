@@ -682,7 +682,7 @@ export default function Register() {
         </Card>
 
         <p className="text-center text-xs text-muted-foreground mt-6">
-          Questions? Contact <a href="mailto:registration@govtechsf.org" className="underline hover:text-foreground">registration@govtechsf.org</a>
+          Questions? Contact <a href="mailto:govtechsmartcities@gmail.com" className="underline hover:text-foreground">govtechsmartcities@gmail.com</a>
         </p>
       </div>
     </div>
