@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
 import {
-  Check, X, Star, Zap, Sprout, Lightbulb, Link2, Users, Building2,
+  Check, Star, Zap, Gem, Rocket, Share2, Lightbulb, Link2, Users, Building2,
   Award, ChevronDown, ChevronUp, ArrowRight, ArrowLeft,
 } from "lucide-react";
 
@@ -20,180 +20,125 @@ const tiers = [
     id: "cognitive-visionary",
     name: "Cognitive Visionary",
     price: "$100,000+",
+    available: 2,
     color: "from-[#0A1F44] to-[#005A9E]",
     accent: "#3FAE49",
-    icon: Star,
+    icon: Gem,
     tagline: "The pinnacle of global visibility",
     benefits: {
-      "Main Stage Keynote": true,
-      "Exclusive Fireside Chat": true,
-      "Premium Island Booth (6x6m)": true,
-      "Delegate Passes": "25",
-      "VIP Reception Seats": "10",
-      "Logo on All Event Materials": "Tier 1 Prominence",
-      "Website Logo Placement": "Homepage Hero",
-      "Email Marketing": "Dedicated Blast",
-      "Social Media Posts": "8 Posts",
-      "Press Release Mention": "Named Partner",
-      "Annual Report Recognition": true,
-      "Private Roundtable Hosting": true,
-      "Gala Dinner Table": "Full Table (10)",
-      "Pre-Event Networking Dinner": true,
-      "Hackathon Title Sponsorship": "Optional Add-On",
-      "Session Track Sponsorship": "1 Full Track",
-      "Video Wall Branding": true,
-      "Mobile App Banner": "Premium",
-      "Delegate Bag Insert": true,
-      "Post-Event Data Report": true,
+      "Exhibition Booth": "Premium Booth (Priority Location)",
+      "Exclusive Networking Access": "VIP Reception (8 passes) + Government Roundtable",
+      "Entry Passes": "18",
+      "General Admission Passes": "Logo on all event materials, website, stage & signage",
+      "Premier Branding & Recognition": "Featured Spotlight",
+      "Digital & Social Media Recognition": "Pre/Post Event",
+      "Website & Program Recognition": "Logo + Description",
+      "Innovation Pavilion Visibility": true,
+      "Lead Retrieval Access": true,
+      "Post-Event Impact Report": true,
     },
   },
   {
     id: "catalyst-accelerator",
     name: "Catalyst Accelerator",
     price: "$50,000+",
+    available: 6,
     color: "from-[#005A9E] to-[#008C95]",
     accent: "#3FAE49",
-    icon: Zap,
+    icon: Rocket,
     tagline: "Accelerate your sector leadership",
     benefits: {
-      "Main Stage Keynote": false,
-      "Exclusive Fireside Chat": true,
-      "Premium Island Booth (6x6m)": false,
-      "Delegate Passes": "15",
-      "VIP Reception Seats": "6",
-      "Logo on All Event Materials": "Tier 2 Prominence",
-      "Website Logo Placement": "Sponsors Page Hero",
-      "Email Marketing": "Co-Featured",
-      "Social Media Posts": "6 Posts",
-      "Press Release Mention": "Listed",
-      "Annual Report Recognition": true,
-      "Private Roundtable Hosting": true,
-      "Gala Dinner Table": "Half Table (5)",
-      "Pre-Event Networking Dinner": true,
-      "Hackathon Title Sponsorship": "Optional Add-On",
-      "Session Track Sponsorship": "1 Session",
-      "Video Wall Branding": true,
-      "Mobile App Banner": "Standard",
-      "Delegate Bag Insert": true,
-      "Post-Event Data Report": true,
+      "Exhibition Booth": "Premium Booth (Priority Location)",
+      "Exclusive Networking Access": "VIP Reception (5 passes) + Government Roundtable",
+      "Entry Passes": "15",
+      "General Admission Passes": "Logo on select event materials, website & signage",
+      "Premier Branding & Recognition": "Pre/Post Event",
+      "Digital & Social Media Recognition": "Pre/Post Event",
+      "Website & Program Recognition": "Logo + Description",
+      "Innovation Pavilion Visibility": true,
+      "Lead Retrieval Access": true,
+      "Post-Event Impact Report": true,
     },
   },
   {
     id: "intelligence-cultivator",
     name: "Intelligence Cultivator",
     price: "$25,000+",
+    available: 12,
     color: "from-[#008C95] to-[#3FAE49]",
     accent: "#3FAE49",
-    icon: Lightbulb,
+    icon: Share2,
     tagline: "Cultivate lasting connections",
     benefits: {
-      "Main Stage Keynote": false,
-      "Exclusive Fireside Chat": false,
-      "Premium Island Booth (6x6m)": false,
-      "Delegate Passes": "10",
-      "VIP Reception Seats": "4",
-      "Logo on All Event Materials": "Tier 3 Prominence",
-      "Website Logo Placement": "Sponsors Page",
-      "Email Marketing": "Mentioned",
-      "Social Media Posts": "4 Posts",
-      "Press Release Mention": "Listed",
-      "Annual Report Recognition": true,
-      "Private Roundtable Hosting": false,
-      "Gala Dinner Table": "4 Seats",
-      "Pre-Event Networking Dinner": false,
-      "Hackathon Title Sponsorship": "Optional Add-On",
-      "Session Track Sponsorship": false,
-      "Video Wall Branding": true,
-      "Mobile App Banner": "Standard",
-      "Delegate Bag Insert": true,
-      "Post-Event Data Report": false,
+      "Exhibition Booth": "Promo Booth",
+      "Exclusive Networking Access": "VIP Reception (2 passes)",
+      "Entry Passes": "10",
+      "General Admission Passes": "Logo on website & event signage",
+      "Premier Branding & Recognition": "Pre/Post Event",
+      "Digital & Social Media Recognition": "Pre/Post Event",
+      "Website & Program Recognition": "Logo",
+      "Innovation Pavilion Visibility": true,
+      "Lead Retrieval Access": false,
+      "Post-Event Impact Report": true,
     },
   },
   {
     id: "innovation-pioneer",
     name: "Innovation Pioneer",
     price: "$10,000+",
+    available: 18,
     color: "from-[#3FAE49] to-[#8CC63F]",
     accent: "#0A1F44",
-    icon: Sprout,
+    icon: Award,
     tagline: "Pioneer the conversation",
     benefits: {
-      "Main Stage Keynote": false,
-      "Exclusive Fireside Chat": false,
-      "Premium Island Booth (6x6m)": false,
-      "Delegate Passes": "5",
-      "VIP Reception Seats": "2",
-      "Logo on All Event Materials": "Tier 4",
-      "Website Logo Placement": "Sponsors Page",
-      "Email Marketing": false,
-      "Social Media Posts": "2 Posts",
-      "Press Release Mention": false,
-      "Annual Report Recognition": true,
-      "Private Roundtable Hosting": false,
-      "Gala Dinner Table": "2 Seats",
-      "Pre-Event Networking Dinner": false,
-      "Hackathon Title Sponsorship": false,
-      "Session Track Sponsorship": false,
-      "Video Wall Branding": false,
-      "Mobile App Banner": false,
-      "Delegate Bag Insert": true,
-      "Post-Event Data Report": false,
+      "Exhibition Booth": "Promo Booth",
+      "Exclusive Networking Access": "VIP Reception (1 pass)",
+      "Entry Passes": "8",
+      "General Admission Passes": "Logo on website",
+      "Premier Branding & Recognition": false,
+      "Digital & Social Media Recognition": "During Event",
+      "Website & Program Recognition": "Logo",
+      "Innovation Pavilion Visibility": true,
+      "Lead Retrieval Access": false,
+      "Post-Event Impact Report": true,
     },
   },
   {
     id: "civic-connector",
     name: "Civic Connector",
     price: "$5,000+",
+    available: 24,
     color: "from-[#8CC63F] to-[#3FAE49]",
     accent: "#0A1F44",
-    icon: Link2,
+    icon: Users,
     tagline: "Connect with civic innovators",
     benefits: {
-      "Main Stage Keynote": false,
-      "Exclusive Fireside Chat": false,
-      "Premium Island Booth (6x6m)": false,
-      "Delegate Passes": "2",
-      "VIP Reception Seats": false,
-      "Logo on All Event Materials": "Footer",
-      "Website Logo Placement": "Sponsors Page",
-      "Email Marketing": false,
-      "Social Media Posts": "1 Post",
-      "Press Release Mention": false,
-      "Annual Report Recognition": false,
-      "Private Roundtable Hosting": false,
-      "Gala Dinner Table": false,
-      "Pre-Event Networking Dinner": false,
-      "Hackathon Title Sponsorship": false,
-      "Session Track Sponsorship": false,
-      "Video Wall Branding": false,
-      "Mobile App Banner": false,
-      "Delegate Bag Insert": false,
-      "Post-Event Data Report": false,
+      "Exhibition Booth": "Shared Innovation Pavilion Space",
+      "Exclusive Networking Access": "Not Included",
+      "Entry Passes": "4",
+      "General Admission Passes": "Logo on website",
+      "Premier Branding & Recognition": false,
+      "Digital & Social Media Recognition": "During Event",
+      "Website & Program Recognition": "Name Listing",
+      "Innovation Pavilion Visibility": true,
+      "Lead Retrieval Access": false,
+      "Post-Event Impact Report": true,
     },
   },
 ];
 
 const matrixRows = [
-  "Main Stage Keynote",
-  "Exclusive Fireside Chat",
-  "Premium Island Booth (6x6m)",
-  "Delegate Passes",
-  "VIP Reception Seats",
-  "Logo on All Event Materials",
-  "Website Logo Placement",
-  "Email Marketing",
-  "Social Media Posts",
-  "Press Release Mention",
-  "Annual Report Recognition",
-  "Private Roundtable Hosting",
-  "Gala Dinner Table",
-  "Pre-Event Networking Dinner",
-  "Hackathon Title Sponsorship",
-  "Session Track Sponsorship",
-  "Video Wall Branding",
-  "Mobile App Banner",
-  "Delegate Bag Insert",
-  "Post-Event Data Report",
+  "Exhibition Booth",
+  "Exclusive Networking Access",
+  "Entry Passes",
+  "General Admission Passes",
+  "Premier Branding & Recognition",
+  "Digital & Social Media Recognition",
+  "Website & Program Recognition",
+  "Innovation Pavilion Visibility",
+  "Lead Retrieval Access",
+  "Post-Event Impact Report",
 ];
 
 const formSchema = z.object({
@@ -252,7 +197,7 @@ const STEPS = [
 
 function MatrixCell({ value }: { value: boolean | string }) {
   if (value === true) return <Check className="mx-auto text-[#3FAE49]" size={18} />;
-  if (value === false) return <X className="mx-auto text-gray-300" size={16} />;
+  if (value === false) return <span className="text-gray-300">—</span>;
   return <span className="text-xs font-semibold text-[#005A9E] text-center block">{value}</span>;
 }
 
@@ -467,13 +412,27 @@ export default function Sponsorship() {
             <Award size={14} /> Sponsorship Opportunities
           </div>
           <h1 className="text-5xl md:text-6xl font-black font-serif text-white mb-6 leading-tight">
-            Shape the Future of<br />
-            <span className="text-[#3FAE49]">Government Technology</span>
+            Partner with Purpose.<br />
+            <span className="text-[#3FAE49]">Shape the Future.</span>
           </h1>
-          <p className="text-xl text-white/75 max-w-3xl mx-auto mb-10">
-            GovTech SF 2026 brings together 1,500+ leaders from 60+ countries in San Francisco.
-            Position your organization at the center of global civic innovation.
+          <p className="text-xl text-white/75 max-w-3xl mx-auto mb-8">
+            GovTech SF 2026 brings together collaborative minds in government, technology, finance and
+            innovation to build smarter, more equitable and AI-powered communities. Your sponsorship puts
+            your brand at the corner of civic transformation—driving impact, building trust and leading
+            what's next.
           </p>
+          <div className="flex flex-wrap justify-center gap-3 mb-10">
+            {[
+              { label: "Innovate", icon: Lightbulb },
+              { label: "Collaborate", icon: Users },
+              { label: "Accelerate", icon: Rocket },
+              { label: "Impact", icon: Star },
+            ].map((theme) => (
+              <div key={theme.label} className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wide">
+                <theme.icon size={14} className="text-[#3FAE49]" /> {theme.label}
+              </div>
+            ))}
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
             {[
               { label: "Attendees", value: "1,500+" },
@@ -536,27 +495,31 @@ export default function Sponsorship() {
                     </div>
                   </div>
                   <div className="text-3xl font-black">{tier.price}</div>
+                  <div className="text-white/70 text-xs font-semibold uppercase tracking-wide mt-1">{tier.available} available</div>
                 </div>
                 <div className="bg-white flex-1 p-5">
                   <ul className="space-y-3">
-                    {[
-                      ["Delegate Passes", tier.benefits["Delegate Passes"]],
-                      ["VIP Reception Seats", tier.benefits["VIP Reception Seats"]],
-                      ["Speaking Opportunity", tier.id === "cognitive-visionary" ? "Keynote + Fireside" : tier.id === "catalyst-accelerator" ? "Fireside Chat" : "Panel Slot"],
-                      ["Exhibition Booth", tier.id === "cognitive-visionary" ? "Island 6×6m" : tier.id === "catalyst-accelerator" ? "Premium 6×3m" : "Standard 3×3m"],
-                      ["Gala Dinner", tier.benefits["Gala Dinner Table"]],
-                      ["Social Media Posts", tier.benefits["Social Media Posts"]],
-                      ["Logo Placement", tier.benefits["Logo on All Event Materials"]],
-                    ].map(([label, val]) => (
-                      <li key={label as string} className="flex items-start justify-between gap-2 text-sm border-b border-border/40 pb-2 last:border-0">
-                        <span className="text-muted-foreground">{label as string}</span>
+                    {([
+                      "Exhibition Booth",
+                      "Exclusive Networking Access",
+                      "Entry Passes",
+                      "Premier Branding & Recognition",
+                      "Website & Program Recognition",
+                    ] as const).map((label) => {
+                      const val = tier.benefits[label] as string | boolean;
+                      return (
+                      <li key={label} className="flex items-start justify-between gap-2 text-sm border-b border-border/40 pb-2 last:border-0">
+                        <span className="text-muted-foreground">{label}</span>
                         {val === false ? (
-                          <X size={14} className="text-gray-300 shrink-0 mt-0.5" />
+                          <span className="text-gray-300 shrink-0 mt-0.5">—</span>
+                        ) : val === true ? (
+                          <Check size={14} className="text-[#3FAE49] shrink-0 mt-0.5" />
                         ) : (
                           <span className="font-semibold text-[#0A1F44] text-right">{val as string}</span>
                         )}
                       </li>
-                    ))}
+                    );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -571,28 +534,32 @@ export default function Sponsorship() {
                     <div className="font-black text-base leading-tight">{tier.name}</div>
                   </div>
                   <div className="text-2xl font-black">{tier.price}</div>
+                  <div className="text-white/80 text-xs font-semibold uppercase tracking-wide mt-1">{tier.available} available</div>
                   <div className="text-white/70 text-xs mt-1">{tier.tagline}</div>
                 </div>
                 <div className="bg-white flex-1 p-5">
                   <ul className="space-y-2">
-                    {[
-                      ["Delegate Passes", tier.benefits["Delegate Passes"]],
-                      ["VIP Reception Seats", tier.benefits["VIP Reception Seats"]],
-                      ["Logo Placement", tier.benefits["Logo on All Event Materials"]],
-                      ["Social Media Posts", tier.benefits["Social Media Posts"]],
-                      ["Delegate Bag Insert", tier.benefits["Delegate Bag Insert"]],
-                    ].map(([label, val]) => (
-                      <li key={label as string} className="flex items-center justify-between gap-2 text-sm">
-                        <span className="text-muted-foreground">{label as string}</span>
+                    {([
+                      "Entry Passes",
+                      "Exhibition Booth",
+                      "Exclusive Networking Access",
+                      "Digital & Social Media Recognition",
+                      "Website & Program Recognition",
+                    ] as const).map((label) => {
+                      const val = tier.benefits[label] as string | boolean;
+                      return (
+                      <li key={label} className="flex items-center justify-between gap-2 text-sm">
+                        <span className="text-muted-foreground">{label}</span>
                         {val === true ? (
                           <Check size={14} className="text-[#3FAE49]" />
                         ) : val === false ? (
-                          <X size={14} className="text-gray-300" />
+                          <span className="text-gray-300">—</span>
                         ) : (
-                          <span className="font-semibold text-[#0A1F44]">{val as string}</span>
+                          <span className="font-semibold text-[#0A1F44] text-right">{val as string}</span>
                         )}
                       </li>
-                    ))}
+                    );
+                    })}
                   </ul>
                 </div>
               </div>
