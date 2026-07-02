@@ -181,10 +181,32 @@ export default function AdminSponsorships() {
                   {[
                     ["Organization", selected.organizationName],
                     ["Website", selected.website || "—"],
+                    ["Industry", selected.industry || "—"],
+                    ["HQ Location", selected.hqLocation || "—"],
+                  ].map(([label, val]) => (
+                    <div key={label as string}>
+                      <dt className="text-muted-foreground text-xs">{label as string}</dt>
+                      <dd className="font-medium text-[#0A1F44] break-all">{val as string}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {selected.companyDescription && (
+                  <div className="mt-2">
+                    <span className="text-muted-foreground text-xs block mb-1">Company Description</span>
+                    <p className="text-sm bg-slate-50 p-3 rounded-lg whitespace-pre-wrap">{selected.companyDescription}</p>
+                  </div>
+                )}
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Primary Contact</h3>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  {[
                     ["Contact", selected.contactName],
                     ["Title", selected.contactTitle],
                     ["Email", selected.contactEmail],
                     ["Phone", selected.contactPhone],
+                    ["Mailing Address", selected.mailingAddress || "—"],
                   ].map(([label, val]) => (
                     <div key={label as string}>
                       <dt className="text-muted-foreground text-xs">{label as string}</dt>
@@ -202,8 +224,8 @@ export default function AdminSponsorships() {
                     <dd className="font-semibold capitalize">{selected.selectedTier?.replace(/-/g, " ")}</dd>
                   </div>
                   <div>
-                    <dt className="text-muted-foreground text-xs">Payment Method</dt>
-                    <dd className="capitalize">{selected.paymentMethod ?? "—"}</dd>
+                    <dt className="text-muted-foreground text-xs">Custom Amount</dt>
+                    <dd className="font-medium">{selected.customAmount || "—"}</dd>
                   </div>
                 </dl>
                 {Array.isArray(selected.additionalOpportunities) && selected.additionalOpportunities.length > 0 && (
@@ -219,25 +241,102 @@ export default function AdminSponsorships() {
                 {selected.strategicPartnerDetails && (
                   <div className="mt-2">
                     <span className="text-muted-foreground text-xs block mb-1">Strategic Partner Details</span>
-                    <p className="text-sm bg-slate-50 p-3 rounded-lg">{selected.strategicPartnerDetails}</p>
+                    <p className="text-sm bg-slate-50 p-3 rounded-lg whitespace-pre-wrap">{selected.strategicPartnerDetails}</p>
                   </div>
                 )}
               </section>
 
               <section>
-                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Billing</h3>
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Branding & Assets</h3>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm mb-2">
                   {[
-                    ["Billing Org", selected.billingOrganization || "—"],
-                    ["Address", selected.billingAddress || "—"],
-                    ["City", selected.billingCity || "—"],
-                    ["State", selected.billingState || "—"],
-                    ["ZIP", selected.billingZip || "—"],
-                    ["Country", selected.billingCountry || "—"],
+                    ["LinkedIn", selected.linkedinUrl || "—"],
+                    ["Social Handles", selected.socialMediaHandles || "—"],
                   ].map(([label, val]) => (
                     <div key={label as string}>
                       <dt className="text-muted-foreground text-xs">{label as string}</dt>
-                      <dd className="font-medium">{val as string}</dd>
+                      <dd className="font-medium break-all">{val as string}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {selected.preferredCompanyDescription && (
+                  <div className="mb-2">
+                    <span className="text-muted-foreground text-xs block mb-1">Preferred Company Description</span>
+                    <p className="text-sm bg-slate-50 p-3 rounded-lg whitespace-pre-wrap">{selected.preferredCompanyDescription}</p>
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  {selected.logoObjectPath ? (
+                    <a
+                      href={`${BASE}/api/admin/sponsor-file?path=${encodeURIComponent(selected.logoObjectPath)}`}
+                      className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-[#005A9E] text-[#005A9E] hover:bg-[#005A9E] hover:text-white transition-colors font-medium"
+                    >
+                      <Download size={13} /> Logo{selected.logoFileName ? ` (${selected.logoFileName})` : ""}
+                    </a>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">No logo uploaded</span>
+                  )}
+                  {selected.guidelinesObjectPath && (
+                    <a
+                      href={`${BASE}/api/admin/sponsor-file?path=${encodeURIComponent(selected.guidelinesObjectPath)}`}
+                      className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-[#005A9E] text-[#005A9E] hover:bg-[#005A9E] hover:text-white transition-colors font-medium"
+                    >
+                      <Download size={13} /> Brand Guidelines{selected.guidelinesFileName ? ` (${selected.guidelinesFileName})` : ""}
+                    </a>
+                  )}
+                </div>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Attendees & Coordination</h3>
+                <dl className="grid grid-cols-1 gap-y-2 text-sm">
+                  {[
+                    ["Primary Attendees", selected.primaryAttendeeNames || "—"],
+                    ["VIP Reception Attendees", selected.vipReceptionAttendees || "—"],
+                    ["Booth Contact", selected.boothContact || "—"],
+                    ["Marketing Contact", selected.marketingContact || "—"],
+                    ["Finance Contact", selected.financeContact || "—"],
+                  ].map(([label, val]) => (
+                    <div key={label as string}>
+                      <dt className="text-muted-foreground text-xs">{label as string}</dt>
+                      <dd className="font-medium break-all">{val as string}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Payment & Billing</h3>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  {[
+                    ["Payment Method", selected.paymentMethod ?? "—"],
+                    ["PO Number", selected.poNumber || "—"],
+                    ["A/P Contact", selected.apContactName || "—"],
+                    ["A/P Email", selected.apContactEmail || "—"],
+                    ["A/P Phone", selected.apContactPhone || "—"],
+                  ].map(([label, val]) => (
+                    <div key={label as string}>
+                      <dt className="text-muted-foreground text-xs">{label as string}</dt>
+                      <dd className="font-medium break-all capitalize">{val as string}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">Authorization</h3>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  {[
+                    ["Authorized Rep", selected.authorizedRepName || "—"],
+                    ["Rep Title", selected.authorizedRepTitle || "—"],
+                    ["Rep Company", selected.authorizedRepCompany || "—"],
+                    ["Agreement Date", selected.agreementDate || "—"],
+                    ["Digital Initial", selected.digitalInitial || "—"],
+                    ["Certified", selected.certificationCheck ? "Yes" : "No"],
+                  ].map(([label, val]) => (
+                    <div key={label as string}>
+                      <dt className="text-muted-foreground text-xs">{label as string}</dt>
+                      <dd className="font-medium break-all">{val as string}</dd>
                     </div>
                   ))}
                 </dl>

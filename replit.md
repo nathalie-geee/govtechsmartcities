@@ -22,7 +22,10 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Web app: `artifacts/govtech-sf-2026` (React + Vite). Public pages in `src/pages/`, admin portal in `src/pages/admin/`.
+- API: `artifacts/api-server` (Express 5). Routes in `src/routes/` (mounted via `routes/index.ts`); shared helpers in `src/lib/` (`csv.ts`, `objectStorage.ts`, `objectAcl.ts`).
+- DB schema (source of truth): `lib/db/src/schema/*.ts` (Drizzle). Push with `pnpm --filter @workspace/db run push`.
+- Object storage: sponsor uploads live in the Replit App Storage bucket under `sponsor-uploads/<company-slug>/<kind>-<timestamp>-<filename>` (kind = `logo` | `brand-guidelines`), in the private dir. Admins download via `GET /api/admin/sponsor-file?path=/objects/...`.
 
 ## Architecture decisions
 
@@ -40,6 +43,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 - **The Postgres DB is external and shared by dev AND prod** (single global `DATABASE_URL` secret). `drizzle-kit push` in dev writes directly to production schema, and Replit's publish flow does NOT migrate it — new tables (e.g. the `user_sessions` session store) must be pushed manually. Query `$DATABASE_URL` from the dev shell to inspect live prod data. Scope any cleanup `DELETE`s tightly.
 - **Admin sessions are stored in Postgres** (`connect-pg-simple` → `user_sessions` table), not in memory — required so admin login survives production restarts/redeploys. Do not switch back to the default MemoryStore.
+- **Sponsor file uploads use a presigned-URL flow** (`POST /api/storage/sponsor-uploads/request-url` → client PUTs bytes directly to GCS → path saved on the sponsorship row). The request-url endpoint is public and hardened with per-IP rate limiting + declared size (15MB)/extension checks, but GCS signing here cannot cap the *actual* PUT byte size — the size limit is only enforced on the client-declared value. Uploads happen before the DB insert, so abandoned submissions can leave orphaned objects (no cleanup job exists yet).
+- **CSV exports are column-complete by construction**: both export routes derive headers from `getTableColumns(...)` + the shared `toCsv()` helper, so adding a DB column automatically includes it in the export.
 
 ## Pointers
 

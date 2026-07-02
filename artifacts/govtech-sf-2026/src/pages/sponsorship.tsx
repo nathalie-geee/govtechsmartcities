@@ -256,6 +256,8 @@ function MatrixCell({ value }: { value: boolean | string }) {
   return <span className="text-xs font-semibold text-[#005A9E] text-center block">{value}</span>;
 }
 
+const EASE: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
+
 const slideVariants = {
   enter: (dir: number) => ({
     x: dir > 0 ? 80 : -80,
@@ -266,13 +268,13 @@ const slideVariants = {
     x: 0,
     opacity: 1,
     rotateY: 0,
-    transition: { duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.35, ease: EASE },
   },
   exit: (dir: number) => ({
     x: dir > 0 ? -80 : 80,
     opacity: 0,
     rotateY: dir > 0 ? -8 : 8,
-    transition: { duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.25, ease: EASE },
   }),
 };
 
@@ -343,6 +345,35 @@ export default function Sponsorship() {
     setCurrentStep((s) => s - 1);
   }
 
+  const [submitting, setSubmitting] = useState(false);
+
+  const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+
+  async function uploadSponsorFile(
+    base: string,
+    company: string,
+    kind: "logo" | "brand-guidelines",
+    file: File,
+  ): Promise<string> {
+    if (file.size > MAX_UPLOAD_BYTES) {
+      throw new Error(`"${file.name}" is larger than the 15MB limit.`);
+    }
+    const urlRes = await fetch(`${base}/api/storage/sponsor-uploads/request-url`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ company, kind, name: file.name, contentType: file.type, size: file.size }),
+    });
+    if (!urlRes.ok) throw new Error("Could not get upload URL");
+    const { uploadURL, objectPath } = (await urlRes.json()) as { uploadURL: string; objectPath: string };
+    const putRes = await fetch(uploadURL, {
+      method: "PUT",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file,
+    });
+    if (!putRes.ok) throw new Error("File upload failed");
+    return objectPath;
+  }
+
   async function onSubmit(values: FormData) {
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
     const additionalOpps: string[] = [];
@@ -350,22 +381,63 @@ export default function Sponsorship() {
     if (values.vipReceptionSponsor) additionalOpps.push("VIP Reception Sponsor");
     if (values.pitchSponsor) additionalOpps.push("Pitch Competition Sponsor");
 
-    const payload = {
-      organizationName: values.companyName,
-      contactName: values.primaryContactName,
-      contactTitle: values.primaryContactTitle,
-      contactEmail: values.primaryContactEmail,
-      contactPhone: values.primaryContactPhone,
-      website: values.website || undefined,
-      selectedTier: values.sponsorshipTier,
-      additionalOpportunities: additionalOpps.length ? additionalOpps : undefined,
-      strategicPartnerDetails: values.strategicPartnerDetails || undefined,
-      customPackageDetails: values.customAmount || undefined,
-      billingAddress: values.mailingAddress || undefined,
-      paymentMethod: values.paymentMethod || undefined,
-    };
-
+    setSubmitting(true);
     try {
+      let logoObjectPath: string | undefined;
+      let guidelinesObjectPath: string | undefined;
+      try {
+        if (logoFile) logoObjectPath = await uploadSponsorFile(BASE, values.companyName, "logo", logoFile);
+        if (guidelinesFile) guidelinesObjectPath = await uploadSponsorFile(BASE, values.companyName, "brand-guidelines", guidelinesFile);
+      } catch (err) {
+        toast({
+          title: "File upload failed",
+          description: err instanceof Error ? err.message : "We couldn't upload your logo or brand guidelines. Please try again.",
+          variant: "destructive",
+        });
+        setSubmitting(false);
+        return;
+      }
+
+      const payload = {
+        organizationName: values.companyName,
+        website: values.website || undefined,
+        industry: values.industry || undefined,
+        hqLocation: values.hqLocation || undefined,
+        companyDescription: values.companyDescription || undefined,
+        contactName: values.primaryContactName,
+        contactTitle: values.primaryContactTitle,
+        contactEmail: values.primaryContactEmail,
+        contactPhone: values.primaryContactPhone,
+        mailingAddress: values.mailingAddress || undefined,
+        selectedTier: values.sponsorshipTier,
+        customAmount: values.customAmount || undefined,
+        additionalOpportunities: additionalOpps.length ? additionalOpps : undefined,
+        strategicPartnerDetails: values.strategicPartnerDetails || undefined,
+        linkedinUrl: values.linkedinUrl || undefined,
+        socialMediaHandles: values.socialMediaHandles || undefined,
+        preferredCompanyDescription: values.preferredCompanyDescription || undefined,
+        logoObjectPath,
+        logoFileName: logoFile?.name || undefined,
+        guidelinesObjectPath,
+        guidelinesFileName: guidelinesFile?.name || undefined,
+        primaryAttendeeNames: values.primaryAttendeeNames || undefined,
+        vipReceptionAttendees: values.vipReceptionAttendees || undefined,
+        boothContact: values.boothContact || undefined,
+        marketingContact: values.marketingContact || undefined,
+        financeContact: values.financeContact || undefined,
+        paymentMethod: values.paymentMethod || undefined,
+        apContactName: values.apContactName || undefined,
+        apContactEmail: values.apContactEmail || undefined,
+        apContactPhone: values.apContactPhone || undefined,
+        poNumber: values.poNumber || undefined,
+        authorizedRepName: values.authorizedRepName || undefined,
+        authorizedRepTitle: values.authorizedRepTitle || undefined,
+        authorizedRepCompany: values.authorizedRepCompany || undefined,
+        agreementDate: values.agreementDate || undefined,
+        digitalInitial: values.digitalInitial || undefined,
+        certificationCheck: values.certificationCheck,
+      };
+
       const res = await fetch(`${BASE}/api/sponsorships`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -374,11 +446,14 @@ export default function Sponsorship() {
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         toast({ title: "Submission failed", description: err.error ?? "Please try again.", variant: "destructive" });
+        setSubmitting(false);
         return;
       }
       setSubmitted(true);
     } catch {
       toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -1136,10 +1211,11 @@ export default function Sponsorship() {
                         ) : (
                           <Button
                             type="submit"
+                            disabled={submitting}
                             className="bg-[#3FAE49] hover:bg-[#3FAE49]/90 text-white px-8 rounded-xl gap-2"
                             data-testid="button-submit-sponsorship"
                           >
-                            Submit Application <Check size={16} />
+                            {submitting ? "Submitting…" : <>Submit Application <Check size={16} /></>}
                           </Button>
                         )}
                       </div>

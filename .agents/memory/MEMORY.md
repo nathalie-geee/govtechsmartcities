@@ -1,2 +1,3 @@
 - [Session store with esbuild](session-store-esbuild.md) — connect-pg-simple `createTableIfMissing` breaks under esbuild bundling; define the session table in Drizzle instead.
 - [External DB shared dev/prod](external-db-shared.md) — one external DATABASE_URL serves both dev and prod; publish does NOT migrate it; dev `drizzle-kit push` = prod migration.
+- [Sponsor uploads & CSV exports](sponsor-uploads.md) — presigned-URL upload flow + naming; public endpoint NOT fully hardened (no real byte cap, orphaned objects); CSV exports auto-derive columns via getTableColumns.

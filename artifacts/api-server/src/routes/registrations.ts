@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { db, registrationsTable, insertRegistrationSchema } from "@workspace/db";
-import { desc, eq, count } from "drizzle-orm";
+import { desc, eq, getTableColumns } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/adminAuth";
+import { toCsv } from "../lib/csv";
 
 const router = Router();
 
@@ -28,19 +29,8 @@ router.patch("/admin/registrations/:id/status", requireAdmin, async (req, res) =
 
 router.get("/admin/registrations/export", requireAdmin, async (req, res) => {
   const rows = await db.select().from(registrationsTable).orderBy(desc(registrationsTable.createdAt));
-  const headers = [
-    "id","firstName","lastName","email","phone","organization","jobTitle","country","sector",
-    "participationType","interestAreas","dietaryRequirements","accessibilityNeeds",
-    "networkingOptIn","mediaCredential","status","createdAt"
-  ];
-  const csv = [
-    headers.join(","),
-    ...rows.map(r => headers.map(h => {
-      const val = (r as any)[h];
-      const str = Array.isArray(val) ? val.join(";") : String(val ?? "");
-      return `"${str.replace(/"/g, '""')}"`;
-    }).join(","))
-  ].join("\n");
+  const columns = Object.keys(getTableColumns(registrationsTable));
+  const csv = toCsv(columns, rows as unknown as Record<string, unknown>[]);
   res.setHeader("Content-Type", "text/csv");
   res.setHeader("Content-Disposition", "attachment; filename=registrations.csv");
   return res.send(csv);
