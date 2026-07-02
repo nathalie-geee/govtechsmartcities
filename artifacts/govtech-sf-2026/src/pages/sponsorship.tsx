@@ -198,7 +198,11 @@ const matrixRows = [
 
 const formSchema = z.object({
   companyName: z.string().min(2, "Company/Organization name is required"),
-  website: z.string().url("Please enter a valid URL").or(z.literal("")),
+  website: z.string().optional().transform(v => {
+    if (!v) return "";
+    if (!/^https?:\/\//i.test(v)) return `https://${v}`;
+    return v;
+  }),
   industry: z.string().min(1, "Industry is required"),
   hqLocation: z.string().min(2, "Headquarters location is required"),
   companyDescription: z.string().max(700, "Please keep to approximately 100 words").optional(),
