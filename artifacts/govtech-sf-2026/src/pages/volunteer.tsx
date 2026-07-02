@@ -79,8 +79,8 @@ export default function Volunteer() {
                 <CalendarCheck className="text-primary" /> Commitment & Perks
               </h3>
               <ul className="list-disc pl-5 space-y-2 text-sidebar/80 text-sm">
-                <li>Minimum commitment of 2 half-days during the conference.</li>
-                <li>Mandatory 2-hour orientation on Oct 13.</li>
+                <li>Minimum commitment of one half-day shift during the conference.</li>
+                <li>Mandatory 2-hour orientation on Oct 5.</li>
                 <li>Free access to all sessions when not on duty.</li>
                 <li>Exclusive GovTech SF volunteer apparel.</li>
                 <li>Meals provided during your shifts.</li>
@@ -118,9 +118,9 @@ export default function Volunteer() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="full">All 3 Days</SelectItem>
-                          <SelectItem value="day12">Days 1 & 2</SelectItem>
-                          <SelectItem value="day23">Days 2 & 3</SelectItem>
+                          <SelectItem value="full">Full Day</SelectItem>
+                          <SelectItem value="morning">Morning Shift</SelectItem>
+                          <SelectItem value="afternoon">Afternoon Shift</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />

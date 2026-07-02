@@ -237,7 +237,7 @@ export default function Register() {
           </div>
           <h1 className="text-4xl font-black font-serif text-[#0A1F44] mb-3">Pre-Registration</h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Secure your place at the premier government technology conference of 2026 — San Francisco, October 14–16.
+            Secure your place at the premier government technology conference of 2026 — San Francisco, October 6.
           </p>
         </div>
 
@@ -545,7 +545,7 @@ export default function Register() {
                         <FormField control={form.control} name="volunteerAvailability" render={({ field }) => (
                           <FormItem>
                             <FormLabel>Availability</FormLabel>
-                            <FormControl><Input placeholder="e.g. All 3 days, October 14 only, mornings only..." {...field} data-testid="input-volunteer-availability" /></FormControl>
+                            <FormControl><Input placeholder="e.g. Full day, mornings only, afternoons only..." {...field} data-testid="input-volunteer-availability" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
