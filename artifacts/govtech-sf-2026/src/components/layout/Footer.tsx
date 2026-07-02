@@ -26,8 +26,6 @@ export default function Footer() {
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sidebar-foreground/80 hover:text-primary transition-colors">About the Event</Link></li>
-              <li><Link href="/programme" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Programme</Link></li>
-              <li><Link href="/keynotes" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Keynotes & Speakers</Link></li>
               <li><Link href="/conference-elements" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Conference Elements</Link></li>
               <li><Link href="/tickets" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Tickets & Registration</Link></li>
             </ul>
@@ -50,15 +48,13 @@ export default function Footer() {
               <li className="flex gap-3">
                 <MapPin className="shrink-0 text-primary mt-1" size={20} />
                 <span>
-                  <strong>San Francisco War Memorial</strong><br />
-                  401 Van Ness Ave<br />
-                  San Francisco, CA 94102<br />
+                  <strong>San Francisco</strong><br />
                   United States
                 </span>
               </li>
               <li className="flex gap-3 items-center">
                 <Mail className="shrink-0 text-primary" size={20} />
-                <a href="mailto:info@govtechsf2026.org" className="hover:text-primary transition-colors">info@govtechsf2026.org</a>
+                <a href="mailto:govtechsmartcities@gmail.com" className="hover:text-primary transition-colors">govtechsmartcities@gmail.com</a>
               </li>
             </ul>
           </div>

@@ -1,56 +1,93 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } from "lucide-react";
 import { Link } from "wouter";
 
-import sfWarMemorial from "@/assets/images/sf-war-memorial.jpg";
-import speaker1 from "@/assets/images/speaker-1.png";
-import speaker2 from "@/assets/images/speaker-2.png";
-import speaker3 from "@/assets/images/speaker-3.png";
+import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        {/* Themed background: smart city / AI-powered gradient */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-sidebar via-sidebar/90 to-sidebar/40 z-10 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-sidebar/70 z-10" />
-          <img src={sfWarMemorial} alt="San Francisco War Memorial" className="w-full h-full object-cover object-center" />
+          <div
+            className="w-full h-full"
+            style={{
+              background: `
+                radial-gradient(ellipse at 20% 50%, #008C95 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, #005A9E 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, #3FAE49 0%, transparent 40%),
+                linear-gradient(135deg, #0A1F44 0%, #0d2a5e 40%, #0A1F44 100%)
+              `,
+            }}
+          />
+          {/* Grid overlay for tech/smart city feel */}
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage: `
+                linear-gradient(rgba(0,140,149,0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,140,149,0.4) 1px, transparent 1px)
+              `,
+              backgroundSize: "60px 60px",
+            }}
+          />
+          {/* Subtle radial glow in center */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-sidebar/60" />
         </div>
-        
+
         <div className="container mx-auto px-4 md:px-8 relative z-20">
-          <div className="max-w-4xl">
+          {/* Logo top-left inside hero */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="absolute top-6 left-4 md:left-8"
+          >
+            <img src={logoPath} alt="GovTech Smart Cities Logo" className="h-14 object-contain drop-shadow-lg" />
+          </motion.div>
+
+          <div className="max-w-4xl pt-16">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-sm mb-6"
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-semibold tracking-wide uppercase">The Future of Public Good</span>
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              <span className="text-sm font-semibold tracking-wide uppercase">Shaping what's next</span>
             </motion.div>
-            
-            <motion.h1 
+
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-6 font-serif"
+              className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-4 font-serif"
             >
-              GovTech SF <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">2026</span>
+              GovTech Smart Cities <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">2026</span>
             </motion.h1>
-            
-            <motion.p 
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="text-2xl md:text-3xl font-semibold text-accent mb-6 leading-snug"
+            >
+              Rapidly deploying civic innovation in an AI-powered world
+            </motion.p>
+
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl md:text-2xl text-sidebar-foreground/90 mb-10 max-w-2xl leading-relaxed"
+              className="text-xl text-white/80 mb-10 max-w-2xl leading-relaxed"
             >
               Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
             </motion.p>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -58,25 +95,25 @@ export default function Home() {
             >
               <div className="flex items-center gap-3 text-white">
                 <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                  <Calendar className="text-primary" size={24} />
+                  <Calendar className="text-accent" size={24} />
                 </div>
                 <div>
                   <p className="text-sm text-white/70 uppercase tracking-wider font-semibold">Date</p>
-                  <p className="font-semibold text-lg">October 14-16, 2026</p>
+                  <p className="font-semibold text-lg">October 6, 2026</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 text-white">
                 <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                  <MapPin className="text-primary" size={24} />
+                  <MapPin className="text-accent" size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-white/70 uppercase tracking-wider font-semibold">Venue</p>
-                  <p className="font-semibold text-lg">SF War Memorial</p>
+                  <p className="text-sm text-white/70 uppercase tracking-wider font-semibold">Location</p>
+                  <p className="font-semibold text-lg">San Francisco</p>
                 </div>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -84,12 +121,7 @@ export default function Home() {
             >
               <Link href="/register">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                  Register Now <ArrowRight className="ml-2" />
-                </Button>
-              </Link>
-              <Link href="/programme">
-                <Button size="lg" variant="outline" className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold h-14 px-8 text-lg rounded-full backdrop-blur-sm">
-                  View Programme
+                  Pre-Registration <ArrowRight className="ml-2" />
                 </Button>
               </Link>
             </motion.div>
@@ -107,7 +139,7 @@ export default function Home() {
               { icon: Globe, stat: "80+", label: "Countries Represented" },
               { icon: Building2, stat: "120+", label: "GovTech Exhibitors" }
             ].map((item, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -126,47 +158,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Speakers */}
+      {/* Speakers Section */}
       <section className="py-24 bg-slate-50">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-4">World-Class Speakers</h2>
-              <p className="text-lg text-muted-foreground">Hear from the pioneers who are shaping the future of digital public infrastructure and responsible AI governance.</p>
-            </div>
-            <Link href="/keynotes">
-              <Button variant="outline" className="rounded-full border-sidebar text-sidebar hover:bg-sidebar hover:text-white">
-                View All Speakers
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { img: speaker1, name: "Dr. Elena Rodriguez", title: "Minister of Digital Transformation", org: "Gov of Spain" },
-              { img: speaker2, name: "James Chen", title: "Chief Innovation Officer", org: "Global Tech Initiative" },
-              { img: speaker3, name: "Prof. Sarah Jenkins", title: "Director of AI Ethics", org: "Stanford University" }
-            ].map((speaker, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <Card className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow group">
-                  <div className="aspect-square relative overflow-hidden">
-                    <img src={speaker.img} alt={speaker.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-sidebar/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <CardContent className="p-6 bg-white">
-                    <h3 className="text-xl font-bold font-serif mb-1">{speaker.name}</h3>
-                    <p className="text-primary font-medium mb-1">{speaker.title}</p>
-                    <p className="text-sm text-muted-foreground">{speaker.org}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex flex-col items-center gap-4 bg-white border border-border rounded-3xl px-12 py-10 shadow-sm"
+            >
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <Mic className="text-primary" size={32} />
+              </div>
+              <p className="text-2xl font-bold text-sidebar">Speakers to be announced</p>
+              <p className="text-muted-foreground">Stay tuned — we'll be revealing our speaker lineup soon.</p>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -188,7 +197,7 @@ export default function Home() {
               "Civic Innovation",
               "Public-Private Partnerships"
             ].map((theme, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -210,20 +219,20 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-24 relative overflow-hidden bg-white">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent -skew-x-12 translate-x-20" />
-        
+
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="bg-sidebar rounded-3xl p-8 md:p-16 text-center shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-primary" />
-            
+
             <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of the Future.</h2>
             <p className="text-xl text-sidebar-foreground/80 mb-10 max-w-2xl mx-auto">
               Join thousands of global leaders at the birthplace of the UN Charter to build technology that heals the world.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/register">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
-                  <Ticket className="mr-2" size={20} /> Secure Your Pass
+                  <Ticket className="mr-2" size={20} /> Pre-Registration
                 </Button>
               </Link>
               <Link href="/sponsorship">

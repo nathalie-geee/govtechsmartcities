@@ -16,8 +16,6 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/about", label: "About" },
-    { href: "/programme", label: "Programme" },
-    { href: "/keynotes", label: "Speakers" },
     { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
     { href: "/sponsorship", label: "Sponsorship" },
@@ -34,9 +32,9 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-8">
           <div className="flex items-center gap-6">
             {navLinks.map((link) => (
-              <Link 
-                key={link.href} 
-                href={link.href} 
+              <Link
+                key={link.href}
+                href={link.href}
                 className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors"
                 data-testid={`link-${link.label.toLowerCase()}`}
               >
@@ -46,13 +44,13 @@ export default function Navbar() {
           </div>
           <Link href="/register" data-testid="link-nav-register">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm rounded-full">
-              Register Now
+              Pre-Registration
             </Button>
           </Link>
         </div>
 
         {/* Mobile Nav Toggle */}
-        <button 
+        <button
           className="lg:hidden z-50 text-foreground"
           onClick={() => setIsOpen(!isOpen)}
           data-testid="button-mobile-menu"
@@ -64,9 +62,9 @@ export default function Navbar() {
         {isOpen && (
           <div className="fixed inset-0 bg-white z-40 flex flex-col pt-24 px-6 gap-6 h-screen overflow-y-auto">
             {navLinks.map((link) => (
-              <Link 
-                key={link.href} 
-                href={link.href} 
+              <Link
+                key={link.href}
+                href={link.href}
                 className="text-2xl font-bold text-foreground hover:text-primary transition-colors border-b border-border/50 pb-4"
                 onClick={() => setIsOpen(false)}
               >
@@ -76,11 +74,11 @@ export default function Navbar() {
             <div className="flex flex-col gap-4 mt-4">
               <Link href="/register" onClick={() => setIsOpen(false)}>
                 <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 rounded-xl">
-                  Register Now
+                  Pre-Registration
                 </Button>
               </Link>
             </div>
-            
+
             <div className="mt-auto pb-12 flex flex-col gap-4 text-muted-foreground font-medium">
               <Link href="/sponsorship" onClick={() => setIsOpen(false)}>Sponsorship</Link>
               <Link href="/volunteer" onClick={() => setIsOpen(false)}>Volunteer</Link>
