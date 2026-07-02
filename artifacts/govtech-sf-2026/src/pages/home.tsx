@@ -220,7 +220,7 @@ export default function Home() {
 
             <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of the Future.</h2>
             <p className="text-xl text-sidebar-foreground/80 mb-10 max-w-2xl mx-auto">
-              Join thousands of global leaders at the birthplace of the UN Charter to build technology that heals the world.
+              Join thousands of global leaders in San Francisco to build technology that heals the world.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">

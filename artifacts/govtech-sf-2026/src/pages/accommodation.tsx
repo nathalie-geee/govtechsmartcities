@@ -58,7 +58,7 @@ export default function Accommodation() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="text-5xl font-black font-serif text-sidebar mb-6">Accommodation</h1>
           <p className="text-xl text-muted-foreground">
-            We have negotiated special rates at premier hotels near the San Francisco War Memorial to ensure a comfortable stay.
+            We have negotiated special rates at premier hotels in San Francisco to ensure a comfortable stay.
           </p>
         </div>
 

@@ -8,7 +8,7 @@ export default function Location() {
       <div className="container mx-auto px-4 md:px-8 max-w-5xl">
         <div className="text-center mb-16">
           <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Location & Travel</h1>
-          <p className="text-xl text-muted-foreground">San Francisco War Memorial & Performing Arts Center</p>
+          <p className="text-xl text-muted-foreground">San Francisco, California</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
@@ -23,7 +23,7 @@ export default function Location() {
 
             <h2 className="text-2xl font-bold font-serif mb-4">Venue Address</h2>
             <address className="not-italic text-muted-foreground bg-slate-50 p-6 rounded-xl border border-border/50">
-              <strong className="text-foreground text-lg block mb-2">San Francisco War Memorial</strong>
+              <strong className="text-foreground text-lg block mb-2">San Francisco</strong>
               401 Van Ness Ave<br />
               San Francisco, CA 94102<br />
               United States

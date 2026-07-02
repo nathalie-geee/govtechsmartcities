@@ -237,7 +237,7 @@ export default function Register() {
           </div>
           <h1 className="text-4xl font-black font-serif text-[#0A1F44] mb-3">Pre-Registration</h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Secure your place at the premier government technology conference of 2026 — San Francisco War Memorial, October 14–16.
+            Secure your place at the premier government technology conference of 2026 — San Francisco, October 14–16.
           </p>
         </div>
 
