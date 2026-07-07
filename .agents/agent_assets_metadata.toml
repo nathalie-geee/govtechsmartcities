@@ -83,3 +83,9 @@ id = "EHEJy02RTbxAtXKvqRpja"
 uri = "file://artifacts/govtech-sf-2026/src/assets/images/hotel_5.jpg"
 type = "image"
 title = "luxury hotel exterior san francisco"
+
+[[outputs]]
+id = "9M348l6ABpkYiwGeomwam"
+uri = "file://artifacts/govtech-sf-2026/public/qr-code.png"
+type = "image"
+title = "GovTech Smart Cities 2026 — Website QR Code"
