@@ -16,6 +16,11 @@ import Exhibition from "@/pages/exhibition";
 import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
 import Location from "@/pages/location";
+import FAQ from "@/pages/faq";
+import CallForSpeakers from "@/pages/call-for-speakers";
+import CodeOfConduct from "@/pages/code-of-conduct";
+import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
 import NotFound from "@/pages/not-found";
 import AdminPortal from "@/pages/admin/index";
 
@@ -44,6 +49,11 @@ function Router() {
             <Route path="/volunteer" component={Volunteer} />
             <Route path="/accommodation" component={Accommodation} />
             <Route path="/location" component={Location} />
+            <Route path="/faq" component={FAQ} />
+            <Route path="/call-for-speakers" component={CallForSpeakers} />
+            <Route path="/code-of-conduct" component={CodeOfConduct} />
+            <Route path="/privacy" component={Privacy} />
+            <Route path="/terms" component={Terms} />
             <Route component={NotFound} />
           </Switch>
         </PageLayout>

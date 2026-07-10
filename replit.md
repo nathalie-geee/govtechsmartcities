@@ -23,7 +23,8 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Where things live
 
 - Web app: `artifacts/govtech-sf-2026` (React + Vite). Public pages in `src/pages/`, admin portal in `src/pages/admin/`.
-- API: `artifacts/api-server` (Express 5). Routes in `src/routes/` (mounted via `routes/index.ts`); shared helpers in `src/lib/` (`csv.ts`, `objectStorage.ts`, `objectAcl.ts`).
+- API: `artifacts/api-server` (Express 5). Routes in `src/routes/` (mounted via `routes/index.ts`); shared helpers in `src/lib/` (`csv.ts`, `objectStorage.ts`, `objectAcl.ts`, `rateLimit.ts`).
+- Public write endpoints: `POST /api/subscribe` (newsletter) and `POST /api/speaker-proposals` (Call for Speakers) — both unauthenticated, Zod-validated, and protected by the in-memory per-IP rate limiter from `lib/rateLimit.ts` (`createRateLimiter(windowMs, max)`). Admin list/export/status endpoints for both live under `/api/admin/...` behind `requireAdmin`.
 - DB schema (source of truth): `lib/db/src/schema/*.ts` (Drizzle). Push with `pnpm --filter @workspace/db run push`.
 - Object storage: sponsor uploads live in the Replit App Storage bucket under `sponsor-uploads/<company-slug>/<kind>-<timestamp>-<filename>` (kind = `logo` | `brand-guidelines`), in the private dir. Admins download via `GET /api/admin/sponsor-file?path=/objects/...`.
 
@@ -33,7 +34,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Marketing/registration site for the single-day GovTech Smart Cities 2026 conference (Oct 6, 2026, San Francisco). Public pages: home, about, programme, keynotes/speakers (currently an honest "coming soon" state with newsletter + Call for Speakers CTA — no fabricated speaker names), tickets/register, sponsorship, exhibition, volunteer, accommodation, location, FAQ, Call for Speakers, and legal pages (Privacy, Terms, Code of Conduct). Email capture (NewsletterSignup component) appears on home + keynotes. Admin portal (`/admin`, password-gated) manages registrations, sponsorships, speaker proposals, subscribers, and logistics, each with CSV export.
 
 ## User preferences
 

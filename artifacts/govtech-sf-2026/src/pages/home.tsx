@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } from "lucide-react";
 import { Link } from "wouter";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
 import logoNoBgPath from "@assets/GovTechSmartCities_LOGO_NOBG.png";
@@ -162,13 +163,24 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex flex-col items-center gap-4 bg-white border border-border rounded-3xl px-12 py-10 shadow-sm"
+              className="flex flex-col items-center gap-5 bg-white border border-border rounded-3xl px-8 md:px-12 py-10 shadow-sm"
             >
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                 <Mic className="text-primary" size={32} />
               </div>
-              <p className="text-2xl font-bold text-sidebar">Speakers to be announced</p>
-              <p className="text-muted-foreground">Stay tuned — we'll be revealing our speaker lineup soon.</p>
+              <p className="text-2xl font-bold text-sidebar">Speaker lineup coming soon</p>
+              <p className="text-muted-foreground">
+                We're confirming an exceptional roster of speakers. Be the first to know the moment they're announced.
+              </p>
+              <div className="w-full max-w-md pt-2">
+                <NewsletterSignup source="home-speakers" />
+              </div>
+              <p className="text-sm text-muted-foreground pt-1">
+                Want to be on stage?{" "}
+                <Link href="/call-for-speakers" className="text-primary font-medium hover:underline">
+                  Apply to speak
+                </Link>
+              </p>
             </motion.div>
           </div>
         </div>

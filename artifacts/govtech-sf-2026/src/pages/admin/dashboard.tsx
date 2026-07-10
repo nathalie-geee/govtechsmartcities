@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Users, Building2, Wrench, TrendingUp, RefreshCw } from "lucide-react";
+import { Users, Building2, Wrench, TrendingUp, RefreshCw, Mic, Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -8,6 +8,8 @@ interface Stats {
   registrations: number;
   sponsorships: number;
   logistics: number;
+  speakerProposals: number;
+  subscribers: number;
   byParticipation: { type: string; count: number }[];
   byTier: { tier: string; count: number }[];
   recentRegistrations: any[];
@@ -50,10 +52,12 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         {[
           { label: "Total Registrations", value: stats?.registrations ?? 0, icon: Users, color: "text-[#005A9E]", bg: "bg-[#005A9E]/10" },
           { label: "Sponsorship Applications", value: stats?.sponsorships ?? 0, icon: Building2, color: "text-[#008C95]", bg: "bg-[#008C95]/10" },
+          { label: "Speaker Proposals", value: stats?.speakerProposals ?? 0, icon: Mic, color: "text-[#0A1F44]", bg: "bg-[#0A1F44]/10" },
+          { label: "Email Subscribers", value: stats?.subscribers ?? 0, icon: Mail, color: "text-[#8CC63F]", bg: "bg-[#8CC63F]/10" },
           { label: "Logistics Items", value: stats?.logistics ?? 0, icon: Wrench, color: "text-[#3FAE49]", bg: "bg-[#3FAE49]/10" },
         ].map(({ label, value, icon: Icon, color, bg }) => (
           <Card key={label} className="border-0 shadow-sm">
