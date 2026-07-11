@@ -16,17 +16,14 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/about", label: "About" },
-    { href: "/programme", label: "Programme" },
     { href: "/keynotes", label: "Speakers" },
     { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
     { href: "/sponsorship", label: "Sponsorship" },
-    { href: "/faq", label: "FAQ" },
   ];
 
   const mobileExtraLinks = [
     { href: "/call-for-speakers", label: "Call for Speakers" },
-    { href: "/exhibition", label: "Exhibition" },
     { href: "/sponsorship", label: "Sponsorship" },
     { href: "/volunteer", label: "Volunteer" },
     { href: "/accommodation", label: "Accommodation" },

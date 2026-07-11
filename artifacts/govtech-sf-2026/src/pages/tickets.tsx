@@ -7,11 +7,10 @@ export default function Tickets() {
   const tiers = [
     {
       name: "Student / Academic",
-      price: "$199",
+      price: "TBA",
       description: "For university students and full-time academics.",
       features: [
         "Access to all Keynotes & Panels",
-        "Exhibition Floor access",
         "Networking Breaks",
         "Digital Certificate of Attendance"
       ],
@@ -20,7 +19,7 @@ export default function Tickets() {
     },
     {
       name: "Government / NGO",
-      price: "$499",
+      price: "TBA",
       description: "Discounted rate for public sector and non-profits.",
       features: [
         "All Student features",
@@ -33,7 +32,7 @@ export default function Tickets() {
     },
     {
       name: "Standard Delegate",
-      price: "$899",
+      price: "TBA",
       description: "General admission for industry professionals.",
       features: [
         "All Government features",
@@ -46,7 +45,7 @@ export default function Tickets() {
     },
     {
       name: "VIP / Premium",
-      price: "$1,499",
+      price: "TBA",
       description: "The ultimate GovTech experience.",
       features: [
         "All Standard features",

@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, Mic, Laptop, LayoutGrid, Coffee, BookOpen, Map, MessagesSquare, Code2, Presentation, Sunrise, Network, GraduationCap, Landmark } from "lucide-react";
+import { Users, Mic, Laptop, Coffee, BookOpen, Map, MessagesSquare, Code2, Presentation, Sunrise, Network, GraduationCap, Landmark } from "lucide-react";
 
 export default function ConferenceElements() {
   const elements = [
@@ -47,11 +47,6 @@ export default function ConferenceElements() {
       icon: GraduationCap,
       title: "Youth Participation, Ideation & Insight",
       description: "Dedicated sessions that bring young voices into the conversation—capturing fresh ideas and gathering insights to shape the future of public services."
-    },
-    {
-      icon: LayoutGrid,
-      title: "Exhibition Floor",
-      description: "A curated marketplace where a select group of industry-defining vendors, startups, and international delegations showcase their solutions."
     },
     {
       icon: Coffee,

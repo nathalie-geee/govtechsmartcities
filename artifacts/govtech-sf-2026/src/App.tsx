@@ -6,17 +6,14 @@ import PageLayout from "@/components/layout/PageLayout";
 
 import Home from "@/pages/home";
 import About from "@/pages/about";
-import Programme from "@/pages/programme";
 import Keynotes from "@/pages/keynotes";
 import ConferenceElements from "@/pages/conference-elements";
 import Tickets from "@/pages/tickets";
 import Register from "@/pages/register";
 import Sponsorship from "@/pages/sponsorship";
-import Exhibition from "@/pages/exhibition";
 import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
 import Location from "@/pages/location";
-import FAQ from "@/pages/faq";
 import CallForSpeakers from "@/pages/call-for-speakers";
 import CodeOfConduct from "@/pages/code-of-conduct";
 import Privacy from "@/pages/privacy";
@@ -39,17 +36,14 @@ function Router() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/about" component={About} />
-            <Route path="/programme" component={Programme} />
             <Route path="/keynotes" component={Keynotes} />
             <Route path="/conference-elements" component={ConferenceElements} />
             <Route path="/tickets" component={Tickets} />
             <Route path="/register" component={Register} />
             <Route path="/sponsorship" component={Sponsorship} />
-            <Route path="/exhibition" component={Exhibition} />
             <Route path="/volunteer" component={Volunteer} />
             <Route path="/accommodation" component={Accommodation} />
             <Route path="/location" component={Location} />
-            <Route path="/faq" component={FAQ} />
             <Route path="/call-for-speakers" component={CallForSpeakers} />
             <Route path="/code-of-conduct" component={CodeOfConduct} />
             <Route path="/privacy" component={Privacy} />
