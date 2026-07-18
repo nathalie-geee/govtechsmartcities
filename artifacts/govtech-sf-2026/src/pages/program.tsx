@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -6,100 +5,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Clock, MapPin, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { Link } from "wouter";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { TRACKS } from "@/data/tracks";
 
-interface Session {
-  time: string;
-  type: string;
-  title: string;
-  description: string;
-  location: string;
-}
-
 export default function Program() {
-  const sessions: Session[] = [
-    {
-      time: "8:00 AM",
-      type: "Registration",
-      title: "Check-In & Networking Breakfast",
-      description: "Badge pickup, coffee, and informal networking before the day begins.",
-      location: "Main Foyer",
-    },
-    {
-      time: "9:00 AM",
-      type: "Opening Plenary",
-      title: "Welcome & Opening Remarks",
-      description: "The conference co-chairs open the day and frame the mission: a summit on the future of the civic state.",
-      location: "Main Stage",
-    },
-    {
-      time: "9:30 AM",
-      type: "Keynote",
-      title: "Opening Keynote",
-      description: "A headline address on the future of government technology. Speaker to be announced.",
-      location: "Main Stage",
-    },
-    {
-      time: "10:30 AM",
-      type: "Networking",
-      title: "Morning Break",
-      description: "Coffee and connections with fellow delegates, sponsors, and partners.",
-      location: "Networking Hall",
-    },
-    {
-      time: "11:00 AM",
-      type: "Panels",
-      title: "Morning Breakout Sessions",
-      description: "Parallel panels and talks across the eight conference tracks — from AI for public good and digital trust to mobility, robotics, and climate resilience. Sessions to be announced.",
-      location: "Breakout Rooms",
-    },
-    {
-      time: "12:30 PM",
-      type: "Lunch",
-      title: "Delegate Lunch & Roundtables",
-      description: "Lunch with optional themed roundtable discussions hosted by community leaders.",
-      location: "Dining Hall",
-    },
-    {
-      time: "1:45 PM",
-      type: "Workshops",
-      title: "Afternoon Workshops & Demos",
-      description: "Hands-on workshops and live technology demonstrations from public-sector innovators. Line-up to be announced.",
-      location: "Workshop Rooms",
-    },
-    {
-      time: "3:15 PM",
-      type: "Networking",
-      title: "Afternoon Break",
-      description: "A final chance to connect before the closing sessions.",
-      location: "Networking Hall",
-    },
-    {
-      time: "3:45 PM",
-      type: "Plenary",
-      title: "Closing Panel & Keynote",
-      description: "A closing conversation on what it takes to move from pilots to citywide impact. Speakers to be announced.",
-      location: "Main Stage",
-    },
-    {
-      time: "5:00 PM",
-      type: "Closing",
-      title: "Closing Remarks & The Road Ahead",
-      description: "Key takeaways and commitments for the year ahead.",
-      location: "Main Stage",
-    },
-    {
-      time: "5:30 PM",
-      type: "Reception",
-      title: "Evening Networking Reception",
-      description: "Wind down the day with drinks and conversation alongside speakers, sponsors, and delegates.",
-      location: "Reception Area",
-    },
-  ];
-
   return (
     <div className="pt-24 pb-20">
       <div className="container mx-auto px-4 md:px-8 max-w-5xl">
@@ -161,31 +72,6 @@ export default function Program() {
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
-
-        <h2 className="text-3xl md:text-4xl font-black font-serif text-sidebar mb-8">Shape of the Day</h2>
-        <div className="space-y-4">
-          {sessions.map((session, idx) => (
-            <Card key={idx} className="border border-border/50 hover:border-primary/50 transition-colors">
-              <CardContent className="p-0 flex flex-col md:flex-row">
-                <div className="md:w-44 bg-slate-50 p-6 flex items-center md:justify-center border-b md:border-b-0 md:border-r border-border/50 font-bold text-lg text-sidebar shrink-0">
-                  <Clock className="mr-2 text-primary" size={20} />
-                  {session.time}
-                </div>
-                <div className="p-6 flex-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    {session.type}
-                  </span>
-                  <h3 className="text-2xl font-bold font-serif text-sidebar mt-3 mb-2">{session.title}</h3>
-                  <p className="text-muted-foreground mb-4">{session.description}</p>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <MapPin size={16} />
-                    {session.location}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
         </div>
 
         <div className="mt-16 bg-slate-50 border border-border rounded-3xl p-8 md:p-10 text-center">
