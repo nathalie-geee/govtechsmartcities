@@ -203,39 +203,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Speakers Section */}
-      <section id="pre-register" className="py-24 bg-white scroll-mt-24">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex flex-col items-center gap-5 bg-white border border-border rounded-3xl px-8 md:px-12 py-10 shadow-sm"
-            >
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                <Mic className="text-primary" size={32} />
-              </div>
-              <p className="text-2xl font-bold text-sidebar">Speaker lineup coming soon</p>
-              <p className="text-muted-foreground">
-                We're confirming an exceptional roster of speakers. Be the first to know the moment they're announced.
-              </p>
-              <div className="w-full max-w-md pt-2">
-                <NewsletterSignup source="home-speakers" />
-              </div>
-              <p className="text-sm text-muted-foreground pt-1">
-                Want to be on stage?{" "}
-                <Link href="/call-for-speakers" className="text-primary font-medium hover:underline">
-                  Apply to speak
-                </Link>
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* Themes Section */}
       <section className="py-24 bg-sidebar text-sidebar-foreground">
         <div className="container mx-auto px-4 md:px-8">
@@ -269,6 +236,39 @@ export default function Home() {
                 Explore All Tracks & Subtracks
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Speakers Section */}
+      <section id="pre-register" className="py-24 bg-white scroll-mt-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="flex flex-col items-center gap-5 bg-white border border-border rounded-3xl px-8 md:px-12 py-10 shadow-sm"
+            >
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <Mic className="text-primary" size={32} />
+              </div>
+              <p className="text-2xl font-bold text-sidebar">Speaker lineup coming soon</p>
+              <p className="text-muted-foreground">
+                We're confirming an exceptional roster of speakers. Be the first to know the moment they're announced.
+              </p>
+              <div className="w-full max-w-md pt-2">
+                <NewsletterSignup source="home-speakers" />
+              </div>
+              <p className="text-sm text-muted-foreground pt-1">
+                Want to be on stage?{" "}
+                <Link href="/call-for-speakers" className="text-primary font-medium hover:underline">
+                  Apply to speak
+                </Link>
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
