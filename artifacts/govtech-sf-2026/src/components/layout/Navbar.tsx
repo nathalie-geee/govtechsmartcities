@@ -18,14 +18,13 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/programme", label: "Program" },
     { href: "/keynotes", label: "Speakers" },
-    { href: "/ecosystem", label: "Ecosystem" },
+    { href: "/sponsorship", label: "Ecosystem" },
   ];
 
   const mobileExtraLinks = [
     { href: "/about", label: "About" },
     { href: "/tickets", label: "Tickets" },
     { href: "/call-for-speakers", label: "Call for Speakers" },
-    { href: "/sponsorship", label: "Sponsorship" },
     { href: "/volunteer", label: "Volunteer" },
     { href: "/accommodation", label: "Accommodation" },
     { href: "/location", label: "Location" },
@@ -52,11 +51,11 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <Link href="/register" data-testid="link-nav-register">
+          <a href="/#pre-register" data-testid="link-nav-register">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm rounded-full">
-              Register
+              Pre-Registration
             </Button>
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -82,11 +81,11 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="flex flex-col gap-4 mt-4">
-              <Link href="/register" onClick={() => setIsOpen(false)}>
+              <a href="/#pre-register" onClick={() => setIsOpen(false)}>
                 <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 rounded-xl">
-                  Register
+                  Pre-Registration
                 </Button>
-              </Link>
+              </a>
             </div>
 
             <div className="mt-auto pb-12 flex flex-col gap-4 text-muted-foreground font-medium">

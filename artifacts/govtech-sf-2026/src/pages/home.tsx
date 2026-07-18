@@ -113,11 +113,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
                 <div className="flex flex-wrap gap-4">
-                  <Link href="/register">
+                  <a href="/#pre-register">
                     <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
                       Pre-Registration <ArrowRight className="ml-2" />
                     </Button>
-                  </Link>
+                  </a>
                   <Link href="/programme">
                     <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
                       View Programme
@@ -161,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* Speakers Section */}
-      <section className="py-24 bg-slate-50">
+      <section id="pre-register" className="py-24 bg-slate-50 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
@@ -243,11 +243,11 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link href="/register">
+              <a href="/#pre-register">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
                   <Ticket className="mr-2" size={20} /> Pre-Registration
                 </Button>
-              </Link>
+              </a>
               <Link href="/sponsorship">
                 <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/30 font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
                   Become a Sponsor

@@ -8,10 +8,8 @@ import Home from "@/pages/home";
 import About from "@/pages/about";
 import Keynotes from "@/pages/keynotes";
 import Programme from "@/pages/programme";
-import Ecosystem from "@/pages/ecosystem";
 import ConferenceElements from "@/pages/conference-elements";
 import Tickets from "@/pages/tickets";
-import Register from "@/pages/register";
 import Sponsorship from "@/pages/sponsorship";
 import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
@@ -40,10 +38,8 @@ function Router() {
             <Route path="/about" component={About} />
             <Route path="/keynotes" component={Keynotes} />
             <Route path="/programme" component={Programme} />
-            <Route path="/ecosystem" component={Ecosystem} />
             <Route path="/conference-elements" component={ConferenceElements} />
             <Route path="/tickets" component={Tickets} />
-            <Route path="/register" component={Register} />
             <Route path="/sponsorship" component={Sponsorship} />
             <Route path="/volunteer" component={Volunteer} />
             <Route path="/accommodation" component={Accommodation} />

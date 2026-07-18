@@ -103,11 +103,11 @@ export default function Programme() {
               One focused day of learning, collaboration, and action — October 6, 2026, San Francisco.
             </p>
           </div>
-          <Link href="/register">
+          <a href="/#pre-register">
             <Button className="rounded-full bg-primary hover:bg-primary/90 text-white font-bold h-12 px-8">
               Pre-Registration
             </Button>
-          </Link>
+          </a>
         </div>
 
         <div className="flex items-start gap-3 bg-secondary/10 border border-secondary/20 rounded-2xl p-5 mb-10 text-sm text-muted-foreground">
