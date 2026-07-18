@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } from "lucide-react";
 import { Link } from "wouter";
+import { TRACKS } from "@/data/tracks";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
@@ -142,7 +143,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { icon: Calendar, stat: "1 Day", label: "Focused, High-Impact Format" },
-              { icon: Globe, stat: "6 Themes", label: "From AI to Civic Innovation" },
+              { icon: Globe, stat: "8 Tracks", label: "From AI for Public Good to Climate Resilience" },
               { icon: Users, stat: "4 Sectors", label: "Government, Industry, Academia, Civil Society" },
               { icon: Building2, stat: "1 City", label: "San Francisco — a Global Innovation Hub" }
             ].map((item, i) => (
@@ -239,34 +240,35 @@ export default function Home() {
       <section className="py-24 bg-sidebar text-sidebar-foreground">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Themes</h2>
-            <p className="text-lg text-sidebar-foreground/80">Exploring the intersection of technology, policy, and public impact across six critical domains.</p>
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Tracks</h2>
+            <p className="text-lg text-sidebar-foreground/80">Four days' worth of conversation, in one day, across eight tracks.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              "Artificial Intelligence in Gov",
-              "Smart Cities & Infrastructure",
-              "FinTech for Financial Inclusion",
-              "Digital Public Infrastructure",
-              "Civic Innovation",
-              "Public-Private Partnerships"
-            ].map((theme, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TRACKS.map((track, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors cursor-pointer group"
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors group"
               >
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors text-primary group-hover:text-white">
-                  <ArrowRight size={24} className="-rotate-45 group-hover:rotate-0 transition-transform" />
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mb-5 text-primary font-black group-hover:bg-primary group-hover:text-white transition-colors">
+                  {i + 1}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">{theme}</h3>
-                <p className="text-sidebar-foreground/70 text-sm">Discover policies, frameworks, and real-world implementations scaling globally.</p>
+                <h3 className="text-xl font-bold text-white mb-3">{track.name}</h3>
+                <p className="text-sidebar-foreground/70 text-sm">{track.tagline}</p>
               </motion.div>
             ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link href="/program">
+              <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold rounded-full px-8">
+                Explore All Tracks & Subtracks
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

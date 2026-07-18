@@ -1,8 +1,15 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Clock, MapPin, Info } from "lucide-react";
 import { Link } from "wouter";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { TRACKS } from "@/data/tracks";
 
 interface Session {
   time: string;
@@ -46,7 +53,7 @@ export default function Program() {
       time: "11:00 AM",
       type: "Panels",
       title: "Morning Breakout Sessions",
-      description: "Parallel panels and talks across the conference themes — AI in government, smart infrastructure, digital public infrastructure, and civic innovation. Sessions to be announced.",
+      description: "Parallel panels and talks across the eight conference tracks — from AI for public good and digital trust to mobility, robotics, and climate resilience. Sessions to be announced.",
       location: "Breakout Rooms",
     },
     {
@@ -118,6 +125,45 @@ export default function Program() {
           </p>
         </div>
 
+        <div className="mb-16">
+          <h2 className="text-3xl md:text-4xl font-black font-serif text-sidebar mb-2">Conference Tracks</h2>
+          <p className="text-xl text-muted-foreground mb-8">
+            Four days' worth of conversation, in one day, across eight tracks.
+          </p>
+          <Accordion type="multiple" className="space-y-3">
+            {TRACKS.map((track, i) => (
+              <AccordionItem
+                key={i}
+                value={`track-${i}`}
+                className="border border-border/60 rounded-2xl px-6 bg-white data-[state=open]:border-primary/50 transition-colors"
+              >
+                <AccordionTrigger className="hover:no-underline py-5 text-left">
+                  <div className="flex items-start gap-4 pr-4">
+                    <span className="text-sm font-black text-primary bg-primary/10 rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg md:text-xl font-bold text-sidebar leading-snug">{track.name}</h3>
+                      <p className="text-sm text-muted-foreground font-normal mt-1">{track.tagline}</p>
+                    </div>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pb-5 pl-12">
+                  <ul className="space-y-2">
+                    {track.subtracks.map((sub, j) => (
+                      <li key={j} className="flex items-center gap-2 text-muted-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                        {sub}
+                      </li>
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        <h2 className="text-3xl md:text-4xl font-black font-serif text-sidebar mb-8">Shape of the Day</h2>
         <div className="space-y-4">
           {sessions.map((session, idx) => (
             <Card key={idx} className="border border-border/50 hover:border-primary/50 transition-colors">

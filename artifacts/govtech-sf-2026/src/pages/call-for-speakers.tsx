@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mic, CheckCircle2, Lightbulb, Users, Globe } from "lucide-react";
+import { TRACKS } from "@/data/tracks";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -16,17 +17,7 @@ const SESSION_FORMATS = [
   "Other",
 ];
 
-const TOPIC_TRACKS = [
-  "AI in Government",
-  "Smart Cities & Infrastructure",
-  "Digital Public Services",
-  "GovTech & FinTech",
-  "Data, Privacy & Security",
-  "Responsible & Ethical AI",
-  "Sustainability & Climate Tech",
-  "Civic Innovation & Participation",
-  "Other",
-];
+const TOPIC_TRACKS = [...TRACKS.map((t) => t.name), "Other"];
 
 const initial = {
   fullName: "",
