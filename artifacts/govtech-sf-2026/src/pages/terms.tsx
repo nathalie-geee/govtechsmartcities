@@ -30,9 +30,9 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold font-serif text-sidebar mb-3">Programme Changes</h2>
+            <h2 className="text-2xl font-bold font-serif text-sidebar mb-3">Program Changes</h2>
             <p>
-              The conference programme, speakers, and format are subject to change. We will make
+              The conference program, speakers, and format are subject to change. We will make
               reasonable efforts to deliver the advertised experience but are not liable for changes
               due to circumstances beyond our control.
             </p>

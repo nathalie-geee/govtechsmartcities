@@ -69,7 +69,7 @@ export default function Home() {
                 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6"
                 style={{ color: "#C8FF5A" }}
               >
-                Rapidly deploying civic innovation in an AI-powered world
+                A summit on the future of the civic state
               </motion.p>
 
               <motion.p
@@ -118,9 +118,14 @@ export default function Home() {
                       Pre-Registration <ArrowRight className="ml-2" />
                     </Button>
                   </a>
-                  <Link href="/programme">
+                  <Link href="/sponsorship">
                     <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
-                      View Programme
+                      Partner with the Summit
+                    </Button>
+                  </Link>
+                  <Link href="/program">
+                    <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
+                      View Program
                     </Button>
                   </Link>
                 </div>
@@ -160,8 +165,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why This Summit Section */}
+      <section className="py-24 bg-slate-50">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-8 text-center">Why This Summit</h2>
+            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                People have been building cities for close to ten thousand years. Aristotle once
+                reasoned humans &ldquo;remain together for the sake of the good life.&rdquo; This paradigm
+                remains true especially now, as the tools for enhancing living conditions develop
+                faster than most institutions can absorb.
+              </p>
+              <p>
+                GovTech Smart Cities Conference is where that argument gets deconstructed:
+                government, industry, and the people — in the same room, on equal footing —
+                ideating, debating, and creating innovative solutions for systems that need to
+                modernize. The discussions we are curating here — about artificial intelligence,
+                data, mobility, and public money — are shaping the trajectory of the future. That
+                is why we invite you to join us.
+              </p>
+              <p>
+                Aligned with SDG 17 — the UN goal prioritizing the need for government, industry,
+                and civil society to share technology and solve public problems anchored in shared
+                human goals — we measure the summit by what comes out of it afterward. We seek to
+                explore how emerging technologies advance the public good.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Speakers Section */}
-      <section id="pre-register" className="py-24 bg-slate-50 scroll-mt-24">
+      <section id="pre-register" className="py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
@@ -237,7 +279,7 @@ export default function Home() {
           <div className="bg-sidebar rounded-3xl p-8 md:p-16 text-center shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-primary" />
 
-            <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of the Future.</h2>
+            <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of Shaping the Future.</h2>
             <p className="text-xl text-sidebar-foreground/80 mb-10 max-w-2xl mx-auto">
               Join public-sector, industry, academic, and civil-society leaders in San Francisco to build technology that serves the public good.
             </p>

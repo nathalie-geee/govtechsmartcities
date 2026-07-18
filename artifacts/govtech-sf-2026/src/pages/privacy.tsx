@@ -29,7 +29,7 @@ export default function Privacy() {
             <h2 className="text-2xl font-bold font-serif text-sidebar mb-3">How We Use Your Information</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>To process registrations, applications, and submissions.</li>
-              <li>To communicate with you about the conference, including programme updates.</li>
+              <li>To communicate with you about the conference, including program updates.</li>
               <li>To provide requested support such as visa invitation letters.</li>
               <li>To improve our website, content, and attendee experience.</li>
             </ul>

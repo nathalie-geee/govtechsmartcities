@@ -41,7 +41,7 @@ export default function NewsletterSignup({ source = "site", variant = "light", c
     return (
       <div className={`flex items-center gap-3 ${isDark ? "text-white" : "text-foreground"} ${className}`}>
         <CheckCircle2 className="text-primary shrink-0" size={24} />
-        <p className="font-medium">You're on the list — we'll email you the moment speakers and the full programme are announced.</p>
+        <p className="font-medium">You're on the list — we'll email you the moment speakers and the full program are announced.</p>
       </div>
     );
   }

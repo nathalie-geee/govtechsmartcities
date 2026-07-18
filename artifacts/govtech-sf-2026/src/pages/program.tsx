@@ -12,7 +12,7 @@ interface Session {
   location: string;
 }
 
-export default function Programme() {
+export default function Program() {
   const sessions: Session[] = [
     {
       time: "8:00 AM",
@@ -25,7 +25,7 @@ export default function Programme() {
       time: "9:00 AM",
       type: "Opening Plenary",
       title: "Welcome & Opening Remarks",
-      description: "The conference co-chairs open the day and frame the mission: rapidly deploying civic innovation in an AI-powered world.",
+      description: "The conference co-chairs open the day and frame the mission: a summit on the future of the civic state.",
       location: "Main Stage",
     },
     {
@@ -98,7 +98,7 @@ export default function Programme() {
       <div className="container mx-auto px-4 md:px-8 max-w-5xl">
         <div className="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
           <div>
-            <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Event Programme</h1>
+            <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Event Program</h1>
             <p className="text-xl text-muted-foreground">
               One focused day of learning, collaboration, and action — October 6, 2026, San Francisco.
             </p>
@@ -114,7 +114,7 @@ export default function Programme() {
           <Info className="text-secondary shrink-0 mt-0.5" size={18} />
           <p>
             This is the provisional shape of the day. Session titles, speakers, and venues will be
-            announced as they are confirmed — and the programme may evolve as we finalize the line-up.
+            announced as they are confirmed — and the program may evolve as we finalize the line-up.
           </p>
         </div>
 
@@ -148,10 +148,10 @@ export default function Programme() {
             We'll email you the moment sessions and speakers are confirmed.
           </p>
           <div className="max-w-md mx-auto">
-            <NewsletterSignup source="programme" />
+            <NewsletterSignup source="program" />
           </div>
           <p className="text-sm text-muted-foreground mt-6">
-            Want to shape the programme?{" "}
+            Want to shape the program?{" "}
             <Link href="/call-for-speakers" className="text-primary font-medium hover:underline">
               Submit a speaker proposal
             </Link>

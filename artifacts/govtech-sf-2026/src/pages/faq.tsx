@@ -29,19 +29,19 @@ const FAQ_GROUPS: { category: string; items: { q: string; a: string }[] }[] = [
     ],
   },
   {
-    category: "Programme & Speakers",
+    category: "Program & Speakers",
     items: [
       {
-        q: "When will the speaker line-up and full programme be announced?",
+        q: "When will the speaker line-up and full program be announced?",
         a: "We are actively confirming speakers and finalizing the agenda. The best way to be notified the moment they're published is to join our updates list — you'll find the sign-up on our home page.",
       },
       {
         q: "Can I apply to speak at the conference?",
-        a: "Absolutely. We welcome proposals from practitioners, researchers, and public-sector leaders through our Call for Speakers. Submit your session idea and we'll review it against the programme.",
+        a: "Absolutely. We welcome proposals from practitioners, researchers, and public-sector leaders through our Call for Speakers. Submit your session idea and we'll review it against the program.",
       },
       {
         q: "What session formats are on offer?",
-        a: "The programme spans plenaries, keynotes, debates, a global hackathon, pitch events, roundtables, workshops, and more. See the Conference Elements page for the full range of formats.",
+        a: "The program spans plenaries, keynotes, debates, a global hackathon, pitch events, roundtables, workshops, and more. See the Conference Elements page for the full range of formats.",
       },
     ],
   },

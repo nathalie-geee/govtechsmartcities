@@ -83,7 +83,7 @@ export default function CallForSpeakers() {
           </div>
           <h1 className="text-4xl font-black font-serif text-sidebar mb-4">Proposal received</h1>
           <p className="text-lg text-muted-foreground mb-8">
-            Thank you for your interest in speaking at GovTech Smart Cities 2026. Our programme team
+            Thank you for your interest in speaking at GovTech Smart Cities 2026. Our program team
             reviews every submission and will be in touch about next steps. Keep an eye on your inbox.
           </p>
           <Button
@@ -114,7 +114,7 @@ export default function CallForSpeakers() {
           </div>
           <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Share your ideas on stage</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            We're building a programme that reflects the sharpest thinking in government technology
+            We're building a program that reflects the sharpest thinking in government technology
             and civic innovation. If you have a story, a breakthrough, or a bold idea worth sharing,
             we want to hear from you.
           </p>
