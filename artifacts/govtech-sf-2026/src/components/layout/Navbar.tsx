@@ -15,15 +15,15 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "/about", label: "About" },
-    { href: "/programme", label: "Programme" },
+    { href: "/", label: "Home" },
+    { href: "/programme", label: "Program" },
     { href: "/keynotes", label: "Speakers" },
-    { href: "/conference-elements", label: "Elements" },
-    { href: "/tickets", label: "Tickets" },
-    { href: "/sponsorship", label: "Sponsorship" },
+    { href: "/ecosystem", label: "Ecosystem" },
   ];
 
   const mobileExtraLinks = [
+    { href: "/about", label: "About" },
+    { href: "/tickets", label: "Tickets" },
     { href: "/call-for-speakers", label: "Call for Speakers" },
     { href: "/sponsorship", label: "Sponsorship" },
     { href: "/volunteer", label: "Volunteer" },
