@@ -1,4 +1,4 @@
-import { pgTable, serial, text, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, boolean, timestamp, jsonb, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -58,6 +58,13 @@ export const sponsorshipsTable = pgTable("sponsorship_applications", {
   // Admin
   status: text("status").notNull().default("pending"),
   notes: text("notes"),
+  // Payment (Stripe)
+  paymentStatus: text("payment_status").notNull().default("unpaid"),
+  stripePaymentLinkId: text("stripe_payment_link_id"),
+  stripePaymentLinkUrl: text("stripe_payment_link_url"),
+  invoiceAmountCents: integer("invoice_amount_cents"),
+  amountPaidCents: integer("amount_paid_cents"),
+  paidAt: timestamp("paid_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -66,6 +73,12 @@ export const insertSponsorshipSchema = createInsertSchema(sponsorshipsTable).omi
   createdAt: true,
   status: true,
   notes: true,
+  paymentStatus: true,
+  stripePaymentLinkId: true,
+  stripePaymentLinkUrl: true,
+  invoiceAmountCents: true,
+  amountPaidCents: true,
+  paidAt: true,
 });
 
 export type InsertSponsorship = z.infer<typeof insertSponsorshipSchema>;
