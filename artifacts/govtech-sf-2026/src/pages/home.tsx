@@ -78,7 +78,7 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-lg text-white/75 mb-10 leading-relaxed"
               >
-                Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
+                Convening leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good — for one focused day in San Francisco.
               </motion.p>
 
               <motion.div
@@ -112,11 +112,18 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                <Link href="/register">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                    Pre-Registration <ArrowRight className="ml-2" />
-                  </Button>
-                </Link>
+                <div className="flex flex-wrap gap-4">
+                  <Link href="/register">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
+                      Pre-Registration <ArrowRight className="ml-2" />
+                    </Button>
+                  </Link>
+                  <Link href="/programme">
+                    <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
+                      View Programme
+                    </Button>
+                  </Link>
+                </div>
               </motion.div>
             </div>
 
@@ -129,10 +136,10 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Users, stat: "5,000+", label: "Global Attendees" },
-              { icon: Mic, stat: "150+", label: "Expert Speakers" },
-              { icon: Globe, stat: "80+", label: "Countries Represented" },
-              { icon: Building2, stat: "Select", label: "Industry-Defining Vendors" }
+              { icon: Calendar, stat: "1 Day", label: "Focused, High-Impact Format" },
+              { icon: Globe, stat: "6 Themes", label: "From AI to Civic Innovation" },
+              { icon: Users, stat: "4 Sectors", label: "Government, Industry, Academia, Civil Society" },
+              { icon: Building2, stat: "1 City", label: "San Francisco — a Global Innovation Hub" }
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -232,7 +239,7 @@ export default function Home() {
 
             <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of the Future.</h2>
             <p className="text-xl text-sidebar-foreground/80 mb-10 max-w-2xl mx-auto">
-              Join thousands of global leaders in San Francisco to build technology that heals the world.
+              Join public-sector, industry, academic, and civil-society leaders in San Francisco to build technology that serves the public good.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">

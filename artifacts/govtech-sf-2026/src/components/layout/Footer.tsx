@@ -12,7 +12,7 @@ export default function Footer() {
               <img src={logoPath} alt="GovTech Smart Cities" className="h-12 object-contain" />
             </div>
             <p className="text-sidebar-foreground/80 leading-relaxed max-w-sm">
-              Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
+              Convening leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
             </p>
             <div className="flex gap-4">
               <a href="#" className="p-2 bg-sidebar-accent rounded-full hover:bg-primary hover:text-white transition-colors"><Twitter size={20} /></a>
@@ -26,6 +26,7 @@ export default function Footer() {
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sidebar-foreground/80 hover:text-primary transition-colors">About the Event</Link></li>
+              <li><Link href="/programme" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Programme</Link></li>
               <li><Link href="/keynotes" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Speakers</Link></li>
               <li><Link href="/conference-elements" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Conference Elements</Link></li>
               <li><Link href="/tickets" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Tickets & Registration</Link></li>

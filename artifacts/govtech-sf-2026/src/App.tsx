@@ -7,6 +7,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import Keynotes from "@/pages/keynotes";
+import Programme from "@/pages/programme";
 import ConferenceElements from "@/pages/conference-elements";
 import Tickets from "@/pages/tickets";
 import Register from "@/pages/register";
@@ -37,6 +38,7 @@ function Router() {
             <Route path="/" component={Home} />
             <Route path="/about" component={About} />
             <Route path="/keynotes" component={Keynotes} />
+            <Route path="/programme" component={Programme} />
             <Route path="/conference-elements" component={ConferenceElements} />
             <Route path="/tickets" component={Tickets} />
             <Route path="/register" component={Register} />

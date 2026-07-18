@@ -16,6 +16,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/about", label: "About" },
+    { href: "/programme", label: "Programme" },
     { href: "/keynotes", label: "Speakers" },
     { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
