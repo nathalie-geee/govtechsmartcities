@@ -1,0 +1,65 @@
+I need architecture guidance before building analytics for my website.
+
+Context:
+I am building the GovTech Smart Cities website in Replit. I plan to use Google Analytics 4 (GA4), UTM tracking, JavaScript event tracking, and redirect links for marketing attribution.
+
+I need your recommendation on the best architecture—not just code.
+
+Please evaluate these two approaches:
+
+Option 1:
+Build an internal Admin Analytics Dashboard directly into the existing Replit web application (protected behind authentication) that pulls data from the Google Analytics Data API and displays metrics for organizers.
+
+Option 2:
+Create a completely separate analytics application/dashboard that connects to the website and GA4 independently.
+
+Please compare both options in terms of:
+- Scalability
+- Security
+- Performance
+- Maintenance
+- Cost
+- Ease of development
+- Future integrations (CRM, ticketing, sponsors, email marketing, Stripe, HubSpot, etc.)
+- Ability to add our own business metrics alongside GA4
+- Multi-user/admin permissions
+- Long-term architecture
+
+Please also answer:
+
+1. If I build the dashboard inside the existing Replit project, should it be:
+   - a protected route like /admin
+   - a completely separate backend service
+   - or another architecture?
+
+2. Can the same backend securely call the Google Analytics Data API without exposing credentials?
+
+3. Should Google Analytics be treated only as one data source, with our own database becoming the "source of truth" for registrations, sponsorships, speaker applications, and contact forms?
+
+4. What information should remain in GA4 versus what should be stored in our own database?
+
+5. What architecture would you recommend if this website will eventually grow into a platform with:
+   - conference management
+   - sponsor management
+   - speaker management
+   - attendee registration
+   - CRM
+   - marketing analytics
+   - document downloads
+   - AI-powered reporting
+   - multiple administrators
+   - future mobile app support
+
+Finally, recommend the architecture you would build if you were designing this project as a production-grade SaaS platform from day one.
+
+Please include a high-level system architecture diagram showing:
+- Frontend
+- Backend
+- Database
+- Google Analytics
+- Google Analytics Data API
+- Authentication
+- Admin Dashboard
+- Third-party integrations
+
+I care more about long-term maintainability and scalability than taking shortcuts for the MVP.
