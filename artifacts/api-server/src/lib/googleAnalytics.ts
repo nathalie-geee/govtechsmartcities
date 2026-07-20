@@ -8,6 +8,32 @@ import { BetaAnalyticsDataClient } from "@google-analytics/data";
 
 let cachedClient: BetaAnalyticsDataClient | null = null;
 
+// Users sometimes paste the key file with extra surrounding text (e.g. the
+// gtag <script> snippet before it). Be forgiving: if the raw value isn't
+// valid JSON, extract the service-account object embedded within it.
+function parseServiceAccountJson(raw: string): { client_email: string; private_key: string } {
+  const candidates: string[] = [raw.trim()];
+  const marker = raw.indexOf("service_account");
+  if (marker >= 0) {
+    const start = raw.lastIndexOf("{", marker);
+    const end = raw.lastIndexOf("}");
+    if (start >= 0 && end > start) candidates.push(raw.slice(start, end + 1));
+  }
+  for (const candidate of candidates) {
+    try {
+      const parsed = JSON.parse(candidate) as { client_email?: string; private_key?: string };
+      if (parsed.client_email && parsed.private_key) {
+        return { client_email: parsed.client_email, private_key: parsed.private_key };
+      }
+    } catch {
+      // try next candidate
+    }
+  }
+  throw new Error(
+    "GA_SERVICE_ACCOUNT_JSON does not contain a valid service account key (expected JSON with client_email and private_key)",
+  );
+}
+
 export function isAnalyticsConfigured(): boolean {
   return Boolean(process.env["GA_SERVICE_ACCOUNT_JSON"] && process.env["GA4_PROPERTY_ID"]);
 }
@@ -21,12 +47,7 @@ export function getAnalyticsClient(): BetaAnalyticsDataClient {
   if (cachedClient) return cachedClient;
   const raw = process.env["GA_SERVICE_ACCOUNT_JSON"];
   if (!raw) throw new Error("GA_SERVICE_ACCOUNT_JSON is not configured");
-  let credentials: { client_email: string; private_key: string };
-  try {
-    credentials = JSON.parse(raw);
-  } catch {
-    throw new Error("GA_SERVICE_ACCOUNT_JSON is not valid JSON");
-  }
+  const credentials = parseServiceAccountJson(raw);
   cachedClient = new BetaAnalyticsDataClient({
     credentials: {
       client_email: credentials.client_email,
