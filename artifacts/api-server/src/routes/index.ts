@@ -7,6 +7,7 @@ import storageRouter from "./storage";
 import newsletterRouter from "./newsletter";
 import speakersRouter from "./speakers";
 import stripeRouter from "./stripe";
+import analyticsRouter from "./analytics";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(storageRouter);
 router.use(newsletterRouter);
 router.use(speakersRouter);
 router.use(stripeRouter);
+router.use(analyticsRouter);
 
 export default router;

@@ -9,6 +9,7 @@ import AdminSpeakerProposals from "./speaker-proposals";
 import AdminSubscribers from "./subscribers";
 import AdminLogistics from "./logistics";
 import AdminUtmBuilder from "./utm-builder";
+import AdminAnalytics from "./analytics";
 
 export default function AdminPortal() {
   const { isAdmin, check } = useAdminAuth();
@@ -48,6 +49,7 @@ export default function AdminPortal() {
         <Route path="/admin/subscribers" component={AdminSubscribers} />
         <Route path="/admin/logistics" component={AdminLogistics} />
         <Route path="/admin/utm-builder" component={AdminUtmBuilder} />
+        <Route path="/admin/analytics" component={AdminAnalytics} />
       </Switch>
     </AdminLayout>
   );
