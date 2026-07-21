@@ -12,6 +12,7 @@ import Keynotes from "@/pages/keynotes";
 import Program from "@/pages/program";
 import ConferenceElements from "@/pages/conference-elements";
 import Tickets from "@/pages/tickets";
+import Register from "@/pages/register";
 import Sponsorship from "@/pages/sponsorship";
 import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
@@ -31,8 +32,13 @@ function AnalyticsTracker() {
     initGA();
     // Track "Pre-Registration" clicks anywhere on the site via one delegated listener.
     const onClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement | null)?.closest?.("a[href*='#pre-register']");
-      if (anchor) trackEvent("registration_click", { location: window.location.pathname });
+      const anchor = (e.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      const url = new URL(anchor.href, window.location.href);
+      const isRegisterLink =
+        url.origin === window.location.origin &&
+        (url.hash === "#pre-register" || /\/register\/?$/.test(url.pathname));
+      if (isRegisterLink) trackEvent("registration_click", { location: window.location.pathname });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -112,6 +118,7 @@ function Router() {
             <Route path="/program" component={Program} />
             <Route path="/conference-elements" component={ConferenceElements} />
             <Route path="/tickets" component={Tickets} />
+            <Route path="/register" component={Register} />
             <Route path="/sponsorship" component={Sponsorship} />
             <Route path="/volunteer" component={Volunteer} />
             <Route path="/accommodation" component={Accommodation} />
