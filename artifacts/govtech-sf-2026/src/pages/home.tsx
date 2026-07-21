@@ -3,8 +3,7 @@ import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } from "lucide-react";
 import { Link } from "wouter";
 
-import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
-import logoNoBgPath from "@assets/GovTechSmartCities_LOGO_NOBG.png";
+import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
 
 export default function Home() {
   return (
@@ -63,11 +62,11 @@ export default function Home() {
               className="flex-shrink-0 flex items-center justify-center"
             >
               <img
-                src={logoNoBgPath}
+                src={heroLogoPath}
                 alt="GovTech Smart Cities"
-                className="w-56 h-56 md:w-72 md:h-72 lg:w-[400px] lg:h-[400px] object-contain"
+                className="w-72 md:w-96 lg:w-[480px] h-auto object-contain"
                 style={{
-                  filter: "brightness(0) invert(1) drop-shadow(0 0 40px rgba(63,174,73,0.4))",
+                  filter: "drop-shadow(0 0 40px rgba(63,174,73,0.4))",
                 }}
               />
             </motion.div>
