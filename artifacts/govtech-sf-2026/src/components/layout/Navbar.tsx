@@ -18,7 +18,6 @@ export default function Navbar() {
     { href: "/programme", label: "Program" },
     { href: "/speakers", label: "Speakers" },
     { href: "/join-ecosystem", label: "Join the Ecosystem" },
-    { href: "/tickets", label: "Tickets" },
     { href: "/sponsorship", label: "Sponsorship" },
   ];
 

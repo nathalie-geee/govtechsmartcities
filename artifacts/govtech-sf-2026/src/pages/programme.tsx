@@ -3,7 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { tracks, TRACKS_TAGLINE } from "@/data/tracks";
-import { Users, Mic, Laptop, LayoutGrid, Coffee, BookOpen, Map, MessagesSquare, Code2, Presentation, Sunrise, Network, GraduationCap, Landmark } from "lucide-react";
+import { Users, Mic, Laptop, LayoutGrid, Coffee, BookOpen, Map, MessagesSquare, Code2, Presentation, Sunrise, Network, GraduationCap, Landmark, Bot, ShieldCheck, Scale, TrainFront, Cpu, Wallet, HeartPulse, Globe2 } from "lucide-react";
+
+const trackIcons = [Bot, ShieldCheck, Scale, TrainFront, Cpu, Wallet, HeartPulse, Globe2];
+const trackAccents = [
+  "from-primary/15 to-primary/5 text-primary",
+  "from-secondary/15 to-secondary/5 text-secondary",
+];
 
 const elements = [
   {
@@ -81,49 +87,72 @@ const elements = [
 export default function Programme() {
   return (
     <div className="pt-24 pb-20">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-          <div>
-            <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Event Program</h1>
-            <p className="text-xl text-muted-foreground">{TRACKS_TAGLINE}</p>
+      <div className="relative overflow-hidden bg-sidebar mb-16">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_30%,#3FAE49_0%,transparent_45%),radial-gradient(circle_at_80%_70%,#2563eb_0%,transparent_45%)]" />
+        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
+        <div className="container mx-auto px-4 md:px-8 max-w-5xl relative py-16 md:py-20">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+              <h1 className="text-5xl font-black font-serif text-white mb-4">Event Program</h1>
+              <p className="text-xl text-white/80">{TRACKS_TAGLINE}</p>
+            </div>
+            <Link href="/register">
+              <Button className="rounded-full bg-primary hover:bg-primary/90 text-white font-bold h-12 px-8">
+                Apply to join the speaker program
+              </Button>
+            </Link>
           </div>
-          <Link href="/register">
-            <Button className="rounded-full bg-primary hover:bg-primary/90 text-white font-bold h-12 px-8">
-              Apply to join the speaker program
-            </Button>
-          </Link>
-        </div>
-
-        <div className="space-y-4">
-          {tracks.map((track, idx) => (
-            <motion.div
-              key={track.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.03 }}
-              className="bg-white border border-border/60 hover:border-primary/50 transition-colors rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8"
-              data-testid={`card-track-${idx + 1}`}
-            >
-              <div className="shrink-0">
-                <span className="inline-flex w-12 h-12 items-center justify-center rounded-full bg-primary/10 text-primary font-black text-lg">
-                  {idx + 1}
+          <div className="mt-10 flex flex-wrap gap-3">
+            {tracks.map((track, idx) => {
+              const Icon = trackIcons[idx];
+              return (
+                <span key={track.name} className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 text-white/90 text-xs font-semibold px-3.5 py-1.5">
+                  <Icon size={14} className="text-[#C8FF5A]" />
+                  {track.name.split(",")[0]}
                 </span>
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-bold font-serif text-sidebar mb-2">{track.name}</h3>
-                <p className="text-muted-foreground mb-4">{track.framing}</p>
-                <ul className="space-y-2">
-                  {track.subtracks.map((sub) => (
-                    <li key={sub} className="flex items-start gap-3 text-sm font-medium text-sidebar">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                      {sub}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
+        <div className="space-y-4">
+          {tracks.map((track, idx) => {
+            const Icon = trackIcons[idx];
+            const accent = trackAccents[idx % 2];
+            return (
+              <motion.div
+                key={track.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.03 }}
+                className="relative overflow-hidden bg-white border border-border/60 hover:border-primary/50 transition-colors rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8"
+                data-testid={`card-track-${idx + 1}`}
+              >
+                <Icon className="absolute -right-6 -bottom-6 w-36 h-36 text-sidebar/[0.04] rotate-[-8deg] pointer-events-none" />
+                <div className="shrink-0 flex md:flex-col items-center gap-3">
+                  <span className={`inline-flex w-14 h-14 items-center justify-center rounded-2xl bg-gradient-to-br ${accent}`}>
+                    <Icon size={26} />
+                  </span>
+                  <span className="text-xs font-black tracking-widest text-muted-foreground/60">0{idx + 1}</span>
+                </div>
+                <div className="flex-1 relative">
+                  <h3 className="text-2xl font-bold font-serif text-sidebar mb-2">{track.name}</h3>
+                  <p className="text-muted-foreground mb-4">{track.framing}</p>
+                  <ul className="space-y-2">
+                    {track.subtracks.map((sub) => (
+                      <li key={sub} className="flex items-start gap-3 text-sm font-medium text-sidebar">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                        {sub}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         <div className="mt-24">

@@ -10,7 +10,6 @@ import Programme from "@/pages/programme";
 import Keynotes from "@/pages/keynotes";
 import Speakers from "@/pages/speakers";
 import JoinEcosystem from "@/pages/join-ecosystem";
-import Tickets from "@/pages/tickets";
 import Register from "@/pages/register";
 import Sponsorship from "@/pages/sponsorship";
 import Exhibition from "@/pages/exhibition";
@@ -39,7 +38,6 @@ function Router() {
             <Route path="/keynotes" component={Keynotes} />
             <Route path="/speakers" component={Speakers} />
             <Route path="/join-ecosystem" component={JoinEcosystem} />
-            <Route path="/tickets" component={Tickets} />
             <Route path="/register" component={Register} />
             <Route path="/sponsorship" component={Sponsorship} />
             <Route path="/exhibition" component={Exhibition} />
