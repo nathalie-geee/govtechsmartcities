@@ -52,91 +52,91 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
-          <div className="pt-8">
+          <div className="py-16 md:py-20">
             {/* Full-width headline */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-12"
+              className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-14 md:mb-20 text-center max-w-4xl mx-auto"
               style={{ color: "#C8FF5A" }}
             >
               A summit on the future of the civic state
             </motion.p>
 
-            <div className="flex flex-col md:flex-row items-center gap-10 lg:gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-14 md:gap-16 lg:gap-24 max-w-5xl mx-auto">
 
-            {/* Left: large white logo + CTAs */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="flex-shrink-0 flex flex-col items-center justify-center gap-10 md:w-80 lg:w-[480px]"
-            >
-              <img
-                src={heroLogoPath}
-                alt="GovTech Smart Cities"
-                className="w-72 md:w-80 lg:w-[480px] h-auto object-contain"
-                style={{
-                  filter: "drop-shadow(0 0 40px rgba(63,174,73,0.4))",
-                }}
-              />
+              {/* Left: large white logo + CTAs */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-wrap justify-center gap-4"
+                initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ duration: 0.8, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="flex flex-col items-center gap-10"
               >
-                <Link href="/register">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                    Pre-Registration <ArrowRight className="ml-2" />
-                  </Button>
-                </Link>
-                <Link href="/sponsorship">
-                  <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
-                    Partner with the Summit
-                  </Button>
-                </Link>
+                <img
+                  src={heroLogoPath}
+                  alt="GovTech Smart Cities"
+                  className="w-72 md:w-full md:max-w-[440px] h-auto object-contain"
+                  style={{
+                    filter: "drop-shadow(0 0 40px rgba(63,174,73,0.4))",
+                  }}
+                />
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="flex flex-col w-full max-w-xs gap-4"
+                >
+                  <Link href="/register" className="w-full">
+                    <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
+                      Pre-Registration <ArrowRight className="ml-2" />
+                    </Button>
+                  </Link>
+                  <Link href="/sponsorship" className="w-full">
+                    <Button size="lg" variant="outline" className="w-full bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
+                      Partner with the Summit
+                    </Button>
+                  </Link>
+                </motion.div>
               </motion.div>
-            </motion.div>
 
-            {/* Right: text content */}
-            <div className="flex-1 min-w-0">
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-lg text-white/75 mb-10 leading-relaxed"
-              >
-                Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
-              </motion.p>
+              {/* Right: text content */}
+              <div className="flex flex-col justify-center text-center md:text-left">
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="text-xl md:text-2xl text-white/80 mb-12 leading-relaxed"
+                >
+                  Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
+                </motion.p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex flex-wrap gap-6 mb-10"
-              >
-                <div className="flex items-center gap-3 text-white">
-                  <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                    <Calendar className="text-accent" size={22} />
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="flex flex-col gap-6 items-center md:items-start"
+                >
+                  <div className="flex items-center gap-4 text-white">
+                    <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
+                      <Calendar className="text-accent" size={24} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Date</p>
+                      <p className="font-semibold text-lg">October 6, 2026</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Date</p>
-                    <p className="font-semibold">October 6, 2026</p>
+                  <div className="flex items-center gap-4 text-white">
+                    <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
+                      <MapPin className="text-accent" size={24} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Location</p>
+                      <p className="font-semibold text-lg">San Francisco War Memorial</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-center gap-3 text-white">
-                  <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
-                    <MapPin className="text-accent" size={22} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Location</p>
-                    <p className="font-semibold">San Francisco War Memorial</p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+                </motion.div>
+              </div>
 
             </div>
           </div>
