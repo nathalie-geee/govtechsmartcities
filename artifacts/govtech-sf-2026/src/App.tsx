@@ -43,6 +43,58 @@ function AnalyticsTracker() {
   return null;
 }
 
+function scrollToHashTarget(id: string): boolean {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Makes in-page hash links (e.g. /#pre-register) work in the SPA:
+ * - On initial load / navigation with a hash, retry scrolling until the
+ *   React-rendered target section exists.
+ * - Clicking a hash link for the current page scrolls smoothly instead of
+ *   triggering a full page reload.
+ */
+function HashScroller() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tryScroll = () => {
+      if (!scrollToHashTarget(id) && attempts++ < 30) {
+        timer = setTimeout(tryScroll, 100);
+      }
+    };
+    tryScroll();
+    return () => clearTimeout(timer);
+  }, [location]);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href*='#']");
+      if (!anchor) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin || !url.hash) return;
+      if (url.pathname !== window.location.pathname) return;
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (scrollToHashTarget(id)) {
+        e.preventDefault();
+        history.replaceState(null, "", url.hash);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  return null;
+}
+
 function Router() {
   return (
     <Switch>
@@ -82,6 +134,7 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <AnalyticsTracker />
+          <HashScroller />
           <Router />
         </WouterRouter>
         <Toaster />
