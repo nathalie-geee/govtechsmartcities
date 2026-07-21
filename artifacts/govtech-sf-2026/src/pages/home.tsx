@@ -5,6 +5,7 @@ import { Link } from "wouter";
 
 import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
 import svptaLogoPath from "@assets/SVPTA_no_bg.png";
+import { tracks, TRACKS_TAGLINE } from "@/data/tracks";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -275,36 +276,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Themes Section */}
+      {/* Tracks Section */}
       <section className="py-24 bg-sidebar text-sidebar-foreground">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 md:px-8 max-w-5xl">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Themes</h2>
-            <p className="text-lg text-sidebar-foreground/80">Exploring the intersection of technology, policy, and public impact across six critical domains.</p>
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Tracks</h2>
+            <p className="text-lg text-sidebar-foreground/80">{TRACKS_TAGLINE}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              "Artificial Intelligence in Gov",
-              "Smart Cities & Infrastructure",
-              "FinTech for Financial Inclusion",
-              "Digital Public Infrastructure",
-              "Civic Innovation",
-              "Public-Private Partnerships"
-            ].map((theme, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {tracks.map((track, i) => (
               <motion.div
-                key={i}
+                key={track.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors cursor-pointer group"
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors"
               >
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors text-primary group-hover:text-white">
-                  <ArrowRight size={24} className="-rotate-45 group-hover:rotate-0 transition-transform" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">{theme}</h3>
-                <p className="text-sidebar-foreground/70 text-sm">Discover policies, frameworks, and real-world implementations scaling globally.</p>
+                <span className="inline-flex w-10 h-10 items-center justify-center rounded-full bg-primary/20 text-primary font-black mb-5">
+                  {i + 1}
+                </span>
+                <h3 className="text-xl font-bold text-white mb-2">{track.name}</h3>
+                <p className="text-sidebar-foreground/70 text-sm mb-4">{track.framing}</p>
+                <ul className="space-y-2">
+                  {track.subtracks.map((sub) => (
+                    <li key={sub} className="flex items-start gap-3 text-sm text-sidebar-foreground/90">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                      {sub}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </div>
