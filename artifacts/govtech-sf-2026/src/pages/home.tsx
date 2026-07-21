@@ -205,31 +205,30 @@ export default function Home() {
                 future is built through collaboration across government, industry, academia, and civil society.
               </p>
             </div>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Our Mission */}
-      <section className="py-24 bg-sidebar text-sidebar-foreground">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-10">Our Mission</h2>
-            <div className="space-y-6 text-lg text-sidebar-foreground/85 leading-relaxed">
-              <p>
-                We believe tomorrow's cities will become the intelligent operating layer of society—connecting people,
-                infrastructure, public services, and decision-making in real time.
-              </p>
-              <p>
-                Our mission is to help ensure those systems are open, secure, equitable, resilient, and built for the
-                public good, accelerating partnerships that transform bold ideas into measurable public impact.
-              </p>
-            </div>
+            {/* Our Mission — quote box */}
+            <motion.blockquote
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative mt-14 bg-sidebar text-sidebar-foreground rounded-2xl px-8 py-10 md:px-14 md:py-12 shadow-lg border-l-4 border-primary"
+            >
+              <span className="absolute -top-6 left-8 text-7xl font-serif text-primary leading-none select-none" aria-hidden="true">
+                &ldquo;
+              </span>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary mb-6">Our Mission</p>
+              <div className="space-y-5 text-lg md:text-xl text-sidebar-foreground/90 leading-relaxed italic">
+                <p>
+                  We believe tomorrow's cities will become the intelligent operating layer of society—connecting people,
+                  infrastructure, public services, and decision-making in real time.
+                </p>
+                <p>
+                  Our mission is to help ensure those systems are open, secure, equitable, resilient, and built for the
+                  public good, accelerating partnerships that transform bold ideas into measurable public impact.
+                </p>
+              </div>
+            </motion.blockquote>
           </motion.div>
         </div>
       </section>
