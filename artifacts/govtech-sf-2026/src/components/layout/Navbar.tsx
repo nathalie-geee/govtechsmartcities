@@ -15,9 +15,9 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { href: "/join-ecosystem", label: "Join the Ecosystem" },
     { href: "/programme", label: "Program" },
     { href: "/speakers", label: "Speakers" },
-    { href: "/join-ecosystem", label: "Join the Ecosystem" },
     { href: "/sponsorship", label: "Sponsorship" },
   ];
 
