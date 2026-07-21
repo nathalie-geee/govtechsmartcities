@@ -960,7 +960,7 @@ export default function Sponsorship() {
                           </p>
                           <FormField control={form.control} name="preferredCompanyDescription" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Preferred Company Description <span className="text-muted-foreground font-normal">(for event program)</span></FormLabel>
+                              <FormLabel>Preferred Company Description <span className="text-muted-foreground font-normal">(for event programme)</span></FormLabel>
                               <FormControl><Textarea rows={3} placeholder="Short description as you'd like it to appear in official event materials..." {...field} data-testid="textarea-preferred-description" /></FormControl>
                               <FormMessage />
                             </FormItem>

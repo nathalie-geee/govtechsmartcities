@@ -5,8 +5,6 @@ import AdminLayout from "./layout";
 import AdminDashboard from "./dashboard";
 import AdminRegistrations from "./registrations";
 import AdminSponsorships from "./sponsorships";
-import AdminSpeakerProposals from "./speaker-proposals";
-import AdminSubscribers from "./subscribers";
 import AdminLogistics from "./logistics";
 
 export default function AdminPortal() {
@@ -43,8 +41,6 @@ export default function AdminPortal() {
         <Route path="/admin/dashboard" component={AdminDashboard} />
         <Route path="/admin/registrations" component={AdminRegistrations} />
         <Route path="/admin/sponsorships" component={AdminSponsorships} />
-        <Route path="/admin/speaker-proposals" component={AdminSpeakerProposals} />
-        <Route path="/admin/subscribers" component={AdminSubscribers} />
         <Route path="/admin/logistics" component={AdminLogistics} />
       </Switch>
     </AdminLayout>

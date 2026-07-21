@@ -12,7 +12,7 @@ export default function Footer() {
               <img src={logoPath} alt="GovTech Smart Cities" className="h-12 object-contain" />
             </div>
             <p className="text-sidebar-foreground/80 leading-relaxed max-w-sm">
-              Convening leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
+              Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
             </p>
             <div className="flex gap-4">
               <a href="#" className="p-2 bg-sidebar-accent rounded-full hover:bg-primary hover:text-white transition-colors"><Twitter size={20} /></a>
@@ -26,8 +26,6 @@ export default function Footer() {
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sidebar-foreground/80 hover:text-primary transition-colors">About the Event</Link></li>
-              <li><Link href="/program" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Program</Link></li>
-              <li><Link href="/keynotes" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Speakers</Link></li>
               <li><Link href="/conference-elements" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Conference Elements</Link></li>
               <li><Link href="/tickets" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Tickets & Registration</Link></li>
             </ul>
@@ -36,8 +34,8 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Get Involved</h3>
             <ul className="space-y-3">
-              <li><Link href="/call-for-speakers" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Call for Speakers</Link></li>
               <li><Link href="/sponsorship" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Become a Sponsor</Link></li>
+              <li><Link href="/exhibition" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Book an Exhibition Booth</Link></li>
               <li><Link href="/volunteer" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Volunteer Opportunities</Link></li>
               <li><Link href="/accommodation" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Accommodation</Link></li>
               <li><Link href="/location" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Location & Travel</Link></li>
@@ -65,9 +63,9 @@ export default function Footer() {
         <div className="border-t border-sidebar-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-sidebar-foreground/60">
           <p>&copy; 2026 GovTech Smart Cities Conference. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="/code-of-conduct" className="hover:text-white transition-colors">Code of Conduct</Link>
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Code of Conduct</a>
           </div>
         </div>
       </div>

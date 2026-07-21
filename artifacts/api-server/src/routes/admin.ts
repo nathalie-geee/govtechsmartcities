@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { db, registrationsTable, sponsorshipsTable, logisticsTable, insertLogisticsSchema, speakerProposalsTable, newsletterSubscribersTable } from "@workspace/db";
+import { db, registrationsTable, sponsorshipsTable, logisticsTable, insertLogisticsSchema } from "@workspace/db";
 import { desc, eq, count, sql } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/adminAuth";
 
@@ -36,8 +36,6 @@ router.get("/admin/stats", requireAdmin, async (req, res) => {
   const [regCount] = await db.select({ count: count() }).from(registrationsTable);
   const [sponsorCount] = await db.select({ count: count() }).from(sponsorshipsTable);
   const [logCount] = await db.select({ count: count() }).from(logisticsTable);
-  const [speakerCount] = await db.select({ count: count() }).from(speakerProposalsTable);
-  const [subscriberCount] = await db.select({ count: count() }).from(newsletterSubscribersTable);
 
   const byParticipation = await db
     .select({ type: registrationsTable.participationType, count: count() })
@@ -59,8 +57,6 @@ router.get("/admin/stats", requireAdmin, async (req, res) => {
     registrations: regCount?.count ?? 0,
     sponsorships: sponsorCount?.count ?? 0,
     logistics: logCount?.count ?? 0,
-    speakerProposals: speakerCount?.count ?? 0,
-    subscribers: subscriberCount?.count ?? 0,
     byParticipation,
     byTier,
     recentRegistrations: recentRegs,

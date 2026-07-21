@@ -7,10 +7,11 @@ export default function Tickets() {
   const tiers = [
     {
       name: "Student / Academic",
-      price: "TBA",
+      price: "$199",
       description: "For university students and full-time academics.",
       features: [
         "Access to all Keynotes & Panels",
+        "Exhibition Floor access",
         "Networking Breaks",
         "Digital Certificate of Attendance"
       ],
@@ -19,7 +20,7 @@ export default function Tickets() {
     },
     {
       name: "Government / NGO",
-      price: "TBA",
+      price: "$499",
       description: "Discounted rate for public sector and non-profits.",
       features: [
         "All Student features",
@@ -32,7 +33,7 @@ export default function Tickets() {
     },
     {
       name: "Standard Delegate",
-      price: "TBA",
+      price: "$899",
       description: "General admission for industry professionals.",
       features: [
         "All Government features",
@@ -45,7 +46,7 @@ export default function Tickets() {
     },
     {
       name: "VIP / Premium",
-      price: "TBA",
+      price: "$1,499",
       description: "The ultimate GovTech experience.",
       features: [
         "All Standard features",
@@ -92,11 +93,11 @@ export default function Tickets() {
                 </ul>
               </CardContent>
               <CardFooter className="pt-6 pb-8">
-                <a href="/#pre-register" className="w-full">
+                <Link href="/register" className="w-full">
                   <Button className={`w-full ${tier.highlight ? 'bg-primary hover:bg-primary/90' : 'bg-sidebar hover:bg-sidebar/90'}`}>
                     {tier.buttonText}
                   </Button>
-                </a>
+                </Link>
               </CardFooter>
             </Card>
           ))}

@@ -2,8 +2,6 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } from "lucide-react";
 import { Link } from "wouter";
-import { TRACKS } from "@/data/tracks";
-import NewsletterSignup from "@/components/NewsletterSignup";
 
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
 import logoNoBgPath from "@assets/GovTechSmartCities_LOGO_NOBG.png";
@@ -70,7 +68,7 @@ export default function Home() {
                 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6"
                 style={{ color: "#C8FF5A" }}
               >
-                A summit on the future of the civic state
+                Rapidly deploying civic innovation in an AI-powered world
               </motion.p>
 
               <motion.p
@@ -79,7 +77,7 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-lg text-white/75 mb-10 leading-relaxed"
               >
-                Convening leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good — for one focused day in San Francisco.
+                Conveying leaders from government, industry, academia, and civil society to explore how emerging technologies advance the public good.
               </motion.p>
 
               <motion.div
@@ -113,23 +111,11 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                <div className="flex flex-wrap gap-4">
-                  <a href="/#pre-register">
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                      Pre-Registration <ArrowRight className="ml-2" />
-                    </Button>
-                  </a>
-                  <Link href="/sponsorship">
-                    <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
-                      Partner with the Summit
-                    </Button>
-                  </Link>
-                  <Link href="/program">
-                    <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
-                      View Program
-                    </Button>
-                  </Link>
-                </div>
+                <Link href="/register">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
+                    Pre-Registration <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
               </motion.div>
             </div>
 
@@ -142,10 +128,10 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Calendar, stat: "1 Day", label: "Focused, High-Impact Format" },
-              { icon: Globe, stat: "8 Tracks", label: "From AI for Public Good to Climate Resilience" },
-              { icon: Users, stat: "4 Sectors", label: "Government, Industry, Academia, Civil Society" },
-              { icon: Building2, stat: "1 City", label: "San Francisco — a Global Innovation Hub" }
+              { icon: Users, stat: "5,000+", label: "Global Attendees" },
+              { icon: Mic, stat: "150+", label: "Expert Speakers" },
+              { icon: Globe, stat: "80+", label: "Countries Represented" },
+              { icon: Building2, stat: "Select", label: "Industry-Defining Vendors" }
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -166,82 +152,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why This Summit Section */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto"
-          >
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-8 text-center">Why This Summit</h2>
-            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                People have been building cities for close to ten thousand years. Aristotle once
-                reasoned humans &ldquo;remain together for the sake of the good life.&rdquo; This paradigm
-                remains true especially now, as the tools for enhancing living conditions develop
-                faster than most institutions can absorb.
-              </p>
-              <p>
-                GovTech Smart Cities Conference is where that argument gets deconstructed:
-                government, industry, and the people — in the same room, on equal footing —
-                ideating, debating, and creating innovative solutions for systems that need to
-                modernize. The discussions we are curating here — about artificial intelligence,
-                data, mobility, and public money — are shaping the trajectory of the future. That
-                is why we invite you to join us.
-              </p>
-              <p>
-                Aligned with SDG 17 — the UN goal prioritizing the need for government, industry,
-                and civil society to share technology and solve public problems anchored in shared
-                human goals — we measure the summit by what comes out of it afterward. We seek to
-                explore how emerging technologies advance the public good.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Themes Section */}
-      <section className="py-24 bg-sidebar text-sidebar-foreground">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Tracks</h2>
-            <p className="text-lg text-sidebar-foreground/80">Four days' worth of conversation, in one day, across eight tracks.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {TRACKS.map((track, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mb-5 text-primary font-black group-hover:bg-primary group-hover:text-white transition-colors">
-                  {i + 1}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">{track.name}</h3>
-                <p className="text-sidebar-foreground/70 text-sm">{track.tagline}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/program">
-              <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold rounded-full px-8">
-                Explore All Tracks & Subtracks
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* Speakers Section */}
-      <section id="pre-register" className="py-24 bg-white scroll-mt-24">
+      <section className="py-24 bg-slate-50">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
@@ -250,25 +162,50 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col items-center gap-5 bg-white border border-border rounded-3xl px-8 md:px-12 py-10 shadow-sm"
+              className="inline-flex flex-col items-center gap-4 bg-white border border-border rounded-3xl px-12 py-10 shadow-sm"
             >
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                 <Mic className="text-primary" size={32} />
               </div>
-              <p className="text-2xl font-bold text-sidebar">Speaker lineup coming soon</p>
-              <p className="text-muted-foreground">
-                We're confirming an exceptional roster of speakers. Be the first to know the moment they're announced.
-              </p>
-              <div className="w-full max-w-md pt-2">
-                <NewsletterSignup source="home-speakers" />
-              </div>
-              <p className="text-sm text-muted-foreground pt-1">
-                Want to be on stage?{" "}
-                <Link href="/call-for-speakers" className="text-primary font-medium hover:underline">
-                  Apply to speak
-                </Link>
-              </p>
+              <p className="text-2xl font-bold text-sidebar">Speakers to be announced</p>
+              <p className="text-muted-foreground">Stay tuned — we'll be revealing our speaker lineup soon.</p>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Themes Section */}
+      <section className="py-24 bg-sidebar text-sidebar-foreground">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-6">Conference Themes</h2>
+            <p className="text-lg text-sidebar-foreground/80">Exploring the intersection of technology, policy, and public impact across six critical domains.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              "Artificial Intelligence in Gov",
+              "Smart Cities & Infrastructure",
+              "FinTech for Financial Inclusion",
+              "Digital Public Infrastructure",
+              "Civic Innovation",
+              "Public-Private Partnerships"
+            ].map((theme, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors cursor-pointer group"
+              >
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors text-primary group-hover:text-white">
+                  <ArrowRight size={24} className="-rotate-45 group-hover:rotate-0 transition-transform" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">{theme}</h3>
+                <p className="text-sidebar-foreground/70 text-sm">Discover policies, frameworks, and real-world implementations scaling globally.</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -281,17 +218,17 @@ export default function Home() {
           <div className="bg-sidebar rounded-3xl p-8 md:p-16 text-center shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-primary" />
 
-            <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of Shaping the Future.</h2>
+            <h2 className="text-3xl md:text-5xl font-black font-serif text-white mb-6">Be Part of the Future.</h2>
             <p className="text-xl text-sidebar-foreground/80 mb-10 max-w-2xl mx-auto">
-              Join public-sector, industry, academic, and civil-society leaders in San Francisco to build technology that serves the public good.
+              Join thousands of global leaders in San Francisco to build technology that heals the world.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a href="/#pre-register">
+              <Link href="/register">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
                   <Ticket className="mr-2" size={20} /> Pre-Registration
                 </Button>
-              </a>
+              </Link>
               <Link href="/sponsorship">
                 <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/30 font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
                   Become a Sponsor

@@ -15,19 +15,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/program", label: "Program" },
-    { href: "/keynotes", label: "Speakers" },
-    { href: "/sponsorship", label: "Ecosystem" },
-  ];
-
-  const mobileExtraLinks = [
     { href: "/about", label: "About" },
+    { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
-    { href: "/call-for-speakers", label: "Call for Speakers" },
-    { href: "/volunteer", label: "Volunteer" },
-    { href: "/accommodation", label: "Accommodation" },
-    { href: "/location", label: "Location" },
+    { href: "/sponsorship", label: "Sponsorship" },
   ];
 
   return (
@@ -51,11 +42,11 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <a href="/#pre-register" data-testid="link-nav-register">
+          <Link href="/register" data-testid="link-nav-register">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm rounded-full">
               Pre-Registration
             </Button>
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -81,17 +72,17 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="flex flex-col gap-4 mt-4">
-              <a href="/#pre-register" onClick={() => setIsOpen(false)}>
+              <Link href="/register" onClick={() => setIsOpen(false)}>
                 <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 rounded-xl">
                   Pre-Registration
                 </Button>
-              </a>
+              </Link>
             </div>
 
             <div className="mt-auto pb-12 flex flex-col gap-4 text-muted-foreground font-medium">
-              {mobileExtraLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>{link.label}</Link>
-              ))}
+              <Link href="/sponsorship" onClick={() => setIsOpen(false)}>Sponsorship</Link>
+              <Link href="/volunteer" onClick={() => setIsOpen(false)}>Volunteer</Link>
+              <Link href="/location" onClick={() => setIsOpen(false)}>Location</Link>
             </div>
           </div>
         )}

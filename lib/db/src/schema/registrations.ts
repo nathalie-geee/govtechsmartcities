@@ -1,4 +1,4 @@
-import { pgTable, serial, text, boolean, timestamp, jsonb, integer } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -34,12 +34,6 @@ export const registrationsTable = pgTable("registrations", {
   photoVideoConsent: boolean("photo_video_consent").default(true),
   status: text("status").notNull().default("pending"),
   notes: text("notes"),
-  // Payment (Stripe)
-  ticketTier: text("ticket_tier"),
-  paymentStatus: text("payment_status").notNull().default("unpaid"),
-  stripeCheckoutSessionId: text("stripe_checkout_session_id"),
-  amountPaidCents: integer("amount_paid_cents"),
-  paidAt: timestamp("paid_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -48,11 +42,6 @@ export const insertRegistrationSchema = createInsertSchema(registrationsTable).o
   createdAt: true,
   status: true,
   notes: true,
-  ticketTier: true,
-  paymentStatus: true,
-  stripeCheckoutSessionId: true,
-  amountPaidCents: true,
-  paidAt: true,
 });
 
 export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;

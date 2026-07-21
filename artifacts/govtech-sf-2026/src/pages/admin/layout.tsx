@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { LayoutDashboard, Users, Building2, Wrench, LogOut, Menu, X, ShieldCheck, Mic, Mail } from "lucide-react";
+import { LayoutDashboard, Users, Building2, Wrench, LogOut, Menu, X, ShieldCheck } from "lucide-react";
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
 
 const navItems = [
   { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { path: "/admin/registrations", label: "Registrations", icon: Users },
   { path: "/admin/sponsorships", label: "Sponsorships", icon: Building2 },
-  { path: "/admin/speaker-proposals", label: "Speaker Proposals", icon: Mic },
-  { path: "/admin/subscribers", label: "Subscribers", icon: Mail },
   { path: "/admin/logistics", label: "Logistics", icon: Wrench },
 ];
 

@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Users, Building2, Cpu, Zap, HeartHandshake, CircleHelp, Check, ChevronRight } from "lucide-react";
+import { Users, Building2, Lightbulb, Cpu, Zap, HeartHandshake, CircleHelp, Check, ChevronRight } from "lucide-react";
 
 const PARTICIPATION_TYPES = [
   {
@@ -24,6 +24,12 @@ const PARTICIPATION_TYPES = [
     label: "Sponsor the Event",
     desc: "Partner with GovTech SF 2026 as an official sponsor",
     icon: Building2,
+  },
+  {
+    value: "vendor-booth",
+    label: "Vendor Booth",
+    desc: "Display your innovations on the exhibition floor",
+    icon: Lightbulb,
   },
   {
     value: "workshop",
@@ -90,6 +96,10 @@ const formSchema = z.object({
   // Step 2: Participation Type
   participationType: z.string().min(1, "Please select a participation type"),
   otherParticipation: z.string().optional(),
+
+  // Dynamic: Vendor Booth
+  boothInnovationDescription: z.string().optional(),
+  boothCompanyName: z.string().optional(),
 
   // Dynamic: Workshop Proposal
   workshopTitle: z.string().optional(),
@@ -158,6 +168,8 @@ export default function Register() {
       linkedinUrl: "",
       participationType: "",
       otherParticipation: "",
+      boothInnovationDescription: "",
+      boothCompanyName: "",
       workshopTitle: "",
       workshopDescription: "",
       workshopSpeakerBio: "",
@@ -423,6 +435,26 @@ export default function Register() {
                             <a href="/sponsorship" className="text-sm text-[#005A9E] font-semibold underline hover:text-[#0A1F44]">View Sponsorship Packages &rarr;</a>
                           </div>
                         </div>
+                      </div>
+                    )}
+
+                    {participationType === "vendor-booth" && (
+                      <div className="mt-5 space-y-4 p-5 bg-slate-50 rounded-xl border border-border">
+                        <p className="text-sm font-semibold text-[#0A1F44]">Vendor Booth Details</p>
+                        <FormField control={form.control} name="boothCompanyName" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Company / Organization Name</FormLabel>
+                            <FormControl><Input placeholder="Your company name" {...field} data-testid="input-booth-company" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="boothInnovationDescription" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Describe the innovations you will display</FormLabel>
+                            <FormControl><Textarea rows={3} placeholder="Brief description of your products, services, or innovations for the exhibition floor..." {...field} data-testid="textarea-booth-description" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
                       </div>
                     )}
 
