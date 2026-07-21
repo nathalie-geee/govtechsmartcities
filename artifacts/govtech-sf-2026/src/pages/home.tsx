@@ -22,7 +22,7 @@ export default function Home() {
       </section>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+      <section className="relative flex items-center overflow-hidden">
         {/* Themed background: smart city / AI-powered gradient */}
         <div className="absolute inset-0 z-0">
           <div
@@ -52,7 +52,7 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
-          <div className="py-16 md:py-20 flex flex-col items-center text-center">
+          <div className="py-12 md:py-16 flex flex-col items-center text-center">
             {/* Logo above headline */}
             <motion.img
               initial={{ opacity: 0, scale: 0.85 }}
