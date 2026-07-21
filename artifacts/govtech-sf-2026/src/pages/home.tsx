@@ -4,8 +4,6 @@ import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } fr
 import { Link } from "wouter";
 
 import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
-import svptaLogoPath from "@assets/SVPTA_no_bg.png";
-
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -167,7 +165,7 @@ export default function Home() {
       </section>
 
       {/* Building the Next Generation of Cities */}
-      <section className="py-24 bg-slate-50">
+      <section className="pt-24 pb-16 bg-slate-50">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -206,23 +204,6 @@ export default function Home() {
                 Aligned with United Nations Sustainable Development Goal 17 (Partnerships for the Goals), we believe the
                 future is built through collaboration across government, industry, academia, and civil society.
               </p>
-            </div>
-
-            <div className="mt-16 flex flex-col items-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-6">Hosted by</p>
-              <a
-                href="https://www.svproptech.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-opacity hover:opacity-80"
-                data-testid="link-svpta"
-              >
-                <img
-                  src={svptaLogoPath}
-                  alt="Silicon Valley PropTech Association"
-                  className="w-72 md:w-96 h-auto object-contain"
-                />
-              </a>
             </div>
           </motion.div>
         </div>
