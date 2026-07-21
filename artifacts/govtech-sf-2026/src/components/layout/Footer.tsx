@@ -26,7 +26,7 @@ export default function Footer() {
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sidebar-foreground/80 hover:text-primary transition-colors">About the Event</Link></li>
-              <li><Link href="/conference-elements" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Conference Elements</Link></li>
+              <li><Link href="/programme" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Conference Elements</Link></li>
               <li><Link href="/tickets" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Tickets & Registration</Link></li>
             </ul>
           </div>

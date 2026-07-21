@@ -15,11 +15,9 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "/about", label: "About" },
     { href: "/programme", label: "Program" },
     { href: "/speakers", label: "Speakers" },
     { href: "/join-ecosystem", label: "Join the Ecosystem" },
-    { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
     { href: "/sponsorship", label: "Sponsorship" },
   ];
