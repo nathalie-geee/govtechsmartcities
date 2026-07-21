@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { trackEvent } from "@/lib/ga";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mic, CheckCircle2, Lightbulb, Users, Globe } from "lucide-react";
@@ -59,7 +58,6 @@ export default function CallForSpeakers() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error("failed");
-      trackEvent("contact_submission", { form: "call_for_speakers" });
       setStatus("done");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {

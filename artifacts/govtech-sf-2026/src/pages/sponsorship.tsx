@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { trackEvent } from "@/lib/ga";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useState, useRef } from "react";
@@ -395,7 +394,6 @@ export default function Sponsorship() {
         setSubmitting(false);
         return;
       }
-      trackEvent("sponsor_inquiry", { form: "sponsorship" });
       setSubmitted(true);
     } catch {
       toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });

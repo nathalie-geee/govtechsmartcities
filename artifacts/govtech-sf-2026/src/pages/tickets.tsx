@@ -92,7 +92,7 @@ export default function Tickets() {
                 </ul>
               </CardContent>
               <CardFooter className="pt-6 pb-8">
-                <a href="/register" className="w-full">
+                <a href="/#pre-register" className="w-full">
                   <Button className={`w-full ${tier.highlight ? 'bg-primary hover:bg-primary/90' : 'bg-sidebar hover:bg-sidebar/90'}`}>
                     {tier.buttonText}
                   </Button>

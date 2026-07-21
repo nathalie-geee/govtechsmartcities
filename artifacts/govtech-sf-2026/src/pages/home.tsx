@@ -114,7 +114,7 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
                 <div className="flex flex-wrap gap-4">
-                  <a href="/register">
+                  <a href="/#pre-register">
                     <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
                       Pre-Registration <ArrowRight className="ml-2" />
                     </Button>
@@ -287,7 +287,7 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a href="/register">
+              <a href="/#pre-register">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 text-lg rounded-full w-full sm:w-auto">
                   <Ticket className="mr-2" size={20} /> Pre-Registration
                 </Button>

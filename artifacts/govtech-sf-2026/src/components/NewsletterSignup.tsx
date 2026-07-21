@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, CheckCircle2 } from "lucide-react";
-import { trackEvent } from "@/lib/ga";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -30,7 +29,6 @@ export default function NewsletterSignup({ source = "site", variant = "light", c
         body: JSON.stringify({ email, name: name || undefined, source }),
       });
       if (!res.ok) throw new Error("failed");
-      trackEvent("newsletter_signup", { signup_source: source });
       setStatus("done");
       setEmail("");
       setName("");

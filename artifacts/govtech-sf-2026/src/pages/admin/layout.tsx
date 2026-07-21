@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { LayoutDashboard, Users, Building2, Wrench, LogOut, Menu, X, ShieldCheck, Mic, Mail, Link2, BarChart3 } from "lucide-react";
+import { LayoutDashboard, Users, Building2, Wrench, LogOut, Menu, X, ShieldCheck, Mic, Mail } from "lucide-react";
 import logoPath from "@assets/GovTechSmartCities_LOGO_1_1782278443923.png";
 
 const navItems = [
@@ -11,8 +11,6 @@ const navItems = [
   { path: "/admin/speaker-proposals", label: "Speaker Proposals", icon: Mic },
   { path: "/admin/subscribers", label: "Subscribers", icon: Mail },
   { path: "/admin/logistics", label: "Logistics", icon: Wrench },
-  { path: "/admin/utm-builder", label: "UTM Link Builder", icon: Link2 },
-  { path: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

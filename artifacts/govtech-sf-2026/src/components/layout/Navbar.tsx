@@ -51,7 +51,7 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <a href="/register" data-testid="link-nav-register">
+          <a href="/#pre-register" data-testid="link-nav-register">
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm rounded-full">
               Pre-Registration
             </Button>
@@ -81,7 +81,7 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="flex flex-col gap-4 mt-4">
-              <a href="/register" onClick={() => setIsOpen(false)}>
+              <a href="/#pre-register" onClick={() => setIsOpen(false)}>
                 <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 rounded-xl">
                   Pre-Registration
                 </Button>

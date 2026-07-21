@@ -66,8 +66,6 @@ async function buildAll() {
       "@azure/*",
       "@opentelemetry/*",
       "@google-cloud/*",
-      "@google-analytics/*",
-      "google-gax",
       "@google/*",
       "googleapis",
       "firebase-admin",

@@ -30,7 +30,7 @@ export default function Ecosystem() {
               Explore sponsorship
             </Link>
           </p>
-          <a href="/register">
+          <a href="/#pre-register">
             <Button className="rounded-full bg-primary hover:bg-primary/90 text-white font-bold h-12 px-8 mt-2">
               Pre-Registration
             </Button>
