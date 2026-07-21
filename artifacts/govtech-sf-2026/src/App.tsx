@@ -12,7 +12,6 @@ import Speakers from "@/pages/speakers";
 import JoinEcosystem from "@/pages/join-ecosystem";
 import Register from "@/pages/register";
 import Sponsorship from "@/pages/sponsorship";
-import Exhibition from "@/pages/exhibition";
 import Volunteer from "@/pages/volunteer";
 import Accommodation from "@/pages/accommodation";
 import Location from "@/pages/location";
@@ -40,7 +39,6 @@ function Router() {
             <Route path="/join-ecosystem" component={JoinEcosystem} />
             <Route path="/register" component={Register} />
             <Route path="/sponsorship" component={Sponsorship} />
-            <Route path="/exhibition" component={Exhibition} />
             <Route path="/volunteer" component={Volunteer} />
             <Route path="/accommodation" component={Accommodation} />
             <Route path="/location" component={Location} />

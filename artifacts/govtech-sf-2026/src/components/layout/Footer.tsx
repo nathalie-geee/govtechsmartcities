@@ -35,7 +35,7 @@ export default function Footer() {
             <h3 className="text-xl font-bold font-serif mb-6 text-white">Get Involved</h3>
             <ul className="space-y-3">
               <li><Link href="/sponsorship" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Become a Sponsor</Link></li>
-              <li><Link href="/exhibition" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Book an Exhibition Booth</Link></li>
+              <li><Link href="/register" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Book an Exhibition Booth</Link></li>
               <li><Link href="/volunteer" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Volunteer Opportunities</Link></li>
               <li><Link href="/accommodation" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Accommodation</Link></li>
               <li><Link href="/location" className="text-sidebar-foreground/80 hover:text-primary transition-colors">Location & Travel</Link></li>

@@ -21,8 +21,8 @@ const opportunities = [
     icon: Store,
     title: "Vendor Booth",
     desc: "Showcase your solutions to thousands of government leaders and smart city decision-makers.",
-    href: "/exhibition",
-    cta: "Explore the exhibition",
+    href: "/register",
+    cta: "Pre-register for a booth",
   },
   {
     icon: Users,
