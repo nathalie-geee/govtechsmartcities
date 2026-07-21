@@ -4,7 +4,7 @@ import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } fr
 import { Link } from "wouter";
 
 import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
-import svptaLogoPath from "@assets/SVPTA_1_1784627068022.png";
+import svptaLogoPath from "@assets/SVPTA_no_bg.png";
 
 export default function Home() {
   return (
