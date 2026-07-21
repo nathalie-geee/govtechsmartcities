@@ -129,6 +129,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Promo Video Section */}
+      <section className="bg-sidebar">
+        <video
+          className="w-full h-auto block"
+          src={`${import.meta.env.BASE_URL}govtech-promo.mp4`}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="GovTech Smart Cities 2026 promotional video"
+        />
+      </section>
+
       {/* Stats Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-8">
