@@ -4,6 +4,7 @@ import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } fr
 import { Link } from "wouter";
 
 import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
+import svptaLogoPath from "@assets/SVPTA_1_1784627068022.png";
 
 export default function Home() {
   return (
@@ -205,6 +206,15 @@ export default function Home() {
                 Aligned with United Nations Sustainable Development Goal 17 (Partnerships for the Goals), we believe the
                 future is built through collaboration across government, industry, academia, and civil society.
               </p>
+            </div>
+
+            <div className="mt-16 flex flex-col items-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-6">Hosted by</p>
+              <img
+                src={svptaLogoPath}
+                alt="Silicon Valley PropTech Association"
+                className="w-72 md:w-96 h-auto object-contain"
+              />
             </div>
           </motion.div>
         </div>
