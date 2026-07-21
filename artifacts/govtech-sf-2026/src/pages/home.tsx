@@ -4,6 +4,7 @@ import { Calendar, MapPin, ArrowRight, Users, Globe, Mic, Building2, Ticket } fr
 import { Link } from "wouter";
 
 import heroLogoPath from "@assets/Govtech_(2)_1784624132304.png";
+import svptaLogoPath from "@assets/SVPTA_no_bg.png";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -229,6 +230,23 @@ export default function Home() {
                 </p>
               </div>
             </motion.blockquote>
+
+            <div className="mt-14 flex flex-col items-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-6">Hosted by</p>
+              <a
+                href="https://www.svproptech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-80"
+                data-testid="link-svpta"
+              >
+                <img
+                  src={svptaLogoPath}
+                  alt="Silicon Valley PropTech Association"
+                  className="w-72 md:w-96 h-auto object-contain"
+                />
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>
