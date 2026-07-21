@@ -52,7 +52,7 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 pt-8">
+          <div className="flex flex-col md:flex-row items-center gap-10 lg:gap-16 pt-8">
 
             {/* Left: large white logo */}
             <motion.div
@@ -64,7 +64,7 @@ export default function Home() {
               <img
                 src={heroLogoPath}
                 alt="GovTech Smart Cities"
-                className="w-72 md:w-96 lg:w-[480px] h-auto object-contain"
+                className="w-72 md:w-80 lg:w-[480px] h-auto object-contain"
                 style={{
                   filter: "drop-shadow(0 0 40px rgba(63,174,73,0.4))",
                 }}
