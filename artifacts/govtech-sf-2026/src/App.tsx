@@ -8,6 +8,8 @@ import Home from "@/pages/home";
 import About from "@/pages/about";
 import Programme from "@/pages/programme";
 import Keynotes from "@/pages/keynotes";
+import Speakers from "@/pages/speakers";
+import JoinEcosystem from "@/pages/join-ecosystem";
 import ConferenceElements from "@/pages/conference-elements";
 import Tickets from "@/pages/tickets";
 import Register from "@/pages/register";
@@ -36,6 +38,8 @@ function Router() {
             <Route path="/about" component={About} />
             <Route path="/programme" component={Programme} />
             <Route path="/keynotes" component={Keynotes} />
+            <Route path="/speakers" component={Speakers} />
+            <Route path="/join-ecosystem" component={JoinEcosystem} />
             <Route path="/conference-elements" component={ConferenceElements} />
             <Route path="/tickets" component={Tickets} />
             <Route path="/register" component={Register} />

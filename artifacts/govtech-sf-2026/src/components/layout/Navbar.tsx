@@ -16,6 +16,9 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/about", label: "About" },
+    { href: "/programme", label: "Program" },
+    { href: "/speakers", label: "Speakers" },
+    { href: "/join-ecosystem", label: "Join the Ecosystem" },
     { href: "/conference-elements", label: "Elements" },
     { href: "/tickets", label: "Tickets" },
     { href: "/sponsorship", label: "Sponsorship" },
@@ -29,13 +32,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-8">
-          <div className="flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <div className="flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors whitespace-nowrap"
                 data-testid={`link-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -43,7 +46,7 @@ export default function Navbar() {
             ))}
           </div>
           <Link href="/register" data-testid="link-nav-register">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm rounded-full">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-4 xl:px-6 shadow-sm rounded-full whitespace-nowrap">
               Pre-Registration
             </Button>
           </Link>
