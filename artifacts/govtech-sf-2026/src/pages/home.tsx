@@ -9,6 +9,19 @@ import logoNoBgPath from "@assets/GovTechSmartCities_LOGO_NOBG.png";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Promo Video Section */}
+      <section className="bg-sidebar pt-16">
+        <video
+          className="w-full h-auto block"
+          src={`${import.meta.env.BASE_URL}govtech-promo.mp4`}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="GovTech Smart Cities 2026 promotional video"
+        />
+      </section>
+
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
         {/* Themed background: smart city / AI-powered gradient */}
@@ -127,19 +140,6 @@ export default function Home() {
 
           </div>
         </div>
-      </section>
-
-      {/* Promo Video Section */}
-      <section className="bg-sidebar">
-        <video
-          className="w-full h-auto block"
-          src={`${import.meta.env.BASE_URL}govtech-promo.mp4`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="GovTech Smart Cities 2026 promotional video"
-        />
       </section>
 
       {/* Stats Section */}
