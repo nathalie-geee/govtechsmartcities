@@ -68,7 +68,7 @@ export default function Home() {
                 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6"
                 style={{ color: "#C8FF5A" }}
               >
-                Rapidly deploying civic innovation in an AI-powered world
+                A summit on the future of the civic state
               </motion.p>
 
               <motion.p
@@ -101,7 +101,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-xs text-white/60 uppercase tracking-wider font-semibold">Location</p>
-                    <p className="font-semibold">San Francisco</p>
+                    <p className="font-semibold">San Francisco War Memorial</p>
                   </div>
                 </div>
               </motion.div>
@@ -110,10 +110,16 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
+                className="flex flex-wrap gap-4"
               >
                 <Link href="/register">
                   <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
                     Pre-Registration <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
+                <Link href="/sponsorship">
+                  <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
+                    Partner with the Summit
                   </Button>
                 </Link>
               </motion.div>
@@ -152,8 +158,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Speakers Section */}
+      {/* Building the Next Generation of Cities */}
       <section className="py-24 bg-slate-50">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-10 text-center">
+              Building the Next Generation of Cities
+            </h2>
+            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+              <p className="text-xl font-semibold text-sidebar">
+                Cities have always been humanity's greatest invention. Today, they face their greatest transformation.
+              </p>
+              <p>
+                Artificial intelligence, robotics, data infrastructure, and emerging technologies are reshaping how we
+                live, work, move, and govern—at a pace faster than governments and institutions can adapt. The question
+                is no longer whether technology will transform our communities, but whether we can guide that
+                transformation with intention, trust, and the public good at its center.
+              </p>
+              <p className="font-semibold text-sidebar">GovTech Smart Cities exists to answer that challenge.</p>
+              <p>
+                We convene government leaders, technologists, entrepreneurs, researchers, investors, and civil
+                society—not as separate stakeholders, but as collaborators. Together, we transform ideas into dialogue,
+                dialogue into partnerships, and partnerships into practical solutions that modernize public systems and
+                improve everyday life.
+              </p>
+              <p>
+                Across eight interdisciplinary tracks—from AI and digital trust to mobility, public health, finance,
+                robotics, housing, climate resilience, and civic innovation—we explore one defining question:
+              </p>
+              <p className="text-xl font-bold text-sidebar text-center py-2">
+                How do we ensure the technologies shaping tomorrow also strengthen the communities they serve?
+              </p>
+              <p>
+                Aligned with United Nations Sustainable Development Goal 17 (Partnerships for the Goals), we believe the
+                future is built through collaboration across government, industry, academia, and civil society.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Our Mission */}
+      <section className="py-24 bg-sidebar text-sidebar-foreground">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-white mb-10">Our Mission</h2>
+            <div className="space-y-6 text-lg text-sidebar-foreground/85 leading-relaxed">
+              <p>
+                We believe tomorrow's cities will become the intelligent operating layer of society—connecting people,
+                infrastructure, public services, and decision-making in real time.
+              </p>
+              <p>
+                Our mission is to help ensure those systems are open, secure, equitable, resilient, and built for the
+                public good, accelerating partnerships that transform bold ideas into measurable public impact.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Speakers Section */}
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-6">World-Class Speakers</h2>
@@ -168,7 +244,9 @@ export default function Home() {
                 <Mic className="text-primary" size={32} />
               </div>
               <p className="text-2xl font-bold text-sidebar">Speakers to be announced</p>
-              <p className="text-muted-foreground">Stay tuned — we'll be revealing our speaker lineup soon.</p>
+              <Link href="/register" className="text-primary font-semibold hover:underline flex items-center gap-2">
+                Join us on stage <ArrowRight size={18} />
+              </Link>
             </motion.div>
           </div>
         </div>
