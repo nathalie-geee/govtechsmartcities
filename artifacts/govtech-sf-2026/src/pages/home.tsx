@@ -266,9 +266,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                 <Mic className="text-primary" size={32} />
               </div>
-              <p className="text-2xl font-bold text-sidebar">Speakers to be announced</p>
+              <p className="text-2xl font-bold text-sidebar">Speaker selection in progress</p>
               <Link href="/register" className="text-primary font-semibold hover:underline flex items-center gap-2">
-                Join us on stage <ArrowRight size={18} />
+                Submit a proposal <ArrowRight size={18} />
               </Link>
             </motion.div>
           </div>
