@@ -210,11 +210,19 @@ export default function Home() {
 
             <div className="mt-16 flex flex-col items-center">
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-6">Hosted by</p>
-              <img
-                src={svptaLogoPath}
-                alt="Silicon Valley PropTech Association"
-                className="w-72 md:w-96 h-auto object-contain"
-              />
+              <a
+                href="https://www.svproptech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-80"
+                data-testid="link-svpta"
+              >
+                <img
+                  src={svptaLogoPath}
+                  alt="Silicon Valley PropTech Association"
+                  className="w-72 md:w-96 h-auto object-contain"
+                />
+              </a>
             </div>
           </motion.div>
         </div>
