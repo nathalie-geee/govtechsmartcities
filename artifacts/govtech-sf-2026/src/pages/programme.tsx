@@ -9,12 +9,12 @@ export default function Programme() {
       <div className="container mx-auto px-4 md:px-8 max-w-5xl">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div>
-            <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Event Programme</h1>
+            <h1 className="text-5xl font-black font-serif text-sidebar mb-4">Event Program</h1>
             <p className="text-xl text-muted-foreground">{TRACKS_TAGLINE}</p>
           </div>
-          <Link href="/tickets">
+          <Link href="/register">
             <Button className="rounded-full bg-primary hover:bg-primary/90 text-white font-bold h-12 px-8">
-              Register for Sessions
+              Apply to join the speaker program
             </Button>
           </Link>
         </div>
