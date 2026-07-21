@@ -52,14 +52,26 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-20 w-full">
-          <div className="flex flex-col md:flex-row items-center gap-10 lg:gap-16 pt-8">
+          <div className="pt-8">
+            {/* Full-width headline */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-12"
+              style={{ color: "#C8FF5A" }}
+            >
+              A summit on the future of the civic state
+            </motion.p>
 
-            {/* Left: large white logo */}
+            <div className="flex flex-col md:flex-row items-center gap-10 lg:gap-16">
+
+            {/* Left: large white logo + CTAs */}
             <motion.div
               initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="flex-shrink-0 flex items-center justify-center"
+              className="flex-shrink-0 flex flex-col items-center justify-center gap-10 md:w-80 lg:w-[480px]"
             >
               <img
                 src={heroLogoPath}
@@ -69,20 +81,27 @@ export default function Home() {
                   filter: "drop-shadow(0 0 40px rgba(63,174,73,0.4))",
                 }}
               />
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="flex flex-wrap justify-center gap-4"
+              >
+                <Link href="/register">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
+                    Pre-Registration <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
+                <Link href="/sponsorship">
+                  <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
+                    Partner with the Summit
+                  </Button>
+                </Link>
+              </motion.div>
             </motion.div>
 
             {/* Right: text content */}
             <div className="flex-1 min-w-0">
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6"
-                style={{ color: "#C8FF5A" }}
-              >
-                A summit on the future of the civic state
-              </motion.p>
-
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -117,26 +136,9 @@ export default function Home() {
                   </div>
                 </div>
               </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-wrap gap-4"
-              >
-                <Link href="/register">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 text-lg rounded-full">
-                    Pre-Registration <ArrowRight className="ml-2" />
-                  </Button>
-                </Link>
-                <Link href="/sponsorship">
-                  <Button size="lg" variant="outline" className="bg-transparent hover:bg-white/10 text-white border-white/40 font-bold h-14 px-8 text-lg rounded-full">
-                    Partner with the Summit
-                  </Button>
-                </Link>
-              </motion.div>
             </div>
 
+            </div>
           </div>
         </div>
       </section>
