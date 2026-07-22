@@ -176,35 +176,52 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl font-black font-serif text-sidebar mb-10 text-center">
-              Building the Next Generation of Cities
+              The Future of Civic Innovation
             </h2>
             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-              <p className="text-xl font-semibold text-sidebar">
-                Cities have always been humanity's greatest invention. Today, they face their greatest transformation.
+              <p>
+                Governments have more access to technology, research, and innovation today than at any other time in
+                history. At the same time, the expectations placed on public institutions have never been greater.
+                People expect government services that are responsive, accessible, secure, and capable of adapting to a
+                world changing at an unprecedented pace.
+              </p>
+              <p className="text-xl font-semibold text-sidebar">The technology exists.</p>
+              <p>
+                Across industry, universities, research institutions, startups, established companies, and nonprofit
+                organizations, remarkable work is underway. Artificial intelligence, digital infrastructure, robotics,
+                intelligent transportation, digital health, cybersecurity, digital trust, and connected systems are
+                changing what governments can accomplish and how communities can be served.
+              </p>
+              <p className="text-xl font-semibold text-sidebar">The challenge is implementation.</p>
+              <p>
+                How does a city discover technologies it never knew existed? How does a founder with a transformative
+                solution navigate government? How does a researcher move an idea beyond the laboratory? How do
+                successful pilot programs become long-term public infrastructure? How do governments and innovators
+                build trust before they build contracts?
+              </p>
+              <p className="font-semibold text-sidebar">GovTech Smart Cities was created to explore those questions.</p>
+              <p>
+                On October 6, 2026, leaders from across California, the United States, and around the world will gather
+                in San Francisco to examine the future of civic innovation—not simply by discussing what is possible,
+                but by demonstrating what is already working and identifying what comes next.
               </p>
               <p>
-                Artificial intelligence, robotics, data infrastructure, and emerging technologies are reshaping how we
-                live, work, move, and govern—at a pace faster than governments and institutions can adapt. The question
-                is no longer whether technology will transform our communities, but whether we can guide that
-                transformation with intention, trust, and the public good at its center.
-              </p>
-              <p className="font-semibold text-sidebar">GovTech Smart Cities exists to answer that challenge.</p>
-              <p>
-                We convene government leaders, technologists, entrepreneurs, researchers, investors, and civil
-                society—not as separate stakeholders, but as collaborators. Together, we transform ideas into dialogue,
-                dialogue into partnerships, and partnerships into practical solutions that modernize public systems and
-                improve everyday life.
+                The conference brings together the people building, funding, deploying, governing, and studying the
+                technologies shaping tomorrow's public services. It is a place where government learns from innovators,
+                innovators gain a clearer understanding of government, and partnerships begin around shared challenges
+                and measurable outcomes.
               </p>
               <p>
-                Across eight interdisciplinary tracks—from AI and digital trust to mobility, public health, finance,
-                robotics, housing, climate resilience, and civic innovation—we explore one defining question:
-              </p>
-              <p className="text-xl font-bold text-sidebar text-center py-2">
-                How do we ensure the technologies shaping tomorrow also strengthen the communities they serve?
+                The program explores the responsible deployment of artificial intelligence, digital infrastructure,
+                healthcare and longevity, mobility, housing, robotics, cybersecurity, digital trust, constituent
+                services, public-private partnerships, digital asset allocation and the policies and practices that
+                move innovation from concept to implementation.
               </p>
               <p>
-                Aligned with United Nations Sustainable Development Goal 17 (Partnerships for the Goals), we believe the
-                future is built through collaboration across government, industry, academia, and civil society.
+                The challenge facing government is increasingly one of discovery. Thousands of companies are building
+                technologies that could improve public services. Few know how to engage government, and governments
+                cannot evaluate solutions they never encounter. GovTech Smart Cities exists to close that distance and
+                bridge it as intelligent technology is built for smart cities.
               </p>
             </div>
 
@@ -222,13 +239,11 @@ export default function Home() {
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary mb-6">Our Mission</p>
               <div className="space-y-5 text-lg md:text-xl text-sidebar-foreground/90 leading-relaxed italic">
                 <p>
-                  We believe tomorrow's cities will become the intelligent operating layer of society—connecting people,
-                  infrastructure, public services, and decision-making in real time.
+                  GovTech Smart Cities is built on a simple premise: the future of civic innovation will be determined
+                  not by the technologies we invent, but by the technologies we choose to responsibly deploy in the
+                  public interest.
                 </p>
-                <p>
-                  Our mission is to help ensure those systems are open, secure, equitable, resilient, and built for the
-                  public good, accelerating partnerships that transform bold ideas into measurable public impact.
-                </p>
+                <p>That future is built through collaboration.</p>
               </div>
             </motion.blockquote>
 
