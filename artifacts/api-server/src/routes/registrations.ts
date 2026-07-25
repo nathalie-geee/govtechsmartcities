@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { z } from "zod/v4";
 import { db, registrationsTable, insertRegistrationSchema } from "@workspace/db";
 import { desc, eq, getTableColumns } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/adminAuth";
@@ -6,8 +7,21 @@ import { toCsv } from "../lib/csv";
 
 const router = Router();
 
+// Uploaded file paths must reference objects minted by our presigned-URL flow.
+const uploadPath = z
+  .string()
+  .regex(/^\/objects\/registration-uploads\/[a-z0-9/._-]+$/i, "Invalid file path")
+  .nullish();
+
+const createRegistrationSchema = insertRegistrationSchema.extend({
+  boothLogoPath: uploadPath,
+  partnerLogoPath: uploadPath,
+  pitchLogoPath: uploadPath,
+  workshopPhotoPath: uploadPath,
+});
+
 router.post("/registrations", async (req, res) => {
-  const parsed = insertRegistrationSchema.safeParse(req.body);
+  const parsed = createRegistrationSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: "Invalid data", details: parsed.error.issues });
   }

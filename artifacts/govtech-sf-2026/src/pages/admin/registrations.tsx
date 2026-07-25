@@ -225,6 +225,24 @@ export default function AdminRegistrations() {
                   {selected.pitchDescription && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Pitch</dt><dd className="whitespace-pre-wrap">{selected.pitchDescription}</dd></div>}
                   {selected.pitchAlignment && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Alignment with Conference</dt><dd className="whitespace-pre-wrap">{selected.pitchAlignment}</dd></div>}
                 </dl>
+                {(selected.boothLogoPath || selected.partnerLogoPath || selected.pitchLogoPath || selected.workshopPhotoPath) && (
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {([
+                      [selected.boothLogoPath, "Booth Logo"],
+                      [selected.partnerLogoPath, "Partner Logo"],
+                      [selected.pitchLogoPath, "Pitch Logo"],
+                      [selected.workshopPhotoPath, "Workshop Photo"],
+                    ] as const).filter(([p]) => p).map(([path, label]) => (
+                      <a
+                        key={label}
+                        href={`${BASE}/api/admin/sponsor-file?path=${encodeURIComponent(path as string)}`}
+                        className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-[#005A9E] text-[#005A9E] hover:bg-[#005A9E] hover:text-white transition-colors font-medium"
+                      >
+                        <Download size={13} /> {label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </section>
 
               <section>

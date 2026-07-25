@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -174,10 +174,89 @@ const SECTORS = [
   "Other",
 ];
 
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+
+function FileUploadBox({
+  label,
+  file,
+  onSelect,
+  accept,
+  hint,
+  testId,
+}: {
+  label: string;
+  file: File | null;
+  onSelect: (f: File | null) => void;
+  accept: string;
+  hint: string;
+  testId: string;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <div>
+      <label className="text-sm font-medium text-foreground block mb-2">{label} <span className="text-muted-foreground font-normal">(optional)</span></label>
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        className="hidden"
+        onChange={(e) => onSelect(e.target.files?.[0] ?? null)}
+        data-testid={testId}
+      />
+      <div
+        onClick={() => inputRef.current?.click()}
+        className={`border-2 border-dashed rounded-xl p-5 text-center text-sm cursor-pointer transition-colors ${file ? "border-[#3FAE49] bg-[#3FAE49]/5 text-foreground" : "border-border text-muted-foreground hover:border-[#005A9E] bg-white"}`}
+      >
+        {file ? (
+          <>
+            <div className="font-semibold text-[#3FAE49] mb-1">✓ {file.name}</div>
+            <div className="text-xs text-muted-foreground">Click to change</div>
+          </>
+        ) : (
+          <>
+            <div className="font-medium mb-1">Click to upload</div>
+            <div className="text-xs">{hint}</div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+async function uploadRegistrationFile(
+  base: string,
+  organization: string,
+  kind: "logo" | "photo",
+  file: File,
+): Promise<string> {
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error(`"${file.name}" is larger than the 15MB limit.`);
+  }
+  const urlRes = await fetch(`${base}/api/storage/registration-uploads/request-url`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ organization, kind, name: file.name, contentType: file.type, size: file.size }),
+  });
+  if (!urlRes.ok) throw new Error("Could not get upload URL");
+  const { uploadURL, objectPath } = (await urlRes.json()) as { uploadURL: string; objectPath: string };
+  const putRes = await fetch(uploadURL, {
+    method: "PUT",
+    headers: { "Content-Type": file.type || "application/octet-stream" },
+    body: file,
+  });
+  if (!putRes.ok) throw new Error("File upload failed");
+  return objectPath;
+}
+
 export default function Register() {
   const [step, setStep] = useState(1);
   const { toast } = useToast();
   const totalSteps = 3;
+  const [submitting, setSubmitting] = useState(false);
+  const [boothLogoFile, setBoothLogoFile] = useState<File | null>(null);
+  const [partnerLogoFile, setPartnerLogoFile] = useState<File | null>(null);
+  const [pitchLogoFile, setPitchLogoFile] = useState<File | null>(null);
+  const [workshopPhotoFile, setWorkshopPhotoFile] = useState<File | null>(null);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -243,11 +322,39 @@ export default function Register() {
 
   async function onSubmit(values: FormData) {
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+    setSubmitting(true);
+    let boothLogoPath: string | undefined;
+    let partnerLogoPath: string | undefined;
+    let pitchLogoPath: string | undefined;
+    let workshopPhotoPath: string | undefined;
+    try {
+      const org = values.organization || `${values.firstName}-${values.lastName}`;
+      if (values.participationType === "vendor-booth" && boothLogoFile) {
+        boothLogoPath = await uploadRegistrationFile(BASE, values.boothCompanyName || org, "logo", boothLogoFile);
+      }
+      if (values.participationType === "community-partner" && partnerLogoFile) {
+        partnerLogoPath = await uploadRegistrationFile(BASE, values.partnerOrgName || org, "logo", partnerLogoFile);
+      }
+      if (values.participationType === "pitch" && pitchLogoFile) {
+        pitchLogoPath = await uploadRegistrationFile(BASE, values.pitchStartupName || org, "logo", pitchLogoFile);
+      }
+      if (values.participationType === "workshop" && workshopPhotoFile) {
+        workshopPhotoPath = await uploadRegistrationFile(BASE, org, "photo", workshopPhotoFile);
+      }
+    } catch (err) {
+      toast({
+        title: "File upload failed",
+        description: err instanceof Error ? err.message : "We couldn't upload your file. Please try again.",
+        variant: "destructive",
+      });
+      setSubmitting(false);
+      return;
+    }
     try {
       const res = await fetch(`${BASE}/api/registrations`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, boothLogoPath, partnerLogoPath, pitchLogoPath, workshopPhotoPath }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -257,6 +364,8 @@ export default function Register() {
       setStep(4);
     } catch {
       toast({ title: "Network error", description: "Please check your connection and try again.", variant: "destructive" });
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -496,6 +605,14 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FileUploadBox
+                          label="Upload Logo"
+                          file={boothLogoFile}
+                          onSelect={setBoothLogoFile}
+                          accept=".png,.jpg,.jpeg,.svg,.webp,.gif"
+                          hint="PNG, JPG, SVG, WEBP, or GIF — up to 15MB"
+                          testId="input-booth-logo"
+                        />
                       </div>
                     )}
 
@@ -530,6 +647,14 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FileUploadBox
+                          label="Upload Photo"
+                          file={workshopPhotoFile}
+                          onSelect={setWorkshopPhotoFile}
+                          accept=".png,.jpg,.jpeg,.webp,.gif"
+                          hint="A photo of the speaker/facilitator — PNG, JPG, WEBP, or GIF, up to 15MB"
+                          testId="input-workshop-photo"
+                        />
                       </div>
                     )}
 
@@ -600,6 +725,14 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FileUploadBox
+                          label="Upload Logo"
+                          file={partnerLogoFile}
+                          onSelect={setPartnerLogoFile}
+                          accept=".png,.jpg,.jpeg,.svg,.webp,.gif"
+                          hint="PNG, JPG, SVG, WEBP, or GIF — up to 15MB"
+                          testId="input-partner-logo"
+                        />
                       </div>
                     )}
 
@@ -643,6 +776,14 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FileUploadBox
+                          label="Upload Logo"
+                          file={pitchLogoFile}
+                          onSelect={setPitchLogoFile}
+                          accept=".png,.jpg,.jpeg,.svg,.webp,.gif"
+                          hint="PNG, JPG, SVG, WEBP, or GIF — up to 15MB"
+                          testId="input-pitch-logo"
+                        />
                       </div>
                     )}
 
@@ -776,8 +917,8 @@ export default function Register() {
                         Continue <ChevronRight size={16} />
                       </Button>
                     ) : (
-                      <Button type="submit" className="bg-[#3FAE49] hover:bg-[#3FAE49]/90 text-white gap-2 font-bold" data-testid="button-submit-registration">
-                        Submit Pre-Registration <ChevronRight size={16} />
+                      <Button type="submit" disabled={submitting} className="bg-[#3FAE49] hover:bg-[#3FAE49]/90 text-white gap-2 font-bold" data-testid="button-submit-registration">
+                        {submitting ? "Submitting..." : "Submit Pre-Registration"} <ChevronRight size={16} />
                       </Button>
                     )}
                   </div>
