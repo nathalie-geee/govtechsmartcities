@@ -20,6 +20,8 @@ const PARTICIPATION_LABELS: Record<string, string> = {
   "vendor-booth": "Vendor Booth",
   "workshop": "Workshop",
   "hackathon": "Hackathon",
+  "community-partner": "Community Partner",
+  "pitch": "Pitch",
   "volunteer": "Volunteer",
   "other": "Other",
 };
@@ -210,6 +212,18 @@ export default function AdminRegistrations() {
                   {selected.workshopTitle && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Workshop Title</dt><dd>{selected.workshopTitle}</dd></div>}
                   {selected.hackathonTeamName && <div><dt className="text-muted-foreground text-xs">Team</dt><dd>{selected.hackathonTeamName}</dd></div>}
                   {selected.boothCompanyName && <div><dt className="text-muted-foreground text-xs">Booth Company</dt><dd>{selected.boothCompanyName}</dd></div>}
+                  {selected.boothWebsite && <div><dt className="text-muted-foreground text-xs">Booth Website</dt><dd>{selected.boothWebsite}</dd></div>}
+                  {selected.hackathonCountry && <div><dt className="text-muted-foreground text-xs">Country Representing</dt><dd>{selected.hackathonCountry}</dd></div>}
+                  {selected.workshopPreviousPresentations && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Previous Presentations</dt><dd className="whitespace-pre-wrap">{selected.workshopPreviousPresentations}</dd></div>}
+                  {selected.partnerOrgName && <div><dt className="text-muted-foreground text-xs">Organization / Group</dt><dd>{selected.partnerOrgName}</dd></div>}
+                  {selected.partnerLink && <div><dt className="text-muted-foreground text-xs">Group Link</dt><dd>{selected.partnerLink}</dd></div>}
+                  {selected.partnerAlignment && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Alignment with Conference</dt><dd className="whitespace-pre-wrap">{selected.partnerAlignment}</dd></div>}
+                  {selected.partnerSupport && <div className="col-span-2"><dt className="text-muted-foreground text-xs">How They Want to Support</dt><dd className="whitespace-pre-wrap">{selected.partnerSupport}</dd></div>}
+                  {selected.pitchStartupName && <div><dt className="text-muted-foreground text-xs">Start-up / Project</dt><dd>{selected.pitchStartupName}</dd></div>}
+                  {selected.pitchStage && <div><dt className="text-muted-foreground text-xs">State of Development</dt><dd>{selected.pitchStage}</dd></div>}
+                  {selected.pitchWebsite && <div><dt className="text-muted-foreground text-xs">Pitch Website</dt><dd>{selected.pitchWebsite}</dd></div>}
+                  {selected.pitchDescription && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Pitch</dt><dd className="whitespace-pre-wrap">{selected.pitchDescription}</dd></div>}
+                  {selected.pitchAlignment && <div className="col-span-2"><dt className="text-muted-foreground text-xs">Alignment with Conference</dt><dd className="whitespace-pre-wrap">{selected.pitchAlignment}</dd></div>}
                 </dl>
               </section>
 

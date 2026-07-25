@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Users, Building2, Lightbulb, Cpu, Zap, HeartHandshake, CircleHelp, Check, ChevronRight } from "lucide-react";
+import { Users, Building2, Lightbulb, Cpu, Zap, HeartHandshake, CircleHelp, Check, ChevronRight, Handshake, Rocket } from "lucide-react";
 
 const PARTICIPATION_TYPES = [
   {
@@ -27,7 +27,7 @@ const PARTICIPATION_TYPES = [
   },
   {
     value: "vendor-booth",
-    label: "Vendor Booth",
+    label: "Apply for a Vendor Booth",
     desc: "Display your innovations on the exhibition floor",
     icon: Lightbulb,
   },
@@ -42,6 +42,18 @@ const PARTICIPATION_TYPES = [
     label: "Hackathon",
     desc: "Compete in the GovTech innovation hackathon",
     icon: Zap,
+  },
+  {
+    value: "community-partner",
+    label: "Community Partner",
+    desc: "Partner your organization or group with the conference",
+    icon: Handshake,
+  },
+  {
+    value: "pitch",
+    label: "Pitch",
+    desc: "Pitch your start-up or project on stage",
+    icon: Rocket,
   },
   {
     value: "volunteer",
@@ -100,16 +112,32 @@ const formSchema = z.object({
   // Dynamic: Vendor Booth
   boothInnovationDescription: z.string().optional(),
   boothCompanyName: z.string().optional(),
+  boothWebsite: z.string().optional(),
 
   // Dynamic: Workshop Proposal
   workshopTitle: z.string().optional(),
   workshopDescription: z.string().optional(),
   workshopSpeakerBio: z.string().optional(),
+  workshopPreviousPresentations: z.string().optional(),
 
   // Dynamic: Hackathon
   hackathonTeamName: z.string().optional(),
   hackathonTeamMembers: z.string().optional(),
   hackathonProblemArea: z.string().optional(),
+  hackathonCountry: z.string().optional(),
+
+  // Dynamic: Community Partner
+  partnerOrgName: z.string().optional(),
+  partnerAlignment: z.string().optional(),
+  partnerSupport: z.string().optional(),
+  partnerLink: z.string().optional(),
+
+  // Dynamic: Pitch
+  pitchStartupName: z.string().optional(),
+  pitchStage: z.string().optional(),
+  pitchDescription: z.string().optional(),
+  pitchWebsite: z.string().optional(),
+  pitchAlignment: z.string().optional(),
 
   // Dynamic: Volunteer
   volunteerRoles: z.array(z.string()).optional(),
@@ -120,9 +148,6 @@ const formSchema = z.object({
   dietaryRequirements: z.string().optional(),
   accessibilityNeeds: z.string().optional(),
   referralSource: z.string().optional(),
-  networkingOptIn: z.boolean().default(true),
-  mediaCredential: z.boolean().default(false),
-  photoVideoConsent: z.boolean().default(true),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -170,21 +195,30 @@ export default function Register() {
       otherParticipation: "",
       boothInnovationDescription: "",
       boothCompanyName: "",
+      boothWebsite: "",
       workshopTitle: "",
       workshopDescription: "",
       workshopSpeakerBio: "",
+      workshopPreviousPresentations: "",
       hackathonTeamName: "",
       hackathonTeamMembers: "",
       hackathonProblemArea: "",
+      hackathonCountry: "",
+      partnerOrgName: "",
+      partnerAlignment: "",
+      partnerSupport: "",
+      partnerLink: "",
+      pitchStartupName: "",
+      pitchStage: "",
+      pitchDescription: "",
+      pitchWebsite: "",
+      pitchAlignment: "",
       volunteerRoles: [],
       volunteerAvailability: "",
       interestAreas: [],
       dietaryRequirements: "",
       accessibilityNeeds: "",
       referralSource: "",
-      networkingOptIn: true,
-      mediaCredential: false,
-      photoVideoConsent: true,
     },
   });
 
@@ -448,9 +482,16 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FormField control={form.control} name="boothWebsite" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Website</FormLabel>
+                            <FormControl><Input placeholder="https://yourcompany.com" {...field} data-testid="input-booth-website" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
                         <FormField control={form.control} name="boothInnovationDescription" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Describe the innovations you will display</FormLabel>
+                            <FormLabel>Describe the innovations that you wish to display</FormLabel>
                             <FormControl><Textarea rows={3} placeholder="Brief description of your products, services, or innovations for the exhibition floor..." {...field} data-testid="textarea-booth-description" /></FormControl>
                             <FormMessage />
                           </FormItem>
@@ -482,6 +523,13 @@ export default function Register() {
                             <FormMessage />
                           </FormItem>
                         )} />
+                        <FormField control={form.control} name="workshopPreviousPresentations" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>List topics and events of previous presentations for reference</FormLabel>
+                            <FormControl><Textarea rows={3} placeholder={"Topic — Event, Year\nTopic — Event, Year"} {...field} data-testid="textarea-workshop-previous" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
                       </div>
                     )}
 
@@ -503,11 +551,95 @@ export default function Register() {
                               <FormMessage />
                             </FormItem>
                           )} />
+                          <FormField control={form.control} name="hackathonCountry" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Country Representing</FormLabel>
+                              <FormControl><Input placeholder="e.g. United States" {...field} data-testid="input-hackathon-country" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
                         </div>
                         <FormField control={form.control} name="hackathonTeamMembers" render={({ field }) => (
                           <FormItem>
                             <FormLabel>Team Members <span className="text-muted-foreground font-normal">(names and emails, one per line)</span></FormLabel>
                             <FormControl><Textarea rows={3} placeholder={"Alex Johnson — alex@example.com\nMaria Chen — maria@example.com"} {...field} data-testid="textarea-hackathon-members" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                      </div>
+                    )}
+
+                    {participationType === "community-partner" && (
+                      <div className="mt-5 space-y-4 p-5 bg-slate-50 rounded-xl border border-border">
+                        <p className="text-sm font-semibold text-[#0A1F44]">Community Partner Details</p>
+                        <FormField control={form.control} name="partnerOrgName" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Name of Organization / Group</FormLabel>
+                            <FormControl><Input placeholder="Your organization or group name" {...field} data-testid="input-partner-org" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="partnerAlignment" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>How does the purpose of your group align with the objective of this conference?</FormLabel>
+                            <FormControl><Textarea rows={3} placeholder="Tell us about your group's mission and how it connects to civic innovation..." {...field} data-testid="textarea-partner-alignment" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="partnerSupport" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>How would you like to support / partner with the GovTech Smart Cities Conference?</FormLabel>
+                            <FormControl><Textarea rows={3} placeholder="e.g. promotion, co-hosted events, community outreach, in-kind support..." {...field} data-testid="textarea-partner-support" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="partnerLink" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Share group link, website, page</FormLabel>
+                            <FormControl><Input placeholder="https://..." {...field} data-testid="input-partner-link" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                      </div>
+                    )}
+
+                    {participationType === "pitch" && (
+                      <div className="mt-5 space-y-4 p-5 bg-slate-50 rounded-xl border border-border">
+                        <p className="text-sm font-semibold text-[#0A1F44]">Pitch Details</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <FormField control={form.control} name="pitchStartupName" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Name of Start-up / Project</FormLabel>
+                              <FormControl><Input placeholder="Your start-up or project name" {...field} data-testid="input-pitch-name" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="pitchStage" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>State of Development</FormLabel>
+                              <FormControl><Input placeholder="e.g. Idea, Prototype, Pilot, In Market" {...field} data-testid="input-pitch-stage" /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
+                        <FormField control={form.control} name="pitchDescription" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>What's your pitch? Let's learn about you more!</FormLabel>
+                            <FormControl><Textarea rows={4} placeholder="Tell us what you're building, the problem it solves, and who it serves..." {...field} data-testid="textarea-pitch-description" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="pitchWebsite" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Website</FormLabel>
+                            <FormControl><Input placeholder="https://..." {...field} data-testid="input-pitch-website" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name="pitchAlignment" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>How does this product align with the purpose of the GovTech Smart Cities Conference?</FormLabel>
+                            <FormControl><Textarea rows={3} placeholder="Describe how your product advances civic innovation or smart city goals..." {...field} data-testid="textarea-pitch-alignment" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -629,32 +761,6 @@ export default function Register() {
                       )} />
                     </div>
 
-                    {/* Consents & Opt-ins */}
-                    <div className="space-y-3 bg-slate-50 rounded-xl p-5 border border-border">
-                      <p className="font-semibold text-[#0A1F44] text-sm mb-3">Permissions &amp; Preferences</p>
-                      {([
-                        { name: "networkingOptIn", label: "Include me in the delegate networking directory", desc: "Your name, title, and organization will be visible to other registered attendees for networking purposes." },
-                        { name: "mediaCredential", label: "I am attending as press / media", desc: "Check this if you are a journalist or content creator seeking a media credential badge." },
-                        { name: "photoVideoConsent", label: "I consent to being photographed or filmed at the event", desc: "GovTech SF 2026 may photograph or record sessions for promotional and archival use." },
-                      ] as const).map((item) => (
-                        <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
-                          <FormItem className="flex items-start gap-3">
-                            <FormControl>
-                              <Checkbox
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                className="mt-0.5"
-                                data-testid={`checkbox-${item.name}`}
-                              />
-                            </FormControl>
-                            <div>
-                              <FormLabel className="font-medium text-[#0A1F44] cursor-pointer text-sm">{item.label}</FormLabel>
-                              <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                            </div>
-                          </FormItem>
-                        )} />
-                      ))}
-                    </div>
                   </div>
 
                   {/* Navigation */}
