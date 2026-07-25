@@ -14,7 +14,7 @@ const opportunities = [
     icon: HeartHandshake,
     title: "Volunteering",
     desc: "Join the team that makes the summit happen and gain free access to sessions and unmatched networking.",
-    href: "/volunteer",
+    href: "/register",
     cta: "Volunteer with us",
   },
   {
@@ -28,7 +28,7 @@ const opportunities = [
     icon: Users,
     title: "Community Partners",
     desc: "Partner with us to amplify the mission — associations, universities, and civic organizations welcome.",
-    href: "/sponsorship",
+    href: "/register",
     cta: "Become a partner",
   },
   {
